@@ -45,7 +45,7 @@ describe('sample library', () => {
       if (!MESSAGES.some((m) => m.id === s.message) || s.id.includes('envelope')) continue;
       expect([s.id, await libxml2(s.xml, s.message)]).toEqual([s.id, schemaErrors(s.xml).length === 0]);
     }
-  });
+  }, 60_000); // loads libxml2 as WebAssembly and checks every sample: over the default 5 s on a busy runner (flaked in CI on 2026-11-27)
 });
 
 /** A small seeded generator, so a failure always reproduces. */
