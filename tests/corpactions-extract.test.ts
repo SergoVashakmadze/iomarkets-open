@@ -137,4 +137,23 @@ describe('mergers', () => {
     // The acquirer files 2.01 alone: the company it bought was private, or reports itself.
     expect(extract(filing(terms, { ...closing, items: ['2.01', '9.01'] }))).toEqual([])
   })
+
+  it('leaves out a reverse merger, where the filer bought the other company and took its name (PASG, 2026-11-30)', () => {
+    const text = 'On November 24, 2026 (the “ Closing Date ”), the Delaware corporation formerly known as “Passage Bio, Inc.” (“ Passage Bio ”) completed its previously announced mergers with Remix Therapeutics, Inc., a Delaware corporation (“ Remix ”), in accordance with the terms of the Amended and Restated Agreement and Plan of Merger, by and among Passage Bio, Merger Sub and Remix. Remix survived the first merger as a wholly owned subsidiary of Passage Bio. At the effective time, each share of Remix common stock then outstanding was converted into the right to receive approximately 0.0290 shares of common stock of Passage Bio, par value $0.0001 per share.'
+    const pasg = { ...closing, company: { name: 'Remix Therapeutics, Inc.', cik: '0001787297' }, tickers: ['PASG'], filed: '2026-11-30' }
+    expect(extract(filing(text, pasg)).filter((e) => e.type === 'merger')).toEqual([])
+    // Without the former name, Passage Bio is someone else, and the filer reads as the company acquired.
+    const other = text.replace('the Delaware corporation formerly known as “Passage Bio, Inc.” (“ Passage Bio ”)', 'Passage Bio, Inc., a Delaware corporation (“ Passage Bio ”),')
+    expect(extract(filing(other, pasg)).filter((e) => e.type === 'merger')).toHaveLength(1)
+  })
+
+  it('leaves out a reverse merger stated as a name change (AVZO, 2026-11-20)', () => {
+    const text = 'On November 20, 2026, Rallybio Corporation, a Delaware corporation ("Rallybio"), completed its previously announced merger with Avenzo Therapeutics, Inc., a Delaware corporation ("Avenzo"), with Avenzo surviving the merger as a wholly owned subsidiary of Rallybio (the "Merger"). Also on November 20, 2026, Rallybio changed its name from "Rallybio Corporation" to "Avenzo Therapeutics, Inc." (the "Company"). At the effective time, each share of Avenzo common stock outstanding was converted into the right to receive approximately 0.2611 shares of the common stock of Rallybio.'
+    const avzo = { ...closing, company: { name: 'Avenzo Therapeutics, Inc.', cik: '0001739410' }, tickers: ['AVZO'], filed: '2026-11-20' }
+    expect(extract(filing(text, avzo)).filter((e) => e.type === 'merger')).toEqual([])
+    // Without the name change, Rallybio is someone else, and the filer reads as the company acquired.
+    const other = text.replace(' Also on November 20, 2026, Rallybio changed its name from "Rallybio Corporation" to "Avenzo Therapeutics, Inc." (the "Company").', '')
+    expect(other).not.toMatch(/changed its name/)
+    expect(extract(filing(other, avzo)).filter((e) => e.type === 'merger')).toHaveLength(1)
+  })
 })

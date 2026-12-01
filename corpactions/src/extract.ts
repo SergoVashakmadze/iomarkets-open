@@ -190,6 +190,20 @@ function closingDate(f: Filing, ss: string[]): { date: string; idx: number } | u
 export const CASH_TERMS = /\bright to receive\b[^;]{0,80}?(?:\$\s?(\d{1,6}(?:,\d{3})*(?:\.\d+)?)(?:\s+per share)?\s+in cash|an amount in cash(?: equal to)?\s+\$\s?(\d{1,6}(?:\.\d+)?))/i;
 export const STOCK_TERMS = /\bright to receive\b[^;$]{0,80}?\b(\d+(?:\.\d+)?)\s+(?:fully paid[^,]*,\s*)?(?:validly issued\s+)?(?:shares?|of a share)\s+of\b/i;
 
+/** A company name without punctuation, case or a legal suffix, to compare two spellings of one company. */
+const companyKey = (s: string) =>
+  s.toLowerCase().replace(/[“”"'.,]/g, ' ').replace(/\b(?:inc|incorporated|corp|corporation|co|company|ltd|limited|llc|plc|l ?p|n ?v|s ?a|ag|se)\b/g, ' ').replace(/\s+/g, ' ').trim();
+const sameCompany = (a: string, b: string) => !!companyKey(a) && companyKey(a) === companyKey(b);
+
+/** The filer's names: the one EDGAR gives, any the filing says it was formerly known as, and both sides of a name change
+ * ("Rallybio changed its name from "Rallybio Corporation" to "Avenzo Therapeutics, Inc."", AVZO 2026-11-20). */
+function ownNames(f: Filing): string[] {
+  const NAME = String.raw`[“"]?\s*([A-Z][A-Za-z0-9&.,' -]{1,80}?)\s*[”"]?`;
+  const former = [...f.text.matchAll(new RegExp(String.raw`\bformerly (?:known as|named|called)\s*${NAME}\s*(?:\(|,|;|\))`, 'g'))].map((m) => m[1]);
+  const renamed = [...f.text.matchAll(new RegExp(String.raw`\b([A-Z][A-Za-z0-9&.' -]{1,60}?) changed its name from\s*${NAME}\s+to\s*${NAME}\s*(?:\(|,|;|\.|$)`, 'g'))].flatMap((m) => [m[1], m[2], m[3]]);
+  return [f.company.name, ...former, ...renamed];
+}
+
 function mergers(f: Filing, ss: string[]): CorporateAction[] {
   // The company being acquired reports the closing (2.01) with its delisting (3.01) or change in control (5.01).
   if (!f.items.includes('2.01') || !(f.items.includes('3.01') || f.items.includes('5.01'))) return [];
@@ -215,6 +229,10 @@ function mergers(f: Filing, ss: string[]): CorporateAction[] {
     .map((x) => x?.trim())
     // Not a defined term ("Parent", "Buyer", "SKYD"): those name the role, not the company.
     .find((x) => x && !/^(?:the|its|Parent|Merger Sub|Buyer|Purchaser|Acquir[eo]r)\b/i.test(x) && !/^[A-Z]{2,6}$/.test(x));
+  // A reverse merger: the filer is the acquirer, under its own or its former name ("the corporation formerly known as
+  // "Passage Bio, Inc." ("Passage Bio") completed its mergers with Remix"; the terms are for Remix's private shares).
+  // Its own holders kept their shares, so there is no merger event for them (2026-12-01, PASG).
+  if (acq && ownNames(f).some((n) => sameCompany(n, acq))) return [];
   const quote = closing.idx === termsIdx ? clip(terms, /right to receive/i, 700) : `${clip(ss[closing.idx], new RegExp(DATE), 300)} ${clip(terms, /right to receive/i, 420)}`;
   return [
     {
