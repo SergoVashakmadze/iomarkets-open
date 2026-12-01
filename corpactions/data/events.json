@@ -174,35 +174,6 @@
     "frequency": "quarterly"
   },
   {
-    "id": "dividend-0000812011-2026-10-27",
-    "type": "dividend",
-    "company": {
-      "name": "VAIL RESORTS INC",
-      "cik": "0000812011",
-      "ticker": "MTN",
-      "figi": "BBG000BCMWM1"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/812011/000081201126000048/a20260731pressrelease.htm",
-      "form": "8-K",
-      "accession": "0000812011-26-000048",
-      "filed": "2026-09-28",
-      "quote": "The Company declared a quarterly cash dividend of $2.22 per share of Vail Resorts' common stock that will be payable on October 27, 2026 to shareholders of record as of October 8, 2026."
-    },
-    "dates": {
-      "announced": "2026-09-28",
-      "record": "2026-10-08",
-      "ex": "2026-10-08",
-      "pay": "2026-10-27"
-    },
-    "exDateRule": true,
-    "cash": {
-      "amount": "2.22",
-      "currency": "USD"
-    },
-    "frequency": "quarterly"
-  },
-  {
     "id": "dividend-0001569994-2026-11-02",
     "type": "dividend",
     "company": {
@@ -1219,31 +1190,6 @@
     "frequency": "quarterly"
   },
   {
-    "id": "reverse-split-0001958399-2026-10-23",
-    "type": "reverse-split",
-    "company": {
-      "name": "Huachen AI Parking Management Technology Holding Co., Ltd",
-      "cik": "0001958399",
-      "ticker": "HCAI",
-      "figi": "BBG01P85PY10"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1958399/000121390026113069/ea030953701ex99-1.htm",
-      "form": "6-K",
-      "accession": "0001213900-26-113069",
-      "filed": "2026-10-28",
-      "quote": "Exhibit 99.1 Huachen AI Parking Management Technology Holding Co., Ltd. Announces 1-for-20 Reverse Stock Split Effective October 23, 2026 SHANGHAI, China, Oct. 21, 2026 (GLOBE NEWSWIRE) -- Huachen AI Parking Management Technology Holding Co., Ltd. (NASDAQ: HCAI) (\"Huachen\" or the \"Company\"), today announced a 1-for-20 reverse stock split of the Company's Class A ordinary shares and Class B ordinary shares (the \"Reverse Stock Split\"). Beginning with the opening of trading on October 23, 2026, the Company's Class A ordinary shares will trade on the Nasdaq Capital Market on a..."
-    },
-    "dates": {
-      "announced": "2026-10-28",
-      "effective": "2026-10-23"
-    },
-    "ratio": {
-      "new": 1,
-      "old": 20
-    }
-  },
-  {
     "id": "reverse-split-0002041829-2026-10-23",
     "type": "reverse-split",
     "company": {
@@ -1356,57 +1302,6 @@
     "frequency": "other"
   },
   {
-    "id": "reverse-split-0001839285-2026-10-26",
-    "type": "reverse-split",
-    "company": {
-      "name": "Healthcare Triangle, Inc.",
-      "cik": "0001839285",
-      "ticker": "HCTI",
-      "figi": "BBG012C7MBP9"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1839285/000121390026112972/ea0309716-8k_healthcare.htm",
-      "form": "8-K",
-      "accession": "0001213900-26-112972",
-      "filed": "2026-10-27",
-      "quote": "Other Events On October 26, 2026, Healthcare Triangle, Inc. (the \"Company\") effected a one-for-twenty (1:20) reverse stock split of all issued and outstanding shares of the Company's common stock, par value $0.00001 per share (the \"Common Stock\") effective as of 12:01 a.m. Eastern Time on October 26, 2026 (the \"Reverse Stock Split\"), vide a Certificate of Amendment to the Amended Certificate of Incorporation of Healthcare Triangle, Inc. (the \"Certificate of Amendment\") filed with the Secretary of State of the State of Delaware, and deemed effective on October 26, 2026 at 12:01 a.m. Eastern..."
-    },
-    "dates": {
-      "announced": "2026-10-27",
-      "effective": "2026-10-26"
-    },
-    "ratio": {
-      "new": 1,
-      "old": 20
-    }
-  },
-  {
-    "id": "reverse-split-0001840877-2026-10-26",
-    "type": "reverse-split",
-    "company": {
-      "name": "Envoy Medical, Inc.",
-      "cik": "0001840877",
-      "ticker": "COCH",
-      "figi": "BBG00Z6RQKY6"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1840877/000121390026112720/ea030969601ex99-1.htm",
-      "form": "8-K",
-      "accession": "0001213900-26-112720",
-      "filed": "2026-10-27",
-      "quote": "Exhibit 99.1 Envoy Medical Announces Reverse Stock Split White Bear Lake, Minnesota - October 22, 2026 - Envoy Medical Inc. (NASDAQ: COCH) (\"Envoy Medical\" or the \"Company\"), a hearing health and neuroprosthetics company pioneering fully implanted hearing solutions, today announced that it will implement a 1-for-10 reverse stock split of its outstanding shares of Class A common stock (\"Common Stock\"), effective at 12:01 a.m. Eastern Time on October 26, 2026 (the \"Reverse Split\"). The Company's Common Stock will continue to trade on the Nasdaq Capital Market (\"Nasdaq\") under the symbol \"COCH\"..."
-    },
-    "dates": {
-      "announced": "2026-10-27",
-      "effective": "2026-10-26",
-      "ex": "2026-10-26"
-    },
-    "ratio": {
-      "new": 1,
-      "old": 10
-    }
-  },
-  {
     "id": "dividend-0000730263-2026-11-10",
     "type": "dividend",
     "company": {
@@ -1465,57 +1360,6 @@
     "frequency": "quarterly"
   },
   {
-    "id": "reverse-split-0001506492-2026-10-26",
-    "type": "reverse-split",
-    "company": {
-      "name": "Nuwellis, Inc.",
-      "cik": "0001506492",
-      "ticker": "NUWE",
-      "figi": "BBG000QVFRH8"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1506492/000114036126040605/ef20084194_8k.htm",
-      "form": "8-K",
-      "accession": "0001140361-26-040605",
-      "filed": "2026-10-23",
-      "quote": "On October 13, 2026, the Board approved a one-for-nine reverse stock split of the Company's issued and outstanding shares of common stock (the \"Reverse Stock Split\" ). On October 22, 2026, the Company filed with the Secretary of State of the State of Delaware a Certificate of Amendment to its Certificate of Incorporation (the \"Certificate of Amendment\" ) to effect the Reverse Stock Split. The Reverse Stock Split will become effective as of 5:00 p.m. Eastern Time on October 26, 2026, and the Company's common stock will begin trading on a split-adjusted basis when the market opens on October..."
-    },
-    "dates": {
-      "announced": "2026-10-23",
-      "effective": "2026-10-26",
-      "ex": "2026-10-27"
-    },
-    "ratio": {
-      "new": 1,
-      "old": 9
-    }
-  },
-  {
-    "id": "reverse-split-0001826011-2026-10-27",
-    "type": "reverse-split",
-    "company": {
-      "name": "Banzai International, Inc.",
-      "cik": "0001826011",
-      "ticker": "PARA",
-      "figi": "BBG00YG9XLK3"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1826011/000143774926033292/ex_1028783.htm",
-      "form": "8-K",
-      "accession": "0001437749-26-033292",
-      "filed": "2026-10-22",
-      "quote": "ex_1028783.htm Exhibit 99.1 Banzai Announces Name Change to Parabolic Technologies, Inc. And Announces Reverse Stock Split SEATTLE, WA - October 22, 2026 -- Banzai International, Inc. (NASDAQ: PARA) (d/b/a \"Parabolic\" or the \"Company\"), a leading AI-powered agentic applications technology company, today announced that effective at market open on October 27, 2026, the Company's corporate name will officially change to \"Parabolic Technologies, Inc.\" The Company will also effect a one-for-ten (1-for-10) reverse stock split of its outstanding Class A Common Stock and Class B Common Stock..."
-    },
-    "dates": {
-      "announced": "2026-10-22",
-      "effective": "2026-10-27"
-    },
-    "ratio": {
-      "new": 1,
-      "old": 10
-    }
-  },
-  {
     "id": "dividend-0000022444-2026-11-11",
     "type": "dividend",
     "company": {
@@ -1543,31 +1387,6 @@
       "currency": "USD"
     },
     "frequency": "quarterly"
-  },
-  {
-    "id": "reverse-split-0001339970-2026-10-28",
-    "type": "reverse-split",
-    "company": {
-      "name": "aTYR PHARMA INC",
-      "cik": "0001339970",
-      "ticker": "ATYR",
-      "figi": "BBG001J2P692"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1339970/000133997026000071/atyr-20261027.htm",
-      "form": "8-K",
-      "accession": "0001339970-26-000071",
-      "filed": "2026-10-27",
-      "quote": "...of Incorporation, as amended (the \"Amendment\"), with the Secretary of State of the State of Delaware to effect a one-for-forty (1-for-40) reverse stock split (the \"Reverse Stock Split\") of its outstanding common stock. The Amendment will be effective at 5:00 p.m. Eastern Time on October 28, 2026. A series of alternate amendments to effect a reverse stock split was approved by the Company's stockholders at the Company's Special Meeting of Stockholders held on October 16, 2026, and the specific one-for-forty (1-for-40) Reverse Stock Split was subsequently approved by the Company's board of..."
-    },
-    "dates": {
-      "announced": "2026-10-27",
-      "effective": "2026-10-28"
-    },
-    "ratio": {
-      "new": 1,
-      "old": 40
-    }
   },
   {
     "id": "dividend-0001979330-2026-11-12",
@@ -11145,31 +10964,6 @@
     }
   },
   {
-    "id": "reverse-split-0001554818-2026-11-20",
-    "type": "reverse-split",
-    "company": {
-      "name": "AUDDIA INC.",
-      "cik": "0001554818",
-      "ticker": "AUUD",
-      "figi": "BBG00Y0537N9"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1554818/000168316826009069/auddia_8k.htm",
-      "form": "8-K",
-      "accession": "0001683168-26-009069",
-      "filed": "2026-11-23",
-      "quote": "...Certificate of Incorporation of the Company (the \"Certificate of Amendment\") with the Secretary of State of the State of Delaware to effect a reverse stock split of the Company's common stock at a ratio of 1-for-13.9. The Certificate of Amendment provides that the reverse stock split became effective as of 5:00 P.M. Eastern Time on November 20, 2026 (the \"Effective Time\"), at which time every 13.9 shares of the Company's issued and outstanding common stock were automatically combined into one (1) issued and outstanding share of common stock, without any change in the par value per share."
-    },
-    "dates": {
-      "announced": "2026-11-23",
-      "effective": "2026-11-20"
-    },
-    "ratio": {
-      "new": 1,
-      "old": 13
-    }
-  },
-  {
     "id": "reverse-split-0001739410-2026-11-20",
     "type": "reverse-split",
     "company": {
@@ -11916,6 +11710,32 @@
     "ratio": {
       "new": 1,
       "old": 40
+    }
+  },
+  {
+    "id": "reverse-split-0001554818-2026-11-23",
+    "type": "reverse-split",
+    "company": {
+      "name": "AUDDIA INC.",
+      "cik": "0001554818",
+      "ticker": "AUUD",
+      "figi": "BBG00Y0537N9"
+    },
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1554818/000168316826009161/auddia_ex9902.htm",
+      "form": "8-K",
+      "accession": "0001683168-26-009161",
+      "filed": "2026-11-27",
+      "quote": "On November 20, 2026, Auddia effected a reverse stock split of its common stock at a ratio of 1-for-13.9, with trading on a split-adjusted basis on the Nasdaq Stock Market commencing on November 23, 2026; the share amounts presented herein give retroactive effect to that reverse stock split. 6 NOTES TO UNAUDITED PRO FORMA CONDENSED COMBINED FINANCIAL STATEMENTS Note 1. Basis of Presentation and Accounting Policies The Acquisition Merger is expected to be accounted for as a reverse recapitalization in accordance with GAAP because Thramann Holdings has been determined to be the accounting..."
+    },
+    "dates": {
+      "announced": "2026-11-27",
+      "effective": "2026-11-23",
+      "ex": "2026-11-23"
+    },
+    "ratio": {
+      "new": 1,
+      "old": 13
     }
   },
   {
