@@ -29,35 +29,6 @@
     "frequency": "other"
   },
   {
-    "id": "dividend-0001411342-2026-10-30",
-    "type": "dividend",
-    "company": {
-      "name": "Ellington Financial Inc.",
-      "cik": "0001411342",
-      "ticker": "EFC",
-      "figi": "BBG000M1K955"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1411342/000162828026060946/efc-20260908.htm",
-      "form": "8-K",
-      "accession": "0001628280-26-060946",
-      "filed": "2026-09-08",
-      "quote": "Other Events On September 8, 2026, Ellington Financial Inc. (the \"Company\") issued a press release announcing that its Board of Directors has declared the following: (i) a monthly dividend of $0.13 per share of common stock, payable on October 30, 2026 to common stockholders of record as of September 30, 2026; (ii) a quarterly dividend of $0.390625 per share on the Company's 6.250% Series B Fixed-Rate Reset Cumulative Redeemable Preferred Stock, payable on October 30, 2026 to Series B preferred stockholders of record as of September 30, 2026; (iii) a quarterly dividend of $0.5390625 per share..."
-    },
-    "dates": {
-      "announced": "2026-09-08",
-      "record": "2026-09-30",
-      "ex": "2026-09-30",
-      "pay": "2026-10-30"
-    },
-    "exDateRule": true,
-    "cash": {
-      "amount": "0.13",
-      "currency": "USD"
-    },
-    "frequency": "monthly"
-  },
-  {
     "id": "dividend-0001617406-2027-01-15",
     "type": "dividend",
     "company": {
@@ -140,35 +111,6 @@
     "exDateRule": true,
     "cash": {
       "amount": "0.29",
-      "currency": "USD"
-    },
-    "frequency": "quarterly"
-  },
-  {
-    "id": "dividend-0001289419-2026-10-30",
-    "type": "dividend",
-    "company": {
-      "name": "Morningstar, Inc.",
-      "cik": "0001289419",
-      "ticker": "MORN",
-      "figi": "BBG000CGQ4F7"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1289419/000128941926000046/dividendpr_091826.htm",
-      "form": "8-K",
-      "accession": "0001289419-26-000046",
-      "filed": "2026-09-18",
-      "quote": "dividendpr_091826 Contact: Stephanie Lerdall, +1 312 696-6037, newsroom@morningstar.com FOR IMMEDIATE RELEASE Morningstar, Inc. Declares Quarterly Dividend of 50 Cents Per Share CHICAGO, Sept. 18, 2026 - The board of directors of Morningstar, Inc. (Nasdaq: MORN), a leading provider of independent investment insights, today declared a quarterly dividend of 50 cents per share, consistent with the dividend paid in July. The dividend is payable Oct. 30, 2026, to shareholders of record as of Oct. 2, 2026."
-    },
-    "dates": {
-      "announced": "2026-09-18",
-      "record": "2026-10-02",
-      "ex": "2026-10-02",
-      "pay": "2026-10-30"
-    },
-    "exDateRule": true,
-    "cash": {
-      "amount": "0.50",
       "currency": "USD"
     },
     "frequency": "quarterly"
@@ -290,93 +232,6 @@
     "frequency": "quarterly"
   },
   {
-    "id": "dividend-0000723125-2026-10-29",
-    "type": "dividend",
-    "company": {
-      "name": "MICRON TECHNOLOGY INC",
-      "cik": "0000723125",
-      "ticker": "MU",
-      "figi": "BBG000C5Z1S3"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm",
-      "form": "8-K",
-      "accession": "0000723125-26-000018",
-      "filed": "2026-09-30",
-      "quote": "On September 30, 2026, Micron's Board of Directors declared a quarterly dividend of $0.15 per share, payable in cash on October 29, 2026, to shareholders of record as of the close of business on October 14, 2026."
-    },
-    "dates": {
-      "announced": "2026-09-30",
-      "record": "2026-10-14",
-      "ex": "2026-10-14",
-      "pay": "2026-10-29"
-    },
-    "exDateRule": true,
-    "cash": {
-      "amount": "0.15",
-      "currency": "USD"
-    },
-    "frequency": "quarterly"
-  },
-  {
-    "id": "dividend-0000868857-2026-10-30",
-    "type": "dividend",
-    "company": {
-      "name": "AECOM",
-      "cik": "0000868857",
-      "ticker": "ACM",
-      "figi": "BBG000F61RJ8"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/868857/000110465926108415/tm2625416d2_ex99-1.htm",
-      "form": "8-K",
-      "accession": "0001104659-26-108415",
-      "filed": "2026-09-17",
-      "quote": "...Media Contact: Brendan Ranson-Walsh Senior Vice President, Global Communications 213.996.2367 Brendan.Ranson-Walsh@aecom.com AECOM declares quarterly dividend DALLAS (September 17, 2026) - AECOM (NYSE: ACM), the trusted global infrastructure leader, today announced that its Board of Directors has declared a quarterly cash dividend of $0.31 per share as part of its ongoing quarterly dividend program. The dividend is payable on October 30, 2026 to stockholders of record as of the close of business on October 14, 2026."
-    },
-    "dates": {
-      "announced": "2026-09-17",
-      "record": "2026-10-14",
-      "ex": "2026-10-14",
-      "pay": "2026-10-30"
-    },
-    "exDateRule": true,
-    "cash": {
-      "amount": "0.31",
-      "currency": "USD"
-    },
-    "frequency": "quarterly"
-  },
-  {
-    "id": "dividend-0001634117-2026-10-29",
-    "type": "dividend",
-    "company": {
-      "name": "Barnes & Noble Education, Inc.",
-      "cik": "0001634117",
-      "ticker": "BNED",
-      "figi": "BBG009CNQCW6"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1634117/000163411726000099/exhibit991-fy27ytdxpressre.htm",
-      "form": "8-K",
-      "accession": "0001634117-26-000099",
-      "filed": "2026-09-24",
-      "quote": "Document EXHIBIT 99.1 Barnes & Noble Education Announces Quarterly Cash Dividend Florham Park, NJ, September 24, 2026 - Barnes & Noble Education, Inc. (NYSE: BNED) announced today that its board of directors declared a quarterly cash dividend of $0.08 per share of common stock payable to shareholders of record as of October 14, 2026. The dividend will be payable on October 29, 2026."
-    },
-    "dates": {
-      "announced": "2026-09-24",
-      "record": "2026-10-14",
-      "ex": "2026-10-14",
-      "pay": "2026-10-29"
-    },
-    "exDateRule": true,
-    "cash": {
-      "amount": "0.08",
-      "currency": "USD"
-    },
-    "frequency": "quarterly"
-  },
-  {
     "id": "dividend-0000001800-2026-11-16",
     "type": "dividend",
     "company": {
@@ -430,64 +285,6 @@
     "exDateRule": true,
     "cash": {
       "amount": "0.26",
-      "currency": "USD"
-    },
-    "frequency": "quarterly"
-  },
-  {
-    "id": "dividend-0000726854-2026-10-30",
-    "type": "dividend",
-    "company": {
-      "name": "CITY HOLDING CO",
-      "cik": "0000726854",
-      "ticker": "CHCO",
-      "figi": "BBG000BFJFX3"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/726854/000072685426000190/chco09-30x2026exhibit991.htm",
-      "form": "8-K",
-      "accession": "0000726854-26-000190",
-      "filed": "2026-10-26",
-      "quote": "On September 30, 2026, the Board of Directors of the Company approved a quarterly cash dividend of $1.00 per share, payable October 30, 2026 to shareholders of record as of October 15, 2026."
-    },
-    "dates": {
-      "announced": "2026-10-26",
-      "record": "2026-10-15",
-      "ex": "2026-10-15",
-      "pay": "2026-10-30"
-    },
-    "exDateRule": true,
-    "cash": {
-      "amount": "1.00",
-      "currency": "USD"
-    },
-    "frequency": "quarterly"
-  },
-  {
-    "id": "dividend-0000750686-2026-10-30",
-    "type": "dividend",
-    "company": {
-      "name": "CAMDEN NATIONAL CORP",
-      "cik": "0000750686",
-      "ticker": "CAC",
-      "figi": "BBG000BB1LK2"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/750686/000075068626000066/exhibit991pressrelease0929.htm",
-      "form": "8-K",
-      "accession": "0000750686-26-000066",
-      "filed": "2026-09-29",
-      "quote": "...President and Chief Executive Officer of Camden National Corporation (NASDAQ: CAC; the \"Company\"), announced today that the board of directors of the Company declared a quarterly dividend o f $0.42 per share. This quarterly payout results in an annualized dividend yield of 2.93% based on the September 28, 2026 closing price of the Company's common stock at $57.40 per share as reported by NASDAQ. The dividend is payable on October 30, 2026, to shareholders of record at the close of business on October 15, 2026."
-    },
-    "dates": {
-      "announced": "2026-09-29",
-      "record": "2026-10-15",
-      "ex": "2026-10-15",
-      "pay": "2026-10-30"
-    },
-    "exDateRule": true,
-    "cash": {
-      "amount": "0.42",
       "currency": "USD"
     },
     "frequency": "quarterly"
@@ -638,64 +435,6 @@
     "frequency": "monthly"
   },
   {
-    "id": "dividend-0000075288-2026-10-30",
-    "type": "dividend",
-    "company": {
-      "name": "OXFORD INDUSTRIES INC",
-      "cik": "0000075288",
-      "ticker": "OXM",
-      "figi": "BBG000BQPRQ4"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/75288/000007528826000082/oxm-8012026xexx991.htm",
-      "form": "8-K",
-      "accession": "0000075288-26-000082",
-      "filed": "2026-09-03",
-      "quote": "Dividend The Board of Directors declared a quarterly cash dividend of $0.70 per share. The dividend is payable on October 30, 2026, to shareholders of record as of the close of business on October 16, 2026."
-    },
-    "dates": {
-      "announced": "2026-09-03",
-      "record": "2026-10-16",
-      "ex": "2026-10-16",
-      "pay": "2026-10-30"
-    },
-    "exDateRule": true,
-    "cash": {
-      "amount": "0.70",
-      "currency": "USD"
-    },
-    "frequency": "quarterly"
-  },
-  {
-    "id": "dividend-0001058811-2026-10-30",
-    "type": "dividend",
-    "company": {
-      "name": "IMMERSION CORP",
-      "cik": "0001058811",
-      "ticker": "IMMR",
-      "figi": "BBG000C0ZCX4"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1058811/000119312526389915/immr-20260914.htm",
-      "form": "8-K",
-      "accession": "0001193125-26-389915",
-      "filed": "2026-09-14",
-      "quote": "On September 14, 2026, the Company announced that its Board of Directors (the \"Board\") declared a quarterly cash dividend of $0.075 per share on the Company's outstanding common stock payable, subject to any prior revocation, on October 30, 2026 to stockholders of record on October 16, 2026."
-    },
-    "dates": {
-      "announced": "2026-09-14",
-      "record": "2026-10-16",
-      "ex": "2026-10-16",
-      "pay": "2026-10-30"
-    },
-    "exDateRule": true,
-    "cash": {
-      "amount": "0.075",
-      "currency": "USD"
-    },
-    "frequency": "quarterly"
-  },
-  {
     "id": "dividend-0001067294-2026-11-12",
     "type": "dividend",
     "company": {
@@ -720,35 +459,6 @@
     "exDateRule": true,
     "cash": {
       "amount": "0.25",
-      "currency": "USD"
-    },
-    "frequency": "quarterly"
-  },
-  {
-    "id": "dividend-0001177394-2026-10-30",
-    "type": "dividend",
-    "company": {
-      "name": "TD SYNNEX CORP",
-      "cik": "0001177394",
-      "ticker": "SNX",
-      "figi": "BBG000CL9JV4"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1177394/000162828026063314/ex991-fy26q3pressrelease.htm",
-      "form": "8-K",
-      "accession": "0001628280-26-063314",
-      "filed": "2026-09-24",
-      "quote": "Q4 2026 Outlook Revenue $21.8 - $22.6 billion Non-GAAP gross billings (1) $31.4 - $32.4 billion Net income $368 - $408 million Non-GAAP net income (1) $454 - $494 million Diluted earnings per share $4.58 - $5.08 Non-GAAP diluted earnings per share (1) $5.65 - $6.15 Estimated outstanding diluted weighted average shares 79.2 million Dividend TD SYNNEX announced today that its Board of Directors declared a quarterly cash dividend of $0.48 per common share. The dividend is payable on October 30, 2026 to stockholders of record as of the close of business on October 16, 2026."
-    },
-    "dates": {
-      "announced": "2026-09-24",
-      "record": "2026-10-16",
-      "ex": "2026-10-16",
-      "pay": "2026-10-30"
-    },
-    "exDateRule": true,
-    "cash": {
-      "amount": "0.48",
       "currency": "USD"
     },
     "frequency": "quarterly"
@@ -842,35 +552,6 @@
     "frequency": "other"
   },
   {
-    "id": "dividend-0000105132-2026-10-30",
-    "type": "dividend",
-    "company": {
-      "name": "WD 40 CO",
-      "cik": "0000105132",
-      "ticker": "WDFC",
-      "figi": "BBG000BWNV93"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/105132/000010513226000086/wdfc-20261021xexx991.htm",
-      "form": "8-K",
-      "accession": "0000105132-26-000086",
-      "filed": "2026-10-21",
-      "quote": "On October 8, 2026, the Board of Directors declared a quarterly cash dividend of $1.02 per share. The dividend is payable on October 30, 2026, to stockholders of record at the close of business on October 19, 2026.."
-    },
-    "dates": {
-      "announced": "2026-10-21",
-      "record": "2026-10-19",
-      "ex": "2026-10-19",
-      "pay": "2026-10-30"
-    },
-    "exDateRule": true,
-    "cash": {
-      "amount": "1.02",
-      "currency": "USD"
-    },
-    "frequency": "quarterly"
-  },
-  {
     "id": "dividend-0000765880-2026-10-30",
     "type": "dividend",
     "company": {
@@ -930,35 +611,6 @@
     "frequency": "quarterly"
   },
   {
-    "id": "dividend-0000110621-2026-10-30",
-    "type": "dividend",
-    "company": {
-      "name": "RPM INTERNATIONAL INC",
-      "cik": "0000110621",
-      "ticker": "RPM",
-      "figi": "BBG000DCNK80"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/110621/000119312526420478/d147407dex991.htm",
-      "form": "8-K",
-      "accession": "0001193125-26-420478",
-      "filed": "2026-10-13",
-      "quote": "(NYSE: RPM) today announced at its annual meeting of stockholders that its board of directors declared a regular quarterly cash dividend of $0.57 per share, payable on October 30, 2026, to stockholders of record as of October 20, 2026."
-    },
-    "dates": {
-      "announced": "2026-10-13",
-      "record": "2026-10-20",
-      "ex": "2026-10-20",
-      "pay": "2026-10-30"
-    },
-    "exDateRule": true,
-    "cash": {
-      "amount": "0.57",
-      "currency": "USD"
-    },
-    "frequency": "quarterly"
-  },
-  {
     "id": "dividend-0001503584-2026-11-05",
     "type": "dividend",
     "company": {
@@ -988,64 +640,6 @@
     "frequency": "other"
   },
   {
-    "id": "dividend-0001571996-2026-10-30",
-    "type": "dividend",
-    "company": {
-      "name": "Dell Technologies Inc.",
-      "cik": "0001571996",
-      "ticker": "DELL",
-      "figi": "BBG00DW3SZS1"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1571996/000157199626000039/exhibit991earnings8kq2fy27.htm",
-      "form": "8-K",
-      "accession": "0001571996-26-000039",
-      "filed": "2026-09-01",
-      "quote": "Additionally, on Sept. 1 the company's board of directors declared a quarterly cash dividend of $0.63 per common share, which will be payable on Oct. 30 to shareholders of record as of Oct. 20."
-    },
-    "dates": {
-      "announced": "2026-09-01",
-      "record": "2026-10-20",
-      "ex": "2026-10-20",
-      "pay": "2026-10-30"
-    },
-    "exDateRule": true,
-    "cash": {
-      "amount": "0.63",
-      "currency": "USD"
-    },
-    "frequency": "quarterly"
-  },
-  {
-    "id": "dividend-0000100591-2026-10-30",
-    "type": "dividend",
-    "company": {
-      "name": "ARGAN INC",
-      "cik": "0000100591",
-      "ticker": "AGX",
-      "figi": "BBG000K4J3T0"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/100591/000110465926106321/agx-20260909xex99d1.htm",
-      "form": "8-K",
-      "accession": "0001104659-26-106321",
-      "filed": "2026-09-09",
-      "quote": "INCREASES QUARTERLY DIVIDEND BY 40% TO $0.70 PER COMMON SHARE September 9, 2026 - ARLINGTON, VA - Argan, Inc. (NYSE: AGX) (\"Argan\" or the \"Company\") today announces that its Board of Directors declared a 40% increase in the quarterly cash dividend, raising it from $0.50 to $0.70 per common share. The dividend will be payable on October 30, 2026, to stockholders of record at the close of business on October 22, 2026."
-    },
-    "dates": {
-      "announced": "2026-09-09",
-      "record": "2026-10-22",
-      "ex": "2026-10-22",
-      "pay": "2026-10-30"
-    },
-    "exDateRule": true,
-    "cash": {
-      "amount": "0.70",
-      "currency": "USD"
-    },
-    "frequency": "quarterly"
-  },
-  {
     "id": "dividend-0000080424-2026-11-16",
     "type": "dividend",
     "company": {
@@ -1070,35 +664,6 @@
     "exDateRule": true,
     "cash": {
       "amount": "1.0885",
-      "currency": "USD"
-    },
-    "frequency": "quarterly"
-  },
-  {
-    "id": "dividend-0000314489-2026-10-30",
-    "type": "dividend",
-    "company": {
-      "name": "FIRST BUSEY CORP",
-      "cik": "0000314489",
-      "ticker": "BUSE",
-      "figi": "BBG000JNCBF4"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/314489/000031448926000063/buse-20261013.htm",
-      "form": "8-K",
-      "accession": "0000314489-26-000063",
-      "filed": "2026-10-13",
-      "quote": "On October 13, 2026, First Busey Corporation declared a quarterly cash dividend of $0.26 per share on its outstanding shares of common stock. The dividend is payable on October 30, 2026, to stockholders of record as of October 23, 2026."
-    },
-    "dates": {
-      "announced": "2026-10-13",
-      "record": "2026-10-23",
-      "ex": "2026-10-23",
-      "pay": "2026-10-30"
-    },
-    "exDateRule": true,
-    "cash": {
-      "amount": "0.26",
       "currency": "USD"
     },
     "frequency": "quarterly"
@@ -1188,31 +753,6 @@
       "currency": "USD"
     },
     "frequency": "quarterly"
-  },
-  {
-    "id": "reverse-split-0002041829-2026-10-23",
-    "type": "reverse-split",
-    "company": {
-      "name": "ChowChow Cloud International Holdings Ltd",
-      "cik": "0002041829",
-      "ticker": "CHOW",
-      "figi": "BBG01T5W84J2"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/2041829/000149315226049454/ex99-1.htm",
-      "form": "6-K",
-      "accession": "0001493152-26-049454",
-      "filed": "2026-10-30",
-      "quote": "Following the Company's 1-for-10 reverse share split and redesignation, approved by shareholders on September 14, 2026 and effective October 23, 2026, these amounts were adjusted to 86,207 Class A Ordinary Shares at US$5.80 per share. On October 26, 2026, the Company received the balance of the purchase price, completing payment of the full US$500,000. On October 29, 2026, the transaction closed and the Company issued 86,207 restricted Class A Ordinary Shares to the investor."
-    },
-    "dates": {
-      "announced": "2026-10-30",
-      "effective": "2026-10-23"
-    },
-    "ratio": {
-      "new": 1,
-      "old": 10
-    }
   },
   {
     "id": "dividend-0000721994-2026-11-05",
@@ -1418,57 +958,6 @@
     "frequency": "quarterly"
   },
   {
-    "id": "reverse-split-0000798528-2026-10-29",
-    "type": "reverse-split",
-    "company": {
-      "name": "ODYSSEY MARINE EXPLORATION INC",
-      "cik": "0000798528",
-      "ticker": "OMEX",
-      "figi": "BBG000JJVJF5"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/798528/000119312526423422/d188581dex991.htm",
-      "form": "8-K",
-      "accession": "0001193125-26-423422",
-      "filed": "2026-10-16",
-      "quote": "The Company also announced that it will effect a 1-for-25 reverse stock split of its common stock on October 28, 2026. Following the reverse stock split, Odyssey's common stock will continue to trade on The Nasdaq Capital Market under the symbol \"OMEX\" and under a new CUSIP number 676118300. Odyssey's common stock will begin trading on a reverse stock split-adjusted basis when the market opens on October 29, 2026."
-    },
-    "dates": {
-      "announced": "2026-10-16",
-      "effective": "2026-10-29",
-      "ex": "2026-10-29"
-    },
-    "ratio": {
-      "new": 1,
-      "old": 25
-    }
-  },
-  {
-    "id": "reverse-split-0001527541-2026-10-29",
-    "type": "reverse-split",
-    "company": {
-      "name": "Wheeler Real Estate Investment Trust, Inc.",
-      "cik": "0001527541",
-      "ticker": "WHLR",
-      "figi": "BBG0025F8B94"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1527541/000152754126000407/whlr-20261021.htm",
-      "form": "8-K",
-      "accession": "0001527541-26-000407",
-      "filed": "2026-10-26",
-      "quote": "Charter Amendments for One-for-Six Reverse Stock Split On October 26, 2026, in connection with a one-for-six reverse stock split (the \" Reverse Stock Split \") of the common stock, $0.01 par value per share (the \"Common Stock\"), of Wheeler Real Estate Investment Trust, Inc. (the \"Company\"), to be effective on October 29, 2026 the Company filed two Articles of Amendment to its charter with the State Department of Assessments and Taxation of Maryland that provide for: i a one-for-six Reverse Stock Split of the Common Stock, to be effective at 5:00 p.m. Eastern Time (the \" Effective Time \") on..."
-    },
-    "dates": {
-      "announced": "2026-10-26",
-      "effective": "2026-10-29"
-    },
-    "ratio": {
-      "new": 1,
-      "old": 6
-    }
-  },
-  {
     "id": "reverse-split-0001956439-2026-10-29",
     "type": "reverse-split",
     "company": {
@@ -1491,31 +980,6 @@
     "ratio": {
       "new": 1,
       "old": 10
-    }
-  },
-  {
-    "id": "reverse-split-0001956741-2026-10-29",
-    "type": "reverse-split",
-    "company": {
-      "name": "Zone Frontier Inc.",
-      "cik": "0001956741",
-      "ticker": "ZONE",
-      "figi": "BBG01JPMJ5Z1"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1956741/000121390026113843/ea0310062-8k_zone.htm",
-      "form": "8-K",
-      "accession": "0001213900-26-113843",
-      "filed": "2026-10-29",
-      "quote": "...of the Nevada Revised Statutes (the \"NRS\") with the Secretary of State of the State of Nevada (the \"Certificate of Change\") to effect a 1-for-60 reverse stock split of the Company's common stock, par value $0.0001 per share (the \"Common Stock\"), together with a corresponding decrease in the number of authorized shares of Common Stock and preferred stock of the Company (the \"Reverse Stock Split\"). The Reverse Stock Split will become effective at 9:01 p.m. Pacific Time on October 29, 2026 (the \"Effective Time\"). At the Effective Time, every 60 shares of Common Stock issued and outstanding will..."
-    },
-    "dates": {
-      "announced": "2026-10-29",
-      "effective": "2026-10-29"
-    },
-    "ratio": {
-      "new": 1,
-      "old": 60
     }
   },
   {
@@ -1974,31 +1438,6 @@
     "ratio": {
       "new": 1,
       "old": 10
-    }
-  },
-  {
-    "id": "reverse-split-0001943421-2026-10-30",
-    "type": "reverse-split",
-    "company": {
-      "name": "Rubico Inc.",
-      "cik": "0001943421",
-      "ticker": "RUBI",
-      "figi": "BBG01H49V0X6"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1943421/000117184326006911/exh_991.htm",
-      "form": "6-K",
-      "accession": "0001171843-26-006911",
-      "filed": "2026-10-28",
-      "quote": "Exhibit 99.1 Rubico Inc. Announces Reverse Stock Split ATHENS, Greece, Oct. 28, 2026 (GLOBE NEWSWIRE) -- Rubico Inc. (Nasdaq: RUBI) (the \"Company\" or \"Rubico\"), a global provider of shipping transportation services specializing in the ownership of vessels, announced today that its board of directors (the \"Board\") has determined to effect a 1 for 25 reverse stock split (the \"Reverse Stock Split\") of the Company's issued common shares, par value $0.01 (the \"Common Shares\"), effective at the opening of trading on October 30, 2026. Reverse Stock Split The Reverse Stock Split will be effective,..."
-    },
-    "dates": {
-      "announced": "2026-10-28",
-      "effective": "2026-10-30"
-    },
-    "ratio": {
-      "new": 1,
-      "old": 25
     }
   },
   {
@@ -10888,32 +10327,6 @@
     "frequency": "quarterly"
   },
   {
-    "id": "merger-0001739410-2026-11-20",
-    "type": "merger",
-    "company": {
-      "name": "Avenzo Therapeutics, Inc.",
-      "cik": "0001739410",
-      "ticker": "AVZO",
-      "figi": "BBG011PFKF54"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1739410/000119312526478423/d128039d8k.htm",
-      "form": "8-K",
-      "accession": "0001193125-26-478423",
-      "filed": "2026-11-25",
-      "quote": "...accounting standards provided pursuant to Section 13(a) of the Exchange Act. ☐ Explanatory Note On November 20, 2026, Rallybio Corporation, a Delaware corporation (\"Rallybio\"), completed its previously announced merger with Avenzo Therapeutics, Inc., a Delaware corporation (\"Avenzo\"), in accordance... ...held as treasury stock by Avenzo or held or owned by Rallybio, Merger Sub or any subsidiary of Rallybio or Avenzo) was converted into the right to receive approximately 0.2611 shares of the Company's common stock, based on an exchange ratio of 0.2611 (the \"Exchange Ratio\"), and each share of Avenzo Class A common stock issued in the Concurrent Financing was converted into the right to receive a number of shares of..."
-    },
-    "dates": {
-      "announced": "2026-11-25",
-      "effective": "2026-11-20"
-    },
-    "ratio": {
-      "new": 0.2611,
-      "old": 1
-    },
-    "acquirer": "Rallybio Corporation"
-  },
-  {
     "id": "reverse-split-0001009891-2026-11-20",
     "type": "reverse-split",
     "company": {
@@ -12123,6 +11536,30 @@
     }
   },
   {
+    "id": "reverse-split-0001787297-2026-11-24",
+    "type": "reverse-split",
+    "company": {
+      "name": "Remix Therapeutics, Inc.",
+      "cik": "0001787297",
+      "ticker": "PASG"
+    },
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1787297/000119312526482130/d191677d8k.htm",
+      "form": "8-K",
+      "accession": "0001193125-26-482130",
+      "filed": "2026-11-30",
+      "quote": "Effective at 5:00 p.m., Eastern Time on November 24, 2026, our company effected a reverse stock split at a ratio of 1-for-6 (the \" Reverse Stock Split \"). Effective at 5:02 p.m., Eastern Time on November 24, 2026, the parties to the Merger Agreement consummated the Mergers, and Remix became a wholly owned subsidiary of the Company. Effective at 5:03 p.m., Eastern Time on November 24, 2026, the Company changed its name from \"Passage Bio, Inc.\" to \"Remix Therapeutics, Inc.\" Following the completion of the Merger, the business conducted by the Company became primarily the business conducted by..."
+    },
+    "dates": {
+      "announced": "2026-11-30",
+      "effective": "2026-11-24"
+    },
+    "ratio": {
+      "new": 1,
+      "old": 6
+    }
+  },
+  {
     "id": "reverse-split-0001804469-2026-11-24",
     "type": "reverse-split",
     "company": {
@@ -12968,6 +12405,31 @@
     }
   },
   {
+    "id": "reverse-split-0001859807-2026-11-27",
+    "type": "reverse-split",
+    "company": {
+      "name": "Profusa, Inc.",
+      "cik": "0001859807",
+      "ticker": "PFSA",
+      "figi": "BBG011J0RLZ1"
+    },
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1859807/000121390026124987/ea0313961-8k_profusa.htm",
+      "form": "8-K",
+      "accession": "0001213900-26-124987",
+      "filed": "2026-11-30",
+      "quote": "Accordingly, the Company's Chief Financial Officer approved a one-for-eight (1:8) reverse stock split (the \"Reverse Stock Split\") of the Company's common stock and the filing of the Amendment to effectuate the Reverse Stock Split. The Amendment was filed with the Secretary of State of the State of Delaware and the Reverse Stock Split will become effective in accordance with the terms of the Amendment at 12:01 a.m. Eastern Time on November 27, 2026 (the \"Effective Time\"), and the Company's common stock will open for trading on The Nasdaq Capital Market on November 27, 2026 on a post-split..."
+    },
+    "dates": {
+      "announced": "2026-11-30",
+      "effective": "2026-11-27"
+    },
+    "ratio": {
+      "new": 1,
+      "old": 8
+    }
+  },
+  {
     "id": "reverse-split-0001928581-2026-11-27",
     "type": "reverse-split",
     "company": {
@@ -13651,6 +13113,30 @@
       "currency": "USD"
     },
     "frequency": "other"
+  },
+  {
+    "id": "merger-0001819928-2026-11-30",
+    "type": "merger",
+    "company": {
+      "name": "DoubleVerify Holdings, Inc.",
+      "cik": "0001819928",
+      "ticker": "DV"
+    },
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1819928/000110465926132642/tm2630612d1_8k.htm",
+      "form": "8-K",
+      "accession": "0001104659-26-132642",
+      "filed": "2026-11-30",
+      "quote": "On November 30, 2026, the Company completed its merger with Merger Sub pursuant to the terms of the Merger Agreement, whereby Merger Sub merged with and into the Company, in accordance with the Delaware General Corporation Law, as amended (the \" DGCL \"), with the Company continuing as the surviving... ...prior to the Effective Time (each, a \" Share \" and collectively, the \" Shares \") was automatically canceled and converted into the right to receive $13.60 in cash, without interest and subject to deduction of any required tax withholding (the \" Merger Consideration \"), except for any Shares held (a) by the Company (including those held in the Company's treasury) or owned, directly or indirectly, by Parent, Merger..."
+    },
+    "dates": {
+      "announced": "2026-11-30",
+      "effective": "2026-11-30"
+    },
+    "cash": {
+      "amount": "13.60",
+      "currency": "USD"
+    }
   },
   {
     "id": "reverse-split-0001162194-2026-11-30",
@@ -15055,6 +14541,55 @@
     "frequency": "quarterly"
   },
   {
+    "id": "merger-0000703604-2026-12-01",
+    "type": "merger",
+    "company": {
+      "name": "Distribution Solutions Group, Inc.",
+      "cik": "0000703604",
+      "ticker": "DSGR",
+      "figi": "BBG000BN2HQ8"
+    },
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/703604/000119312526483088/d121289dex991.htm",
+      "form": "8-K",
+      "accession": "0001193125-26-483088",
+      "filed": "2026-12-01",
+      "quote": "The merger became effective on December 1, 2026, and was completed pursuant to the Agreement and Plan of Merger, dated as of July 15, 2026. At the effective time of the merger, each outstanding share of DSG common stock, other than certain excluded shares and shares as to which appraisal rights under Section 262 of the Delaware General Corporation Law have been properly demanded and not withdrawn or lost, was converted into the right to receive $35.00 in cash, without interest and subject to any required tax withholding."
+    },
+    "dates": {
+      "announced": "2026-12-01",
+      "effective": "2026-12-01"
+    },
+    "cash": {
+      "amount": "35.00",
+      "currency": "USD"
+    }
+  },
+  {
+    "id": "merger-0001057060-2026-12-01",
+    "type": "merger",
+    "company": {
+      "name": "MARINEMAX INC",
+      "cik": "0001057060",
+      "ticker": "HZO"
+    },
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1057060/000119312526483675/d194454d8k.htm",
+      "form": "8-K",
+      "accession": "0001193125-26-483675",
+      "filed": "2026-12-01",
+      "quote": "On December 1, 2026, on the terms and subject to the conditions set forth in the Merger Agreement and in accordance with the FBCA, the Merger was consummated. ...Company Common Stock held by the Company or owned, directly or indirectly, by Parent or Merger Sub) was converted automatically into the right to receive an amount in cash equal to $53.00 per share, without interest (the \"Merger Consideration\")."
+    },
+    "dates": {
+      "announced": "2026-12-01",
+      "effective": "2026-12-01"
+    },
+    "cash": {
+      "amount": "53.00",
+      "currency": "USD"
+    }
+  },
+  {
     "id": "reverse-split-0001108205-2026-11-30",
     "type": "reverse-split",
     "company": {
@@ -15078,6 +14613,57 @@
     "ratio": {
       "new": 1,
       "old": 12
+    }
+  },
+  {
+    "id": "reverse-split-0001450704-2026-12-01",
+    "type": "reverse-split",
+    "company": {
+      "name": "Vivakor, Inc.",
+      "cik": "0001450704",
+      "ticker": "VIVK",
+      "figi": "BBG000NHCWQ4"
+    },
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1450704/000182912626013002/vivakor_ex99-1.htm",
+      "form": "8-K",
+      "accession": "0001829126-26-013002",
+      "filed": "2026-12-01",
+      "quote": "Exhibit 99.1 Vivakor Announces 1-for-15 Reverse Stock Split Dallas, TX - GlobeNewswire - November 25, 2026 - Vivakor, Inc. (Nasdaq: VIVK) (\"Vivakor\" or the \"Company\"), an integrated provider of energy transportation, storage, reuse, and remediation services, today announced a 1-for-15 reverse stock split of its issued and outstanding common stock (the \"Reverse Stock Split\"). The Reverse Stock Split is expected to become effective at the opening of trading on the Nasdaq Capital Market on December 1, 2026 under the existing ticker symbol \"VIVK.\" The Reverse Stock Split is intended to increase..."
+    },
+    "dates": {
+      "announced": "2026-12-01",
+      "effective": "2026-12-01"
+    },
+    "ratio": {
+      "new": 1,
+      "old": 15
+    }
+  },
+  {
+    "id": "reverse-split-0001857086-2026-12-01",
+    "type": "reverse-split",
+    "company": {
+      "name": "TruGolf Holdings, Inc.",
+      "cik": "0001857086",
+      "ticker": "TRUG",
+      "figi": "BBG012LSMN95"
+    },
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1857086/000149315226054772/form8-k.htm",
+      "form": "8-K",
+      "accession": "0001493152-26-054772",
+      "filed": "2026-12-01",
+      "quote": "...of Change (the \"Certificate of Change\") pursuant to Section 78.209 of the Nevada Revised Statutes (the \"NRS\") to effect a one-for-five (1-for-5) reverse stock split (the \"Reverse Split\") of the Company's issued and outstanding common stock, par value $0.0001 per share (the \"Common Stock\"). The Reverse Split became effective as of 12:01 a.m. Eastern Time on December 1, 2026 (the \"Effective Time\"), and the Class A common stock began trading on The Nasdaq Stock Market LLC on a split-adjusted basis at the market open on December 1, 2026 under the existing trading symbol \"TRUG.\". Pursuant to..."
+    },
+    "dates": {
+      "announced": "2026-12-01",
+      "effective": "2026-12-01",
+      "ex": "2026-12-01"
+    },
+    "ratio": {
+      "new": 1,
+      "old": 5
     }
   },
   {
@@ -17463,6 +17049,35 @@
     "frequency": "quarterly"
   },
   {
+    "id": "dividend-0000737875-2026-12-30",
+    "type": "dividend",
+    "company": {
+      "name": "FIRST KEYSTONE CORP",
+      "cik": "0000737875",
+      "ticker": "FKYS",
+      "figi": "BBG000BSRCK7"
+    },
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/737875/000073787526000043/fkys-ex99d1.htm",
+      "form": "8-K",
+      "accession": "0000737875-26-000043",
+      "filed": "2026-12-01",
+      "quote": "Exhibit 99.1 FIRST KEYSTONE CORPORATION ANNOUNCES FOURTH QUARTER DIVIDEND Berwick, Pennsylvania - December 1, 2026 - First Keystone Corporation (the \"Corporation\") (OTCID: FKYS), parent company of First Keystone Community Bank, declared a $0.28 per share quarterly cash dividend to shareholders of record as of December 10, 2026, payable December 30, 2026."
+    },
+    "dates": {
+      "announced": "2026-12-01",
+      "record": "2026-12-10",
+      "ex": "2026-12-10",
+      "pay": "2026-12-30"
+    },
+    "exDateRule": true,
+    "cash": {
+      "amount": "0.28",
+      "currency": "USD"
+    },
+    "frequency": "quarterly"
+  },
+  {
     "id": "dividend-0000750574-2026-12-28",
     "type": "dividend",
     "company": {
@@ -17956,6 +17571,31 @@
     "frequency": "quarterly"
   },
   {
+    "id": "reverse-split-0001435064-2026-12-11",
+    "type": "reverse-split",
+    "company": {
+      "name": "CEMTREX INC",
+      "cik": "0001435064",
+      "ticker": "CETX",
+      "figi": "BBG000GC6D82"
+    },
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1435064/000143774926038564/cetx20261201_8k.htm",
+      "form": "8-K",
+      "accession": "0001437749-26-038564",
+      "filed": "2026-12-01",
+      "quote": "The Board of Directors of Cemtrex, Inc., a Delaware corporation (the \"Company\"), has approved a reverse stock split of the Company's issued and outstanding shares of common stock, par value $0.001 per share (\"Common Stock\"), at a ratio of 1-for-6 (the \"Reverse Split\"). The Reverse Split will become effective on Friday, December 11, 2026, at 12:01 a.m. Eastern Time (the \"Effective Time\"). As previously disclosed, by written consent dated November 6, 2026, the Company's stockholders approved the Reverse Split, at a specific ratio, within a fixed range, to be determined by the Board in its sole..."
+    },
+    "dates": {
+      "announced": "2026-12-01",
+      "effective": "2026-12-11"
+    },
+    "ratio": {
+      "new": 1,
+      "old": 6
+    }
+  },
+  {
     "id": "dividend-0000910606-2027-01-05",
     "type": "dividend",
     "company": {
@@ -18070,6 +17710,35 @@
       "currency": "USD"
     },
     "frequency": "quarterly"
+  },
+  {
+    "id": "dividend-0000094344-2026-12-30",
+    "type": "dividend",
+    "company": {
+      "name": "STEWART INFORMATION SERVICES CORP",
+      "cik": "0000094344",
+      "ticker": "STC",
+      "figi": "BBG000D6YCQ9"
+    },
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/94344/000110465926133368/tm2630935d1_ex99-1.htm",
+      "form": "8-K",
+      "accession": "0001104659-26-133368",
+      "filed": "2026-12-01",
+      "quote": "Box 2029, Houston, Texas 77252-2029 www.stewart.com Contact: David Hisey, CFO, (713) 625-8043 Kathryn Bass, Investor Relations, (713) 625-8633 F O R I M M E D I A T E R E L E A S E STEWART INFORMATION SERVICES CORPORATION DECLARES FOURTH QUARTER DIVIDEND HOUSTON (December 1, 2026) - Stewart Information Services Corporation ( NYSE:STC ) today announced that its Board of Directors declared a cash dividend of $0.55 per share for the fourth quarter 2026, payable December 30, 2026, to common stockholders of record on December 15, 2026."
+    },
+    "dates": {
+      "announced": "2026-12-01",
+      "record": "2026-12-15",
+      "ex": "2026-12-15",
+      "pay": "2026-12-30"
+    },
+    "exDateRule": true,
+    "cash": {
+      "amount": "0.55",
+      "currency": "USD"
+    },
+    "frequency": "other"
   },
   {
     "id": "dividend-0000108516-2026-12-29",
@@ -19583,6 +19252,34 @@
     "frequency": "quarterly"
   },
   {
+    "id": "dividend-0001841425-2026-12-18-special",
+    "type": "dividend",
+    "company": {
+      "name": "Verde Clean Fuels, Inc.",
+      "cik": "0001841425",
+      "ticker": "VGAS",
+      "figi": "BBG00ZHS5YQ4"
+    },
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1841425/000162828026076490/vgasw-20261130.htm",
+      "form": "8-K",
+      "accession": "0001628280-26-076490",
+      "filed": "2026-12-01",
+      "quote": "On November 30, 2026, the Board of Directors (the \"Board\") of Verde Clean Fuels, Inc. (the \"Company\") declared a special cash dividend of $0.54 per share of the Company's Class A common stock, par value $0.0001 per share (the \"Class A Common Stock\", and such cash dividend, the \"Special Dividend\"), expected to be paid on December 18, 2026 to holders of record of Class A Common Stock as of the close of business on December 14, 2026 (the \"Record Date\")."
+    },
+    "dates": {
+      "announced": "2026-12-01",
+      "record": "2026-12-14",
+      "ex": "2026-12-21",
+      "pay": "2026-12-18"
+    },
+    "cash": {
+      "amount": "0.54",
+      "currency": "USD"
+    },
+    "frequency": "special"
+  },
+  {
     "id": "dividend-0000820313-2027-01-13",
     "type": "dividend",
     "company": {
@@ -20452,6 +20149,36 @@
     "frequency": "other"
   },
   {
+    "id": "dividend-0001585389-2027-01-15",
+    "type": "dividend",
+    "company": {
+      "name": "SmartStop Self Storage REIT, Inc.",
+      "cik": "0001585389",
+      "ticker": "SMA",
+      "figi": "BBG01T1Z99G0"
+    },
+    "dates": {
+      "announced": "2026-12-01",
+      "record": "2026-12-31",
+      "ex": "2026-12-31",
+      "pay": "2027-01-15"
+    },
+    "exDateRule": true,
+    "cash": {
+      "amount": "0.13589041",
+      "currency": "USD"
+    },
+    "frequency": "monthly",
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1585389/000119312526483800/ck0001585389-20261201.htm",
+      "form": "8-K",
+      "accession": "0001193125-26-483800",
+      "filed": "2026-12-01",
+      "quote": "[Record Date | Payment Date | Common Stock, per share] [December 31, 2026 | January 15, 2027 | $0.13589041]",
+      "table": true
+    }
+  },
+  {
     "id": "dividend-0001627272-2027-01-15",
     "type": "dividend",
     "company": {
@@ -20917,6 +20644,35 @@
     "frequency": "quarterly"
   },
   {
+    "id": "dividend-0001401521-2027-01-11-special",
+    "type": "dividend",
+    "company": {
+      "name": "AMERICAN COASTAL INSURANCE Corp",
+      "cik": "0001401521",
+      "ticker": "ACIC",
+      "figi": "BBG000TKFJQ7"
+    },
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1401521/000140152126000047/acic-ex99_1.htm",
+      "form": "8-K",
+      "accession": "0001401521-26-000047",
+      "filed": "2026-11-30",
+      "quote": "PETERSBURG, Fla., Nov. 30, 2026 - American Coastal Insurance Corporation (Nasdaq Ticker: ACIC) (\"the Company\", \"American Coastal\" or \"ACIC\"), the insurance holding company of American Coastal Insurance Company, today announced that its Board of Directors declared a special cash dividend of $0.75 per share of common stock outstanding, payable on January 11, 2027, to shareholders of record on January 4, 2027."
+    },
+    "dates": {
+      "announced": "2026-11-30",
+      "record": "2027-01-04",
+      "ex": "2027-01-04",
+      "pay": "2027-01-11"
+    },
+    "exDateRule": true,
+    "cash": {
+      "amount": "0.75",
+      "currency": "USD"
+    },
+    "frequency": "special"
+  },
+  {
     "id": "dividend-0001591670-2027-01-15",
     "type": "dividend",
     "company": {
@@ -21256,6 +21012,35 @@
     "exDateRule": true,
     "cash": {
       "amount": "1.82",
+      "currency": "USD"
+    },
+    "frequency": "quarterly"
+  },
+  {
+    "id": "dividend-0000317540-2027-02-05",
+    "type": "dividend",
+    "company": {
+      "name": "Coca-Cola Consolidated, Inc.",
+      "cik": "0000317540",
+      "ticker": "COKE",
+      "figi": "BBG000BG1SX2"
+    },
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/317540/000162828026076477/coke-20261201.htm",
+      "form": "8-K",
+      "accession": "0001628280-26-076477",
+      "filed": "2026-12-01",
+      "quote": "On December 1, 2026, Coca-Cola Consolidated, Inc. (the \"Company\") announced that the Company's Board of Directors declared a regular quarterly cash dividend of $0.50 per share on the Common Stock and the Class B Common Stock of the Company, each payable on February 5, 2027 to stockholders of record as of the close of business on January 22, 2027."
+    },
+    "dates": {
+      "announced": "2026-12-01",
+      "record": "2027-01-22",
+      "ex": "2027-01-22",
+      "pay": "2027-02-05"
+    },
+    "exDateRule": true,
+    "cash": {
+      "amount": "0.50",
       "currency": "USD"
     },
     "frequency": "quarterly"
