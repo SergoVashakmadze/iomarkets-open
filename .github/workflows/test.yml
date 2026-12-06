@@ -24,3 +24,12 @@ jobs:
       - uses: ./bench
         with:
           files: bench/samples/xml/*-valid.xml
+      # The agent-readiness check as other repos use it: its GitHub Action, on a read-only sample API, then on this site's MCP server.
+      - uses: ./aicheck
+        with:
+          spec: aicheck/samples/readonly-api.json
+          min-score: '90'
+      - uses: ./aicheck
+        with:
+          mcp: https://iomarkets.tech/mcp
+          min-score: '90'
