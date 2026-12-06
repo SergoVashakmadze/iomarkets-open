@@ -1,0 +1,45 @@
+name: Agent-readiness check for financial APIs
+description: Check an OpenAPI description or a remote MCP server's tool list for what AI agents need from a financial API (units, time zones, idempotency, confirmation before payments, scoped credentials). Each issue is annotated.
+author: IoMarkets
+branding:
+  icon: check-circle
+  color: purple
+
+inputs:
+  spec:
+    description: "An OpenAPI (3.x or Swagger 2) description or a saved MCP tools/list result, as a JSON file in the repo or a public URL. Leave empty when using mcp."
+    default: ""
+  mcp:
+    description: "The URL of a remote MCP server to read (initialize, then tools/list; no tool is called). Leave empty when using spec."
+    default: ""
+  min-score:
+    description: "Fail the job under this score (0-100). Default: only failed checks fail it."
+    default: ""
+  strict:
+    description: "true to fail on warnings too."
+    default: "false"
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 24
+    - shell: bash
+      env:
+        SPEC: ${{ inputs.spec }}
+        MCP: ${{ inputs.mcp }}
+        MIN_SCORE: ${{ inputs.min-score }}
+        STRICT: ${{ inputs.strict }}
+      run: |
+        set -euo pipefail
+        flags=(--github)
+        [ -n "$MIN_SCORE" ] && flags+=(--min-score "$MIN_SCORE")
+        [ "$STRICT" = "true" ] && flags+=(--strict)
+        if [ -n "$MCP" ] && [ -z "$SPEC" ]; then
+          node "$GITHUB_ACTION_PATH/cli.ts" "${flags[@]}" --mcp "$MCP"
+        elif [ -n "$SPEC" ] && [ -z "$MCP" ]; then
+          node "$GITHUB_ACTION_PATH/cli.ts" "${flags[@]}" "$SPEC"
+        else
+          echo "::error::Give exactly one of spec or mcp."; exit 1
+        fi

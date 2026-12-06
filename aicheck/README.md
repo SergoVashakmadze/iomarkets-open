@@ -28,7 +28,8 @@ issuers' own contract lists). Live at https://iomarkets.tech/ai-check.
   trading tools marked destructive. `fetchSpec` and `fetchMcpTools` (initialize, then tools/list) read remote ones.
 
 - `cli.ts`: the agent-readiness check on the command line, for CI. `node aicheck/cli.ts openapi.json`, a URL, or
-  `--mcp https://example.com/mcp`; `--json`, `--github` annotations, `--min-score 90`, `--strict`. Exit 1 when a
+  `--mcp https://example.com/mcp`; `--json`, `--github` annotations, `--min-score 90`, `--strict`. Also a GitHub Action: `uses: SergoVashakmadze/iomarkets-open/aicheck@main` with `spec:` or `mcp:` (and
+  `min-score:`, `strict:`). Exit 1 when a
   check fails or the score is under the minimum, 2 when the input can't be read. Node 24, no install.
 
 Grading uses no model: dates, amounts, split ratios, acquirers, contract addresses and ISINs are read out of

@@ -65,3 +65,14 @@ describe('the command line needs no install', () => {
     expect([...seen].every((f) => f.includes('/aicheck/'))).toBe(true)
   })
 })
+
+describe('the GitHub Action', () => {
+  const y = readFileSync(join(process.cwd(), 'aicheck/action.yml'), 'utf8')
+  it('passes inputs through env (never interpolated into the script) and runs cli.ts', () => {
+    const script = y.slice(y.indexOf('run: |'))
+    expect(script).not.toContain('${{')
+    expect(y).toContain('$GITHUB_ACTION_PATH/cli.ts')
+    for (const i of ['spec:', 'mcp:', 'min-score:', 'strict:']) expect(y).toContain(`  ${i}`)
+  })
+})
+
