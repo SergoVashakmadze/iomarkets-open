@@ -24,8 +24,10 @@ issuers' own contract lists). Live at https://iomarkets.tech/ai-check.
   subjects, the CC0 benchmark, and the sums by engine, kind of asset and question.
 - `src/agentready.ts`: the agent-readiness check for financial APIs (https://iomarkets.tech/agent-ready): an
   OpenAPI description or an MCP tool list checked for amounts with currency and unit (not floats), times with a
-  time zone, identifiers naming their standard, errors, rate limits, idempotency on calls that move money, and
-  trading tools marked destructive. `fetchSpec` and `fetchMcpTools` (initialize, then tools/list) read remote ones.
+  time zone, identifiers naming their standard, errors, rate limits, idempotency on calls that move money, a
+  confirm or dry-run step before money moves, scoped credentials, a stated transaction limit, a way to revoke an
+  agent's access, trading tools marked destructive, and, for calls that place orders, a price collar and a
+  cancel-all-orders call (RTS 6, Delegated Regulation (EU) 2017/589, Art. 15(1)(a) and 12(1)). `fetchSpec` and `fetchMcpTools` (initialize, then tools/list) read remote ones.
 
 - `cli.ts`: the agent-readiness check on the command line, for CI. `node aicheck/cli.ts openapi.json`, a URL, or
   `--mcp https://example.com/mcp`; `--json`, `--github` annotations, `--min-score 90`, `--strict`. Also a GitHub Action: `uses: SergoVashakmadze/iomarkets-open/aicheck@main` with `spec:` or `mcp:` (and

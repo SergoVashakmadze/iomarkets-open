@@ -30,7 +30,7 @@ export const EDGE_CASES: { id: EdgeCase; label: string; types: FixtureType[]; wh
   { id: 'overdrawn', label: 'Negative (overdrawn) closing balance', types: ['camt.053.001.08'], what: 'The closing balance is a debit; opening and entries still add up.' },
   { id: 'reversals', label: 'Reversal entries (RvslInd)', types: ['camt.053.001.08'], what: 'Some entries carry RvslInd true, in the opposite direction.' },
   { id: 'minMaxLength', label: 'Min and max length fields', types: ['camt.053.001.08', 'pacs.008.001.08', 'pain.001.001.09'], what: 'Identifiers and names alternate between 1 character and their maximum length.' },
-  { id: 'structuredAddress', label: 'Structured address (else unstructured lines)', types: ['camt.053.001.08', 'pacs.008.001.08', 'pain.001.001.09'], what: 'StrtNm / BldgNb / PstCd / TwnNm instead of free AdrLine text.' },
+  { id: 'structuredAddress', label: 'Fully structured address (else hybrid)', types: ['camt.053.001.08', 'pacs.008.001.08', 'pain.001.001.09'], what: 'StrtNm / BldgNb / PstCd / TwnNm / Ctry. Without it, addresses are hybrid: TwnNm and Ctry plus up to 2 AdrLine, the minimum CBPR+ accepts.' },
 ];
 
 export type InvalidKind = 'bad-iban-checksum' | 'bad-bic-country' | 'count-mismatch' | 'sum-mismatch' | 'balance-mismatch' | 'duplicate-id' | 'duplicate-uetr' | 'amount-decimals';
@@ -220,10 +220,10 @@ function makeParty(rng: Rng, f: Flags, idx: number, tag: string): Party {
         : [T('StrtNm', street), T('BldgNb', String(rng.int(1, 200))), T('PstCd', rng.digits(5)), T('TwnNm', city), T('Ctry', cc)];
   } else {
     addr = max
-      ? [T('Ctry', cc), T('AdrLine', fill(`${street} ${rng.int(1, 200)}`, 70)), T('AdrLine', fill(city, 70))]
+      ? [T('TwnNm', fill(city, 35)), T('Ctry', cc), T('AdrLine', fill(`${street} ${rng.int(1, 200)}`, 70)), T('AdrLine', fill(rng.digits(5), 70))]
       : min
-        ? [T('Ctry', cc), T('AdrLine', 'A')]
-        : [T('Ctry', cc), T('AdrLine', `${street} ${rng.int(1, 200)}`), T('AdrLine', `${rng.digits(5)} ${city}`)];
+        ? [T('TwnNm', 'T'), T('Ctry', cc), T('AdrLine', 'A')]
+        : [T('TwnNm', city), T('Ctry', cc), T('AdrLine', `${street} ${rng.int(1, 200)}`), T('AdrLine', rng.digits(5))];
   }
   void tag;
   return { name, cc, iban: makeIban(rng, cc), bic: bicFor(rng, cc), addr };

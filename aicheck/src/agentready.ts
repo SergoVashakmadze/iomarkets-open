@@ -4,6 +4,11 @@
 // says its time zone, identifiers name their standard (ISO 4217, ISO 3166, ISIN, LEI, BIC, IBAN), errors and rate
 // limits are described so an agent can act on them, calls that move money take an idempotency key, and MCP tools that
 // trade or pay are marked destructive. Field names with an ISO 20022 equivalent are suggested, not required.
+// Order-entry calls also get two checks drawn from RTS 6 (Commission Delegated Regulation (EU) 2017/589, read from
+// EUR-Lex on 2026-12-06): Art. 15(1)(a) price collars, and Art. 12(1) a kill function that cancels all unexecuted
+// orders at once. RTS 6 binds investment firms, not APIs: the check asks whether an API an agent trades through lets
+// a firm apply those controls, or says it applies them itself. Max order value and volume (Art. 15(1)(b), (c)) are
+// the NO_LIMITS check, which cites them on order calls.
 
 import { checkUrl } from './url.ts';
 
@@ -38,6 +43,14 @@ const LIMIT_WORDS = /(transaction|spending|spend|payment|order|daily|weekly|mont
 const hasLimit = (text: string) => LIMIT_WORDS.test(text.replace(/rate[-_ ]?limit\w*/gi, ' '));
 // A way to stop an agent: suspend, revoke or disable its credential, consent or access (FCA: "stop the agent or revoke its authority").
 const REVOKE_WORDS = /(revoke|suspend|deactivate|disable|pause|halt|stop)\b.*(key|token|agent|credential|consent|mandate|authori[sz]|access|grant)|(key|token|agent|credential|consent|mandate|authori[sz]|access|grant).*(revoke|suspend|deactivate|disable|pause|halt|stop)|kill[-_ ]?switch/i;
+// RTS 6 Art. 15(1)(a): price collars "automatically block or cancel orders that do not meet set price parameters".
+const COLLAR_WORDS = /price[-_ ]?(collar|band|bands|protection|tolerance|deviation|check|guard)|\bcollars?\b|fat[-_ ]?finger|limit[-_ ]?(up|down)|\bluld\b|(away from|more than|beyond|outside|off)[^.]{0,40}(reference|last|market|mid|best|current|traded) price|price[^.]{0,40}\b(rejected|refused|blocked)\b|(rejected|refused|blocked)[^.]{0,40}\bprice\b/i;
+// RTS 6 Art. 12(1): able "to cancel immediately, as an emergency measure, any or all of its unexecuted orders".
+const KILL_WORDS = /kill[-_ ]?(switch|function)|cancel[-_ ]?all|cancelAll|mass[-_ ]?cancel|cancel (all|every)( (open|unexecuted|working|resting))? orders|(all|every)( (open|unexecuted|working|resting))? orders[^.]{0,30}cancel/i;
+// Order entry: a call or tool that places or changes an order (not one that cancels, closes or reads it).
+const ORDER_ENTRY = /(order|orders|trade|trades|buy|sell)/i;
+const NOT_ENTRY = /cancel|close|revoke|status|kill/i;
+const RTS6 = 'RTS 6 (EU 2017/589)';
 const MOVES_MONEY = /(order|orders|trade|trades|payment|payments|transfer|transfers|withdraw|withdrawal|payout|deposit|swap|send|buy|sell|charge|refund|redeem|subscribe)/i;
 
 /** Field names with an ISO 20022 element that means the same, for teams that want to map onto it. */
@@ -156,6 +169,8 @@ const OPENAPI_CHECKS: [string, string][] = [
   ['NO_AGENT_IDENTITY', 'Callers can say they are an agent, and for whom'],
   ['NO_LIMITS', 'Calls that move money state a transaction or size limit'],
   ['NO_REVOKE', 'An agent’s access can be suspended or revoked'],
+  ['NO_PRICE_COLLAR', 'Order calls block orders priced far from the market (price collar, RTS 6 Art. 15)'],
+  ['NO_KILL_SWITCH', 'All open orders can be cancelled at once (kill function, RTS 6 Art. 12)'],
 ];
 
 export function checkOpenApi(spec: Obj): Result {
@@ -172,6 +187,7 @@ export function checkOpenApi(spec: Obj): Result {
   let fields = 0;
   let any429 = false;
   let movers = 0;
+  let orderEntries = 0;
   let agentNamed = false;
   let scoped = false;
   const paths = isObj(spec.paths) ? spec.paths : {};
@@ -212,16 +228,23 @@ export function checkOpenApi(spec: Obj): Result {
       if (!errs.length) issues.push({ level: 'fail', code: 'NO_ERROR_RESPONSES', where, message: 'No error responses: an agent can’t tell a bad request from a rejected order or a retryable outage.', fix: 'Describe the 4xx and 5xx answers, with a machine-readable code and a message.' });
       if (responses['429']) any429 = true;
       const headers = params.filter((p) => p.in === 'header').map((p) => str(p.name).toLowerCase());
-      if (['post', 'put', 'patch', 'delete'].includes(method) && MOVES_MONEY.test(path + ' ' + str(op.operationId))) {
+      // Cancelling an order moves no money: it gets none of the payment checks.
+      const cancels = /cancel|kill/i.test(path + ' ' + str(op.operationId)) || (method === 'delete' && /orders?\/?$/i.test(path));
+      if (['post', 'put', 'patch', 'delete'].includes(method) && MOVES_MONEY.test(path + ' ' + str(op.operationId)) && !cancels) {
         movers++;
         const fs = bodies.flatMap((b) => fieldsOf(b, where, resolve));
         const text = [desc, ...params.map((pp) => `${str(pp.name)} ${str(pp.description)}`), ...fs.map((f) => `${f.name} ${str(f.schema.description)}`), ...Object.values(responses).map((r) => str(deref(r).description))].join(' ');
-        if (!hasLimit(text)) issues.push({ level: 'warn', code: 'NO_LIMITS', where, message: 'This call moves money and nothing says what the largest amount or the daily total may be: an agent has no way to know a limit, and nothing tells you one exists.', fix: 'Document a transaction or daily limit (and the error returned over it), and let the account owner set a lower one for an agent.' });
+        const entry = ORDER_ENTRY.test(path + ' ' + str(op.operationId)) && !NOT_ENTRY.test(path + ' ' + str(op.operationId));
+        if (!hasLimit(text)) issues.push({ level: 'warn', code: 'NO_LIMITS', where, message: `This call moves money and nothing says what the largest amount or the daily total may be: an agent has no way to know a limit, and nothing tells you one exists.${entry ? ` For orders, ${RTS6} Art. 15(1)(b) and (c) ask for maximum order values and volumes.` : ''}`, fix: entry ? 'Document the largest order value and size accepted (and the error returned over them), and let the account owner set lower ones for an agent.' : 'Document a transaction or daily limit (and the error returned over it), and let the account owner set a lower one for an agent.' });
+        if (entry) {
+          orderEntries++;
+          if (!COLLAR_WORDS.test(text)) issues.push({ level: 'warn', code: 'NO_PRICE_COLLAR', where, message: `This call places orders and nothing says an order priced far from the market is blocked: an agent’s mistyped price goes straight to the book. ${RTS6} Art. 15(1)(a) asks for price collars that block or cancel such orders.`, fix: 'Reject orders priced more than a set percentage from the last or reference price (say the band and the error), and let the account owner set a tighter band for an agent.' });
+        }
         const names = [...params.map((p) => str(p.name)), ...bodies.flatMap((b) => fieldsOf(b, where, resolve).map((f) => f.name))];
         if (!names.some((n) => CONFIRM_WORDS.test(n)) && !CONFIRM_WORDS.test(desc)) issues.push({ level: 'warn', code: 'NO_CONFIRMATION', where, message: 'This call moves money and nothing in it lets a person confirm the payee and amount first (no preview, dry-run, confirm or consent field, none described).', fix: 'Add a dry_run or preview mode that returns payee and amount, and a confirmation or consent reference the real call must carry.' });
         if (names.some((n) => AGENT_WORDS.test(n)) || params.some((p) => AGENT_WORDS.test(str(p.name)))) agentNamed = true;
       }
-      if ((method === 'post' || method === 'put') && MOVES_MONEY.test(path + ' ' + str(op.operationId)) && !headers.some((h) => /idempotenc|client[-_]?order[-_]?id|request[-_]?id/.test(h)) && !fieldsOf(bodies[0], where, resolve).some((f) => /idempotenc|client_?order_?id|clientOrderId|request_?id/i.test(f.name))) {
+      if ((method === 'post' || method === 'put') && MOVES_MONEY.test(path + ' ' + str(op.operationId)) && !cancels && !headers.some((h) => /idempotenc|client[-_]?order[-_]?id|request[-_]?id/.test(h)) && !fieldsOf(bodies[0], where, resolve).some((f) => /idempotenc|client_?order_?id|clientOrderId|request_?id/i.test(f.name))) {
         issues.push({ level: 'fail', code: 'NO_IDEMPOTENCY', where, message: 'This call moves money or places an order, and takes no idempotency key: an agent that retries after a timeout can do it twice.', fix: 'Accept an Idempotency-Key header (or a client order id) and document what a repeat returns.' });
       }
     }
@@ -235,7 +258,11 @@ export function checkOpenApi(spec: Obj): Result {
     const schemes = isObj(comps.securitySchemes) ? Object.values(comps.securitySchemes) : [];
     const oauthScopes = schemes.some((sc) => isObj(sc) && isObj(sc.flows) && Object.values(sc.flows).some((fl) => isObj(fl) && isObj(fl.scopes) && Object.keys(fl.scopes).length > 1));
     if (!scoped && !oauthScopes) issues.push({ level: 'warn', code: 'NO_SCOPED_GRANT', where: 'components.securitySchemes', message: 'Calls that move money exist, but no credential can be limited to one action: an agent holding the key can do everything the key can.', fix: 'Offer OAuth 2 scopes (or per-operation security with scopes) such as orders:read and orders:write, so an agent gets a grant per action, and answer 403 outside it.' });
-    if (!agentNamed) issues.push({ level: 'info', code: 'NO_AGENT_IDENTITY', where: 'paths', message: 'Nothing lets a caller say it is an AI agent, or for whom it acts.', fix: 'Accept an agent identifier and an on-behalf-of reference (header or field), and record both in your audit trail.' });
+    if (orderEntries) {
+      const killable = Object.entries(paths).some(([pth, it]) => isObj(it) && ((isObj(it.delete) && /orders?\/?$/i.test(pth)) || (['get', 'post', 'put', 'patch', 'delete'] as const).some((m) => isObj(it[m]) && KILL_WORDS.test(`${pth} ${str((it[m] as Obj).operationId)} ${str((it[m] as Obj).summary)} ${str((it[m] as Obj).description)}`))));
+      if (!killable) issues.push({ level: 'warn', code: 'NO_KILL_SWITCH', where: 'paths', message: `Calls place orders, but none cancels all open orders at once: stopping a runaway agent means cancelling them one by one. ${RTS6} Art. 12(1) asks that any or all unexecuted orders can be cancelled immediately.`, fix: 'Add one call that cancels every open order (DELETE /orders, or cancel_all_orders), optionally per account or per agent credential, and say it is safe to repeat.' });
+    }
+    if (!agentNamed) issues.push({ level: 'info', code: 'NO_AGENT_IDENTITY', where: 'paths', message: 'Nothing lets a caller say it is an AI agent, or for whom it acts.', fix: `Accept an agent identifier and an on-behalf-of reference (header or field), and record both in your audit trail.${orderEntries ? ` For orders, ${RTS6} Art. 12(3) asks that the algorithm and the trader or client behind each order can be identified.` : ''}` });
   }
   const info = isObj(spec.info) ? spec.info : {};
   return {
@@ -267,6 +294,8 @@ const MCP_CHECKS: [string, string][] = [
   ['NO_CONFIRMATION', 'Tools that trade or pay can be confirmed (payee and amount) before they run'],
   ['NO_LIMITS', 'Tools that trade or pay state a transaction or size limit'],
   ['NO_REVOKE', 'An agent’s access can be suspended or revoked'],
+  ['NO_PRICE_COLLAR', 'Order tools block orders priced far from the market (price collar, RTS 6 Art. 15)'],
+  ['NO_KILL_SWITCH', 'All open orders can be cancelled at once (kill function, RTS 6 Art. 12)'],
   ['NO_ANNOTATIONS', 'Read-only tools say so'],
 ];
 
@@ -276,6 +305,7 @@ export function checkMcpTools(input: unknown): Result {
   const iso: Result['iso20022'] = [];
   let fields = 0;
   let toolMovers = 0;
+  let toolEntries = 0;
   for (const t of tools.filter(isObj)) {
     const name = str(t.name);
     const where = `tool ${name || '(no name)'}`;
@@ -294,15 +324,21 @@ export function checkMcpTools(input: unknown): Result {
     const ann = isObj(t.annotations) ? t.annotations : null;
     const moves = MOVES_MONEY.test(name);
     if (moves && ann?.readOnlyHint !== true && ann?.destructiveHint !== true) issues.push({ level: 'fail', code: 'NOT_MARKED_DESTRUCTIVE', where, message: 'It looks like it trades or pays, but isn’t marked destructive, so clients won’t ask before running it.', fix: 'Set annotations.destructiveHint true (and idempotentHint), and say in the description that it can’t be undone.' });
-    if (moves && ann?.readOnlyHint !== true) {
+    if (moves && ann?.readOnlyHint !== true && !/cancel|kill/i.test(name)) {
       toolMovers++;
       const names = Object.keys(props);
-      if (!hasLimit(`${desc} ${names.join(' ')} ${names.map((n) => str((isObj(props[n]) ? (props[n] as Obj).description : ''))).join(' ')}`)) issues.push({ level: 'warn', code: 'NO_LIMITS', where, message: 'It looks like it trades or pays, and nothing says the largest amount it will move: no limit is described.', fix: 'State the transaction or daily limit in the description (and the error returned over it).' });
+      const toolText = `${desc} ${names.join(' ')} ${names.map((n) => str((isObj(props[n]) ? (props[n] as Obj).description : ''))).join(' ')}`;
+      if (ORDER_ENTRY.test(name) && !NOT_ENTRY.test(name)) {
+        toolEntries++;
+        if (!COLLAR_WORDS.test(toolText)) issues.push({ level: 'warn', code: 'NO_PRICE_COLLAR', where, message: `It places orders and nothing says an order priced far from the market is blocked. ${RTS6} Art. 15(1)(a) asks for price collars.`, fix: 'Say in the description that orders more than a set percentage from the last or reference price are rejected, and the error returned.' });
+      }
+      if (!hasLimit(toolText)) issues.push({ level: 'warn', code: 'NO_LIMITS', where, message: 'It looks like it trades or pays, and nothing says the largest amount it will move: no limit is described.', fix: 'State the transaction or daily limit in the description (and the error returned over it).' });
       if (!names.some((n) => CONFIRM_WORDS.test(n)) && !CONFIRM_WORDS.test(desc)) issues.push({ level: 'warn', code: 'NO_CONFIRMATION', where, message: 'It looks like it trades or pays, and nothing lets a person confirm the payee and amount first (no preview, dry-run or confirm argument, none described).', fix: 'Add a dry_run argument that returns payee and amount without acting, and say in the description that the client should show them to the user before the real call.' });
     }
     if (!moves && !ann) issues.push({ level: 'info', code: 'NO_ANNOTATIONS', where, message: 'No annotations: clients can’t tell a read from a change.', fix: 'Set annotations.readOnlyHint true on tools that only read.' });
   }
   if (toolMovers && !tools.filter(isObj).some((t) => REVOKE_WORDS.test(`${str(t.name).replace(/[_-]/g, ' ')} ${str(t.description)}`))) issues.push({ level: 'warn', code: 'NO_REVOKE', where: 'tools', message: 'Tools that move money exist, but no tool lets the owner suspend or revoke an agent’s access.', fix: 'Offer a tool (or document an out-of-band step) that revokes or suspends one credential or consent at once.' });
+  if (toolEntries && !tools.filter(isObj).some((t) => KILL_WORDS.test(`${str(t.name)} ${str(t.description)}`))) issues.push({ level: 'warn', code: 'NO_KILL_SWITCH', where: 'tools', message: `Tools place orders, but none cancels all open orders at once. ${RTS6} Art. 12(1) asks that any or all unexecuted orders can be cancelled immediately.`, fix: 'Offer a cancel_all_orders tool (destructive, idempotent) and say so in its description.' });
   return {
     kind: 'mcp',
     title: `${tools.length} MCP tool${tools.length === 1 ? '' : 's'}`,

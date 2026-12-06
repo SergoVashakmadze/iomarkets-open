@@ -362,7 +362,7 @@ function readAgent(f: MtField, c: Ctx): Agent | null {
     a.name = lines[0] ?? null;
     a.adr = lines.slice(1).map((l) => clip(l, 70));
     if (!a.name && !a.clr && !a.acct) return null;
-    c.say('info', 'ADDRESS_UNSTRUCTURED', f.line, `:${f.tag}: is a name and address in free text: first line to Nm, the rest to PstlAdr/AdrLine, as sent. Nothing was split into street, town or postcode.`);
+    c.say('info', 'ADDRESS_UNSTRUCTURED', f.line, `:${f.tag}: is a name and address in free text: first line to Nm, the rest to PstlAdr/AdrLine, as sent. Nothing was split into street, town or postcode. CBPR+ requires TwnNm and Ctry in their own elements (Swift deferred the 14 November 2026 cut-off; a new date is due by December 2026): add them before sending.`);
   }
   if (a.clr && !CLEARING[a.clr.code]) c.say('info', 'CLEARING_PROPRIETARY', f.line, `Clearing code ${a.clr.code} has no ISO code in this converter; it went in as a proprietary clearing system id.`);
   return a;
@@ -384,7 +384,7 @@ function readParty(f: MtField, c: Ctx): Party | null {
     if (lines[0]?.startsWith('/')) p.acct = lines.shift()!.slice(1).replace(/^[CD]\//, '').trim() || null;
     p.name = lines[0] ?? null;
     p.adr = lines.slice(1, 8).map((l) => clip(l, 70));
-    c.say('info', 'ADDRESS_UNSTRUCTURED', f.line, `:${f.tag}: is free text: first line to Nm, the other lines to PstlAdr/AdrLine, as sent. The MT does not say which line is street, town or postcode, so none was split out.`);
+    c.say('info', 'ADDRESS_UNSTRUCTURED', f.line, `:${f.tag}: is free text: first line to Nm, the other lines to PstlAdr/AdrLine, as sent. The MT does not say which line is street, town or postcode, so none was split out. CBPR+ requires TwnNm and Ctry in their own elements (Swift deferred the 14 November 2026 cut-off; a new date is due by December 2026): add them before sending.`);
     return p;
   }
   if (opt === 'F') {

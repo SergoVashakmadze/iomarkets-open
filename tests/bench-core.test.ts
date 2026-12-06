@@ -251,3 +251,26 @@ describe('issue codes', () => {
     for (const c of raised) expect(known, c).toContain(c)
   })
 })
+
+describe('postal addresses (CBPR+ structured or hybrid)', () => {
+  const cdtrAdr = '<PstlAdr>\n          <TwnNm>Frankfurt am Main</TwnNm>\n          <Ctry>DE</Ctry>\n        </PstlAdr>';
+
+  it('the valid sample (structured addresses) raises nothing', () => {
+    expect(validate(PACS_008, { now: new Date('2026-10-28T12:00:00Z') }).issues.filter((i) => i.code.startsWith('ADDRESS'))).toEqual([]);
+  });
+  it('address lines only: unstructured', () => {
+    expect(codesAfter(PACS_008, [cdtrAdr, '<PstlAdr><AdrLine>Kaiserstrasse 1</AdrLine><AdrLine>60311 Frankfurt</AdrLine></PstlAdr>'])).toEqual(['~ADDRESS_UNSTRUCTURED']);
+  });
+  it('country and lines but no town: still missing the minimum', () => {
+    const codes = codesAfter(PACS_008, [cdtrAdr, '<PstlAdr><Ctry>DE</Ctry><AdrLine>Kaiserstrasse 1</AdrLine></PstlAdr>']);
+    expect(codes).toEqual(['~ADDRESS_UNSTRUCTURED']);
+    const r = validate(PACS_008.replace(cdtrAdr, '<PstlAdr><Ctry>DE</Ctry><AdrLine>Kaiserstrasse 1</AdrLine></PstlAdr>'), { now: new Date('2026-10-28T12:00:00Z') });
+    expect(r.issues[0].message).toMatch(/unstructured \(free address lines only\)/);
+    expect(r.valid).toBe(true);
+  });
+  it('hybrid: town and country plus 2 lines passes, 3 lines warns', () => {
+    const hybrid = (n: number) => `<PstlAdr><TwnNm>Frankfurt</TwnNm><Ctry>DE</Ctry>${'<AdrLine>Kaiserstrasse 1</AdrLine>'.repeat(n)}</PstlAdr>`;
+    expect(codesAfter(PACS_008, [cdtrAdr, hybrid(2)])).toEqual([]);
+    expect(codesAfter(PACS_008, [cdtrAdr, hybrid(3)])).toEqual(['~ADDRESS_HYBRID_LINES']);
+  });
+});

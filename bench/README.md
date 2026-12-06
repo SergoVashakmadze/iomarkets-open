@@ -46,7 +46,10 @@ if the two ever disagree on whether a message is schema-valid (`tests/bench-samp
   not empty; a narrative whenever the reason code is NARR;
 - market practice and ISO guidelines as warnings (CBPR+, SMPG): a UETR on every payment (and the
   original UETR in status reports and returns), a reason on every return, a reference on every
-  notified transaction, a default option on a choice event, ex-date ≤ record date ≤ payment date.
+  notified transaction, a default option on a choice event, ex-date ≤ record date ≤ payment date, and
+  every postal address in a payment (pacs.008, pacs.009, pacs.004, pain.001) with town and country in their
+  own elements, structured or hybrid with at most 2 AdrLine (`ADDRESS_UNSTRUCTURED`, `ADDRESS_HYBRID_LINES`;
+  Swift deferred the CBPR+ cut-off of 14 November 2026 and has said a new date comes by December 2026).
 
 Codes are stable (`IBAN_CHECKSUM`, `BALANCE_MISMATCH`, …), so tests can match on them.
 

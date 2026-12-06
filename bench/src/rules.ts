@@ -627,6 +627,32 @@ function corporateAction(root: Node, report: Sink) {
   }
 }
 
+// ---- postal addresses (CBPR+ market practice) -----------------------------------------
+
+/**
+ * Swift's CBPR+ rule for every party and agent address in payment messages: town and country in their own
+ * elements at a minimum, either fully structured or "hybrid" (TwnNm and Ctry plus at most 2 AdrLine of 70
+ * characters). An agent named by BIC alone needs no address. Swift planned to reject fully unstructured addresses
+ * from 14 November 2026 and deferred that on 27 August 2026; a new date is due by December 2026
+ * (swift.com, "Swift accepts community request to extend structured address migration", updated 21 September 2026).
+ * Statements and notifications (camt.052/053/054) are outside the rule, so only payment messages are checked.
+ */
+export const ADDRESS_DEADLINE_NOTE = 'Swift deferred the 14 November 2026 cut-off for CBPR+ and has said it will set a new date by December 2026';
+function postalAddresses(root: Node, report: Sink) {
+  for (const a of descendants(root, 'PstlAdr')) {
+    const lines = all(a, 'AdrLine');
+    const town = has(a, 'TwnNm');
+    const ctry = has(a, 'Ctry');
+    if (!town || !ctry) {
+      const missing = [!town && 'TwnNm', !ctry && 'Ctry'].filter(Boolean).join(' and ');
+      const what = lines.length && !a.el.children.some((c) => c.name !== 'AdrLine' && c.name !== 'Ctry') ? 'is unstructured (free address lines only)' : `has no ${missing}`;
+      report({ severity: 'warning', code: 'ADDRESS_UNSTRUCTURED', path: a.path, line: a.el.line, message: `This postal address ${what}: CBPR+ requires town and country in their own elements (TwnNm, Ctry), structured or hybrid. ${ADDRESS_DEADLINE_NOTE}; most USD, EUR and GBP systems follow it (market practice).` });
+    } else if (lines.length > 2) {
+      report({ severity: 'warning', code: 'ADDRESS_HYBRID_LINES', path: lines[2].path, line: lines[2].el.line, message: `A hybrid address (TwnNm and Ctry with free lines) takes at most 2 AdrLine in CBPR+; this one has ${lines.length}. Move the rest into structured elements such as StrtNm, BldgNb and PstCd (market practice).` });
+    }
+  }
+}
+
 // ---- entry point ---------------------------------------------------------------------
 
 export function checkRules(model: MessageModel, doc: XmlElement, report: Sink, now: Date): void {
@@ -645,4 +671,5 @@ export function checkRules(model: MessageModel, doc: XmlElement, report: Sink, n
   else if (id.startsWith('pacs.002')) statusReport(root, report);
   else if (id.startsWith('pacs.004')) paymentReturn(root, report);
   else if (id.startsWith('seev.031')) corporateAction(root, report);
+  if (/^(pacs\.00[489]|pain\.001)/.test(id)) postalAddresses(root, report);
 }

@@ -74,6 +74,10 @@ ${PACS_008.replace(/^<\?xml[^>]*>\n/, '')}</BizMsgEnvlp>
   bad('pacs.008-no-settlement-date', P8, 'No interbank settlement date anywhere', ['SETTLEMENT_DATE_MISSING'], mutate(PACS_008, ['      <IntrBkSttlmDt>2026-10-27</IntrBkSttlmDt>\n', ''])),
   bad('pacs.008-yen-decimals', P8, 'A yen amount with sen (JPY has no minor unit)', ['AMOUNT_DECIMALS'], mutate(PACS_008, ['<IntrBkSttlmAmt Ccy="EUR">25000.00', '<IntrBkSttlmAmt Ccy="JPY">25000.50'])),
   bad('pacs.008-fx-without-rate', P8, 'Instructed in GBP, settled in EUR, no exchange rate', ['EXCHANGE_RATE_MISSING'], mutate(PACS_008, ['      <ChrgBr>SHAR</ChrgBr>', '      <InstdAmt Ccy="GBP">21500.00</InstdAmt>\n      <ChrgBr>SHAR</ChrgBr>'])),
+  {
+    ...ok('pacs.008-unstructured-address', P8, 'Valid, but the creditor’s address is free text only: CBPR+ wants town and country in their own elements', mutate(PACS_008, ['<PstlAdr>\n          <TwnNm>Frankfurt am Main</TwnNm>\n          <Ctry>DE</Ctry>\n        </PstlAdr>', '<PstlAdr>\n          <AdrLine>Kaiserstrasse 16</AdrLine>\n          <AdrLine>60311 Frankfurt am Main, Germany</AdrLine>\n        </PstlAdr>'])),
+    expect: ['ADDRESS_UNSTRUCTURED'],
+  },
   bad('pacs.009-total-mismatch', P9, 'The total does not match the transaction', ['TOTAL_AMOUNT'], mutate(PACS_009, ['<TtlIntrBkSttlmAmt Ccy="USD">5000000.00', '<TtlIntrBkSttlmAmt Ccy="USD">4000000.00'])),
   bad('pacs.009-cover-without-reimbursement', P9, 'A cover payment with no reimbursement agent', ['SETTLEMENT_METHOD'], mutate(PACS_009, ['<SttlmMtd>INDA</SttlmMtd>', '<SttlmMtd>COVE</SttlmMtd>'])),
   bad('pain.001-control-sum', PN, 'The control sum is 5 cents out', ['CTRL_SUM'], mutate(PAIN_001, ['<CtrlSum>4150.75</CtrlSum>', '<CtrlSum>4150.70</CtrlSum>'])),
