@@ -5,7 +5,7 @@
 // limits are described so an agent can act on them, calls that move money take an idempotency key, and MCP tools that
 // trade or pay are marked destructive. Field names with an ISO 20022 equivalent are suggested, not required.
 
-import { checkUrl } from './audit.ts';
+import { checkUrl } from './url.ts';
 
 export type Level = 'pass' | 'warn' | 'fail' | 'info';
 export type Issue = { level: Exclude<Level, 'pass'>; code: string; where: string; message: string; fix: string };

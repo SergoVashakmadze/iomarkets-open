@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Agent-readiness check for financial APIs, command line. Node 24 runs it as is (no build, no install):
+// Agent-readiness check for financial APIs, command line. Node 24 runs it as is (no build, no install; it imports only files in this folder):
 //
 //   node aicheck/cli.ts openapi.json                 check an OpenAPI (3.x or Swagger 2) description, JSON
 //   node aicheck/cli.ts https://api.example.com/openapi.json
@@ -15,7 +15,7 @@
 
 import { readFileSync } from 'node:fs';
 import { checkAgentReadiness, checkMcpTools, fetchMcpTools, fetchSpec, type Result } from './src/agentready.ts';
-import { checkUrl } from './src/audit.ts';
+import { checkUrl } from './src/url.ts';
 import { formatText, githubAnnotations, shouldFail } from './src/agentready-report.ts';
 
 const args = process.argv.slice(2);

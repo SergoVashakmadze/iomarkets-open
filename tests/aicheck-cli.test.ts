@@ -1,6 +1,6 @@
 // The agent-readiness command line's pure parts (aicheck/src/agentready-report.ts) and the CLI itself, run as Node runs it.
 import { spawnSync } from 'node:child_process'
-import { mkdtempSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
@@ -45,5 +45,23 @@ describe('node aicheck/cli.ts', () => {
     expect(JSON.parse(ok.stdout).kind).toBe('openapi')
     expect(run(join(dir, 'missing.json')).status).toBe(2)
     expect(run('--min-score', '300', join(dir, 'good.json')).status).toBe(2)
+  })
+})
+
+describe('the command line needs no install', () => {
+  it('imports only node: built-ins and a few files in aicheck/ (not assetmap or any package)', () => {
+    const seen = new Set<string>()
+    const walk = (f: string) => {
+      if (seen.has(f)) return
+      seen.add(f)
+      for (const m of readFileSync(f, 'utf8').matchAll(/^(?:import|export)[^'\n]*from '([^']+)'/gm)) {
+        const spec = m[1]
+        if (spec.startsWith('node:')) continue
+        expect(spec.startsWith('./'), `${f} imports ${spec}`).toBe(true)
+        walk(join(f.slice(0, f.lastIndexOf('/')), spec))
+      }
+    }
+    walk(join(process.cwd(), 'aicheck/cli.ts'))
+    expect([...seen].every((f) => f.includes('/aicheck/'))).toBe(true)
   })
 })
