@@ -27,6 +27,10 @@ issuers' own contract lists). Live at https://iomarkets.tech/ai-check.
   time zone, identifiers naming their standard, errors, rate limits, idempotency on calls that move money, and
   trading tools marked destructive. `fetchSpec` and `fetchMcpTools` (initialize, then tools/list) read remote ones.
 
+- `cli.ts`: the agent-readiness check on the command line, for CI. `node aicheck/cli.ts openapi.json`, a URL, or
+  `--mcp https://example.com/mcp`; `--json`, `--github` annotations, `--min-score 90`, `--strict`. Exit 1 when a
+  check fails or the score is under the minimum, 2 when the input can't be read. Node 24, no install.
+
 Grading uses no model: dates, amounts, split ratios, acquirers, contract addresses and ISINs are read out of
 the answer and compared with the key. Verdicts: `right`, `wrong`, `out-of-date` (an earlier event, from the
 feed's history), `not-stated`, and `unverified` (a contract address the map has never seen; not in the map is

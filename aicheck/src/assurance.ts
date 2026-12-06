@@ -245,6 +245,7 @@ export const METHODOLOGY = [
   'Every date, amount, ratio, contract address and identifier in an answer is read out of the text and compared with the key by rules, with no model grading. Right, wrong and out of date are what the answer stated and the key can judge; accuracy is right over those three. Facts an answer did not state, and contract addresses the map does not know either way, are not counted against it.',
   'Out of date means the answer quoted an earlier event of the same subject. Citation rate is the share of answers that cite the primary source (sec.gov for a company, the issuer’s own sites for a token).',
   'What is kept per answer: the verdicts, the stated and expected facts and quote snippets of at most 300 characters. The answer text is not kept.',
+  'The answer key is public (SEC filings and issuers’ own pages) and no held-out questions are used, so a high score shows an engine states the public fact correctly, not that it reasons independently of what it retrieved. Compare engines on the same questions; do not read one number as general reliability.',
   'Limits: only the questions the key can grade are asked; an engine’s answer can vary run to run; the report covers the subjects, engines and runs listed, not AI engines in general.',
 ];
 

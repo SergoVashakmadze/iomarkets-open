@@ -10,7 +10,7 @@ import type { Result } from './agentready';
 
 export const CERT_SCHEMA = 'iomarkets.agent-api-certificate.v1';
 /** Bump when the checks in agentready.ts change in a way that moves scores. */
-export const CERT_ENGINE = 'iomarkets-agent-readiness/1';
+export const CERT_ENGINE = 'iomarkets-agent-readiness/2';
 export const VALID_DAYS = 365;
 
 /** A certificate is 'verified' (and listed publicly) at this score or above... */

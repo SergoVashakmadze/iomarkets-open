@@ -28,6 +28,11 @@ const QTY = /^(qty|quantity|size|shares|units|volume|filled_qty|filledQty)$|(_qt
 const TIME = /(^|_)(time|timestamp|ts|date|datetime|at)$|(Time|Timestamp|Date|At)$|^(created|updated|expires|settled|executed|filled|submitted)(_at|At)?$/;
 const UNIT_WORDS = /\b(usd|eur|gbp|jpy|currency|iso ?4217|minor units?|cents?|pence|basis points?|bps|percent|%|decimal|per (share|unit|contract)|in the (account|asset|quote|base) currency|denominated|units? of)\b/i;
 const TZ_WORDS = /\b(utc|z\b|time ?zone|timezone|gmt|offset|iso ?8601|rfc ?3339|epoch|unix|seconds since|milliseconds|nanoseconds|exchange time|new york time|et\b)/i;
+// A call that moves money should let a person (or the platform) confirm payee and amount first: a preview / dry-run /
+// confirm step, or a consent or mandate reference. FCA, 2026-11-30: the agent gets the consumer's consent, with amount and payee, before paying.
+const CONFIRM_WORDS = /\b(confirm|confirmation|confirmed|consent|mandate|approval|approve|approved|dry[-_ ]?run|preview|authori[sz]ation|human[-_ ]in[-_ ]the[-_ ]loop)\b|confirm|consent|mandate|dry_?run|preview/i;
+// Naming the agent: a header or field saying the caller is an agent, and on whose behalf. FCA: firms must know they are dealing with an agent.
+const AGENT_WORDS = /agent|on[-_]?behalf|acting[-_]?for|actor|delegat|principal/i;
 const MOVES_MONEY = /(order|orders|trade|trades|payment|payments|transfer|transfers|withdraw|withdrawal|payout|deposit|swap|send|buy|sell|charge|refund|redeem|subscribe)/i;
 
 /** Field names with an ISO 20022 element that means the same, for teams that want to map onto it. */
@@ -141,6 +146,9 @@ const OPENAPI_CHECKS: [string, string][] = [
   ['NO_RATE_LIMIT', 'Rate limits are described (429)'],
   ['NO_IDEMPOTENCY', 'Calls that move money take an idempotency key'],
   ['NO_AUTH', 'Authentication is described'],
+  ['NO_CONFIRMATION', 'Calls that move money can be confirmed (payee and amount) before they run'],
+  ['NO_SCOPED_GRANT', 'Credentials can be limited to one action (OAuth scopes), not all-or-nothing'],
+  ['NO_AGENT_IDENTITY', 'Callers can say they are an agent, and for whom'],
 ];
 
 export function checkOpenApi(spec: Obj): Result {
@@ -156,6 +164,9 @@ export function checkOpenApi(spec: Obj): Result {
   let operations = 0;
   let fields = 0;
   let any429 = false;
+  let movers = 0;
+  let agentNamed = false;
+  let scoped = false;
   const paths = isObj(spec.paths) ? spec.paths : {};
   for (const [path, item] of Object.entries(paths)) {
     if (!isObj(item)) continue;
@@ -189,10 +200,17 @@ export function checkOpenApi(spec: Obj): Result {
         fields += fs.length;
         for (const f of fs) fieldIssues(f, fs.filter((x) => x.where.slice(0, x.where.lastIndexOf('.')) === f.where.slice(0, f.where.lastIndexOf('.'))).map((x) => x.name), issues, iso);
       }
+      if (Array.isArray(op.security) && op.security.some((r) => isObj(r) && Object.values(r).some((v) => Array.isArray(v) && v.length))) scoped = true;
       const errs = Object.keys(responses).filter((c) => /^[45]|default/.test(c));
       if (!errs.length) issues.push({ level: 'fail', code: 'NO_ERROR_RESPONSES', where, message: 'No error responses: an agent can’t tell a bad request from a rejected order or a retryable outage.', fix: 'Describe the 4xx and 5xx answers, with a machine-readable code and a message.' });
       if (responses['429']) any429 = true;
       const headers = params.filter((p) => p.in === 'header').map((p) => str(p.name).toLowerCase());
+      if (['post', 'put', 'patch', 'delete'].includes(method) && MOVES_MONEY.test(path + ' ' + str(op.operationId))) {
+        movers++;
+        const names = [...params.map((p) => str(p.name)), ...bodies.flatMap((b) => fieldsOf(b, where, resolve).map((f) => f.name))];
+        if (!names.some((n) => CONFIRM_WORDS.test(n)) && !CONFIRM_WORDS.test(desc)) issues.push({ level: 'warn', code: 'NO_CONFIRMATION', where, message: 'This call moves money and nothing in it lets a person confirm the payee and amount first (no preview, dry-run, confirm or consent field, none described).', fix: 'Add a dry_run or preview mode that returns payee and amount, and a confirmation or consent reference the real call must carry.' });
+        if (names.some((n) => AGENT_WORDS.test(n)) || params.some((p) => AGENT_WORDS.test(str(p.name)))) agentNamed = true;
+      }
       if ((method === 'post' || method === 'put') && MOVES_MONEY.test(path + ' ' + str(op.operationId)) && !headers.some((h) => /idempotenc|client[-_]?order[-_]?id|request[-_]?id/.test(h)) && !fieldsOf(bodies[0], where, resolve).some((f) => /idempotenc|client_?order_?id|clientOrderId|request_?id/i.test(f.name))) {
         issues.push({ level: 'fail', code: 'NO_IDEMPOTENCY', where, message: 'This call moves money or places an order, and takes no idempotency key: an agent that retries after a timeout can do it twice.', fix: 'Accept an Idempotency-Key header (or a client order id) and document what a repeat returns.' });
       }
@@ -201,6 +219,12 @@ export function checkOpenApi(spec: Obj): Result {
   if (operations && !any429) issues.push({ level: 'warn', code: 'NO_RATE_LIMIT', where: 'paths', message: 'No 429 response anywhere: agents don’t learn the rate limit or how long to wait.', fix: 'Document 429 with a Retry-After header and the limits.' });
   const comps = isObj(spec.components) ? spec.components : {};
   if (!isObj(comps.securitySchemes) || !Object.keys(comps.securitySchemes).length) issues.push({ level: 'warn', code: 'NO_AUTH', where: 'components.securitySchemes', message: 'No security scheme: agents don’t know how to authenticate.', fix: 'Describe the scheme (API key header, OAuth 2 scopes) and which calls need it.' });
+  if (movers) {
+    const schemes = isObj(comps.securitySchemes) ? Object.values(comps.securitySchemes) : [];
+    const oauthScopes = schemes.some((sc) => isObj(sc) && isObj(sc.flows) && Object.values(sc.flows).some((fl) => isObj(fl) && isObj(fl.scopes) && Object.keys(fl.scopes).length > 1));
+    if (!scoped && !oauthScopes) issues.push({ level: 'warn', code: 'NO_SCOPED_GRANT', where: 'components.securitySchemes', message: 'Calls that move money exist, but no credential can be limited to one action: an agent holding the key can do everything the key can.', fix: 'Offer OAuth 2 scopes (or per-operation security with scopes) such as orders:read and orders:write, so an agent gets a grant per action, and answer 403 outside it.' });
+    if (!agentNamed) issues.push({ level: 'info', code: 'NO_AGENT_IDENTITY', where: 'paths', message: 'Nothing lets a caller say it is an AI agent, or for whom it acts.', fix: 'Accept an agent identifier and an on-behalf-of reference (header or field), and record both in your audit trail.' });
+  }
   const info = isObj(spec.info) ? spec.info : {};
   return {
     kind: 'openapi',
@@ -228,6 +252,7 @@ const MCP_CHECKS: [string, string][] = [
   ['IDENTIFIER_STANDARD', 'Identifiers name their standard'],
   ['ENUM_UNEXPLAINED', 'Enumerations are explained'],
   ['NOT_MARKED_DESTRUCTIVE', 'Tools that trade or pay are marked destructive'],
+  ['NO_CONFIRMATION', 'Tools that trade or pay can be confirmed (payee and amount) before they run'],
   ['NO_ANNOTATIONS', 'Read-only tools say so'],
 ];
 
@@ -254,6 +279,10 @@ export function checkMcpTools(input: unknown): Result {
     const ann = isObj(t.annotations) ? t.annotations : null;
     const moves = MOVES_MONEY.test(name);
     if (moves && ann?.readOnlyHint !== true && ann?.destructiveHint !== true) issues.push({ level: 'fail', code: 'NOT_MARKED_DESTRUCTIVE', where, message: 'It looks like it trades or pays, but isn’t marked destructive, so clients won’t ask before running it.', fix: 'Set annotations.destructiveHint true (and idempotentHint), and say in the description that it can’t be undone.' });
+    if (moves && ann?.readOnlyHint !== true) {
+      const names = Object.keys(props);
+      if (!names.some((n) => CONFIRM_WORDS.test(n)) && !CONFIRM_WORDS.test(desc)) issues.push({ level: 'warn', code: 'NO_CONFIRMATION', where, message: 'It looks like it trades or pays, and nothing lets a person confirm the payee and amount first (no preview, dry-run or confirm argument, none described).', fix: 'Add a dry_run argument that returns payee and amount without acting, and say in the description that the client should show them to the user before the real call.' });
+    }
     if (!moves && !ann) issues.push({ level: 'info', code: 'NO_ANNOTATIONS', where, message: 'No annotations: clients can’t tell a read from a change.', fix: 'Set annotations.readOnlyHint true on tools that only read.' });
   }
   return {
