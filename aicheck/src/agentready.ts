@@ -33,6 +33,11 @@ const TZ_WORDS = /\b(utc|z\b|time ?zone|timezone|gmt|offset|iso ?8601|rfc ?3339|
 const CONFIRM_WORDS = /\b(confirm|confirmation|confirmed|consent|mandate|approval|approve|approved|dry[-_ ]?run|preview|authori[sz]ation|human[-_ ]in[-_ ]the[-_ ]loop)\b|confirm|consent|mandate|dry_?run|preview/i;
 // Naming the agent: a header or field saying the caller is an agent, and on whose behalf. FCA: firms must know they are dealing with an agent.
 const AGENT_WORDS = /agent|on[-_]?behalf|acting[-_]?for|actor|delegat|principal/i;
+// A documented transaction or size limit (FCA, personal AI agents, 2026-11-30: "appropriate transaction limits"). Rate limits don't count.
+const LIMIT_WORDS = /(transaction|spending|spend|payment|order|daily|weekly|monthly|per[- _]?(payment|transaction|order|day))[-_ ]?limits?|limits?[-_ ](per|on|for|of)\b|max(imum)?[-_ ]?(amount|order[-_ ]?size|size|notional|payment|transaction|value)|velocity|(exceeds?|above|over) (the |your |a )?(limit|cap|maximum)|limit[-_ ]?exceeded|\bcap\b|\bceiling\b|\b(at most|no more than|up to|capped at|limited to|maximum of|largest[^.]{0,30} is)\b[^.]{0,40}\d|daily (total|maximum|amount)/i;
+const hasLimit = (text: string) => LIMIT_WORDS.test(text.replace(/rate[-_ ]?limit\w*/gi, ' '));
+// A way to stop an agent: suspend, revoke or disable its credential, consent or access (FCA: "stop the agent or revoke its authority").
+const REVOKE_WORDS = /(revoke|suspend|deactivate|disable|pause|halt|stop)\b.*(key|token|agent|credential|consent|mandate|authori[sz]|access|grant)|(key|token|agent|credential|consent|mandate|authori[sz]|access|grant).*(revoke|suspend|deactivate|disable|pause|halt|stop)|kill[-_ ]?switch/i;
 const MOVES_MONEY = /(order|orders|trade|trades|payment|payments|transfer|transfers|withdraw|withdrawal|payout|deposit|swap|send|buy|sell|charge|refund|redeem|subscribe)/i;
 
 /** Field names with an ISO 20022 element that means the same, for teams that want to map onto it. */
@@ -149,6 +154,8 @@ const OPENAPI_CHECKS: [string, string][] = [
   ['NO_CONFIRMATION', 'Calls that move money can be confirmed (payee and amount) before they run'],
   ['NO_SCOPED_GRANT', 'Credentials can be limited to one action (OAuth scopes), not all-or-nothing'],
   ['NO_AGENT_IDENTITY', 'Callers can say they are an agent, and for whom'],
+  ['NO_LIMITS', 'Calls that move money state a transaction or size limit'],
+  ['NO_REVOKE', 'An agent’s access can be suspended or revoked'],
 ];
 
 export function checkOpenApi(spec: Obj): Result {
@@ -207,6 +214,9 @@ export function checkOpenApi(spec: Obj): Result {
       const headers = params.filter((p) => p.in === 'header').map((p) => str(p.name).toLowerCase());
       if (['post', 'put', 'patch', 'delete'].includes(method) && MOVES_MONEY.test(path + ' ' + str(op.operationId))) {
         movers++;
+        const fs = bodies.flatMap((b) => fieldsOf(b, where, resolve));
+        const text = [desc, ...params.map((pp) => `${str(pp.name)} ${str(pp.description)}`), ...fs.map((f) => `${f.name} ${str(f.schema.description)}`), ...Object.values(responses).map((r) => str(deref(r).description))].join(' ');
+        if (!hasLimit(text)) issues.push({ level: 'warn', code: 'NO_LIMITS', where, message: 'This call moves money and nothing says what the largest amount or the daily total may be: an agent has no way to know a limit, and nothing tells you one exists.', fix: 'Document a transaction or daily limit (and the error returned over it), and let the account owner set a lower one for an agent.' });
         const names = [...params.map((p) => str(p.name)), ...bodies.flatMap((b) => fieldsOf(b, where, resolve).map((f) => f.name))];
         if (!names.some((n) => CONFIRM_WORDS.test(n)) && !CONFIRM_WORDS.test(desc)) issues.push({ level: 'warn', code: 'NO_CONFIRMATION', where, message: 'This call moves money and nothing in it lets a person confirm the payee and amount first (no preview, dry-run, confirm or consent field, none described).', fix: 'Add a dry_run or preview mode that returns payee and amount, and a confirmation or consent reference the real call must carry.' });
         if (names.some((n) => AGENT_WORDS.test(n)) || params.some((p) => AGENT_WORDS.test(str(p.name)))) agentNamed = true;
@@ -220,6 +230,8 @@ export function checkOpenApi(spec: Obj): Result {
   const comps = isObj(spec.components) ? spec.components : {};
   if (!isObj(comps.securitySchemes) || !Object.keys(comps.securitySchemes).length) issues.push({ level: 'warn', code: 'NO_AUTH', where: 'components.securitySchemes', message: 'No security scheme: agents don’t know how to authenticate.', fix: 'Describe the scheme (API key header, OAuth 2 scopes) and which calls need it.' });
   if (movers) {
+    const everything = Object.entries(paths).flatMap(([pth, it]) => (isObj(it) ? (['get', 'post', 'put', 'patch', 'delete'] as const).map((m) => (isObj(it[m]) ? `${pth} ${str((it[m] as Obj).operationId)} ${str((it[m] as Obj).summary)}` : '')) : [])).join('\n');
+    if (!everything.split('\n').some((l) => REVOKE_WORDS.test(l))) issues.push({ level: 'warn', code: 'NO_REVOKE', where: 'paths', message: 'Calls that move money exist, but nothing lets the owner suspend or revoke an agent’s access (no revoke, suspend or disable call for a key, token or consent).', fix: 'Add a call that revokes or suspends one credential or consent at once, and say that calls made with it afterwards are refused.' });
     const schemes = isObj(comps.securitySchemes) ? Object.values(comps.securitySchemes) : [];
     const oauthScopes = schemes.some((sc) => isObj(sc) && isObj(sc.flows) && Object.values(sc.flows).some((fl) => isObj(fl) && isObj(fl.scopes) && Object.keys(fl.scopes).length > 1));
     if (!scoped && !oauthScopes) issues.push({ level: 'warn', code: 'NO_SCOPED_GRANT', where: 'components.securitySchemes', message: 'Calls that move money exist, but no credential can be limited to one action: an agent holding the key can do everything the key can.', fix: 'Offer OAuth 2 scopes (or per-operation security with scopes) such as orders:read and orders:write, so an agent gets a grant per action, and answer 403 outside it.' });
@@ -253,6 +265,8 @@ const MCP_CHECKS: [string, string][] = [
   ['ENUM_UNEXPLAINED', 'Enumerations are explained'],
   ['NOT_MARKED_DESTRUCTIVE', 'Tools that trade or pay are marked destructive'],
   ['NO_CONFIRMATION', 'Tools that trade or pay can be confirmed (payee and amount) before they run'],
+  ['NO_LIMITS', 'Tools that trade or pay state a transaction or size limit'],
+  ['NO_REVOKE', 'An agent’s access can be suspended or revoked'],
   ['NO_ANNOTATIONS', 'Read-only tools say so'],
 ];
 
@@ -261,6 +275,7 @@ export function checkMcpTools(input: unknown): Result {
   const issues: Issue[] = [];
   const iso: Result['iso20022'] = [];
   let fields = 0;
+  let toolMovers = 0;
   for (const t of tools.filter(isObj)) {
     const name = str(t.name);
     const where = `tool ${name || '(no name)'}`;
@@ -280,11 +295,14 @@ export function checkMcpTools(input: unknown): Result {
     const moves = MOVES_MONEY.test(name);
     if (moves && ann?.readOnlyHint !== true && ann?.destructiveHint !== true) issues.push({ level: 'fail', code: 'NOT_MARKED_DESTRUCTIVE', where, message: 'It looks like it trades or pays, but isn’t marked destructive, so clients won’t ask before running it.', fix: 'Set annotations.destructiveHint true (and idempotentHint), and say in the description that it can’t be undone.' });
     if (moves && ann?.readOnlyHint !== true) {
+      toolMovers++;
       const names = Object.keys(props);
+      if (!hasLimit(`${desc} ${names.join(' ')} ${names.map((n) => str((isObj(props[n]) ? (props[n] as Obj).description : ''))).join(' ')}`)) issues.push({ level: 'warn', code: 'NO_LIMITS', where, message: 'It looks like it trades or pays, and nothing says the largest amount it will move: no limit is described.', fix: 'State the transaction or daily limit in the description (and the error returned over it).' });
       if (!names.some((n) => CONFIRM_WORDS.test(n)) && !CONFIRM_WORDS.test(desc)) issues.push({ level: 'warn', code: 'NO_CONFIRMATION', where, message: 'It looks like it trades or pays, and nothing lets a person confirm the payee and amount first (no preview, dry-run or confirm argument, none described).', fix: 'Add a dry_run argument that returns payee and amount without acting, and say in the description that the client should show them to the user before the real call.' });
     }
     if (!moves && !ann) issues.push({ level: 'info', code: 'NO_ANNOTATIONS', where, message: 'No annotations: clients can’t tell a read from a change.', fix: 'Set annotations.readOnlyHint true on tools that only read.' });
   }
+  if (toolMovers && !tools.filter(isObj).some((t) => REVOKE_WORDS.test(`${str(t.name).replace(/[_-]/g, ' ')} ${str(t.description)}`))) issues.push({ level: 'warn', code: 'NO_REVOKE', where: 'tools', message: 'Tools that move money exist, but no tool lets the owner suspend or revoke an agent’s access.', fix: 'Offer a tool (or document an out-of-band step) that revokes or suspends one credential or consent at once.' });
   return {
     kind: 'mcp',
     title: `${tools.length} MCP tool${tools.length === 1 ? '' : 's'}`,
