@@ -108,7 +108,7 @@ npm test                             # fails if an entry is unsigned or changed 
 ```
 
 The private key never enters the repo. `node assetmap/scripts/keygen.ts [file]` makes a new one (mode 0600, refuses
-to overwrite). Rotating it with an overlap is in `HANDOVER.md` section 7.
+to overwrite). Rotate it with an overlap: publish the new public key in `ASSET_MAP_KEYS` beside the old one, re-sign, then retire the old key.
 
 ## Issuers signing their own entries
 
