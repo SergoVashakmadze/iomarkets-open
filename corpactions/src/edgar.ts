@@ -94,13 +94,22 @@ export async function search(get: Get, q: string, from: string, to: string, form
   return hits;
 }
 
-export type IngestLog = { searched: number; documents: number; events: number; failed: string[] };
+/** `read`: the URL of every document read in full. An earlier event from one of these that this run did not find
+ * again was a misreading the extractor no longer makes (`stale`). */
+export type IngestLog = { searched: number; documents: number; events: number; failed: string[]; read: string[] };
+
+/** Earlier events whose own document this run read again without finding them: the extractor no longer reads them so. */
+export function stale(previous: CorporateAction[], found: CorporateAction[], read: Iterable<string>): CorporateAction[] {
+  const docs = new Set(read);
+  const ids = new Set(found.map((e) => e.id));
+  return previous.filter((e) => docs.has(e.source.url) && !ids.has(e.id));
+}
 
 /** Search EDGAR for every kind of action between two days and extract the events. */
 export async function ingest(get: Get, from: string, to: string, log: (s: string) => void = () => {}): Promise<{ events: CorporateAction[]; stats: IngestLog }> {
   const seen = new Set<string>();
   const byId = new Map<string, CorporateAction>();
-  const stats: IngestLog = { searched: 0, documents: 0, events: 0, failed: [] };
+  const stats: IngestLog = { searched: 0, documents: 0, events: 0, failed: [], read: [] };
   let listings: Listings | undefined;
   for (const query of QUERIES) {
     const form = query.form ?? '8-K';
@@ -132,6 +141,7 @@ export async function ingest(get: Get, from: string, to: string, log: (s: string
         continue;
       }
       stats.documents++;
+      stats.read.push(url);
       const { name, tickers } = parseDisplayName(src.display_names[0] ?? '');
       const filing: Filing = { company: { name, cik }, tickers: form === '6-K' ? usTickers(tickers, listings!) : tickers, form: src.form, accession: src.adsh, filed: src.file_date, url, items, text: htmlToText(r.text), html: r.text };
       for (const e of extractAll(filing)) if (!byId.has(e.id)) byId.set(e.id, e);

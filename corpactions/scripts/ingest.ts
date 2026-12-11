@@ -12,7 +12,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ingest, politeGet, type Get } from '../src/edgar.ts';
+import { ingest, politeGet, stale, type Get } from '../src/edgar.ts';
 import { fitsListing } from '../src/extract6k.ts';
 import { lookupFigis, type FigiCache, type KindCache } from '../src/figi.ts';
 import { dedupe, keyDate, prune } from '../src/query.ts';
@@ -70,6 +70,12 @@ for (const e of events) {
 
 const previous = read<CorporateAction[]>(out, []);
 const merged = new Map(previous.map((e) => [e.id, e]));
+// An earlier event whose filing was read again and no longer yields it was misread then (VESI 2026-12-11: 980 shares
+// "per share" from "an aggregate of 1,379,980 shares"): drop it, so a reader fix also fixes the data.
+for (const e of stale(previous, events, stats.read)) {
+  merged.delete(e.id);
+  console.log(`Dropped ${e.id}: its filing was read again and no longer states it.`);
+}
 for (const e of events) merged.set(e.id, e);
 const kept = dedupe(prune([...merged.values()], today)).sort((a, b) => keyDate(a).localeCompare(keyDate(b)) || a.id.localeCompare(b.id));
 writeFileSync(out, JSON.stringify(kept, null, 2) + '\n');

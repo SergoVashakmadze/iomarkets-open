@@ -86,13 +86,28 @@ export function commonAmount(s: string): string | undefined {
 
 export const DECLARED = /\b(?:declare[ds]?|approved|authorized)\b/i;
 
+/**
+ * The sentence from the declaration on: "paid its third quarter dividend of $0.25 to holders of record as of September
+ * 30 and declared its fourth quarter dividend of $0.25 to holders of record as of December 31" (PK, 2026-11-04), or a
+ * run-on sentence with another per-share figure first (SBAC, AMTB): what comes before "declared" is about something
+ * else. The whole sentence when the declaration has no amount after it ("A dividend of $0.50 was declared, payable").
+ */
+export function declaredClause(s: string): string {
+  for (const m of s.matchAll(new RegExp(DECLARED.source, 'gi'))) {
+    const rest = s.slice(m.index!);
+    if (/^[^.]{0,160}?\bdividends?\b/i.test(rest) && commonAmount(rest)) return rest;
+  }
+  return s;
+}
+
 function dividends(f: Filing, ss: string[]): CorporateAction[] {
   const out: CorporateAction[] = [];
   for (let i = 0; i < ss.length; i++) {
-    const s = ss[i];
-    if (!DECLARED.test(s) || !/\bdividends?\b/i.test(s)) continue;
-    if (/\bstock dividend\b|\bdividend (?:payable )?in (?:the form of )?(?:shares|stock)\b|\bin-kind\b/i.test(s)) continue;
-    if (mentions(s, PREFERRED) && !mentions(s, COMMON)) continue;
+    const whole = ss[i];
+    if (!DECLARED.test(whole) || !/\bdividends?\b/i.test(whole)) continue;
+    const s = declaredClause(whole);
+    if (/\bstock dividend\b|\bdividend (?:payable )?in (?:the form of )?(?:shares|stock)\b|\bin-kind\b/i.test(whole)) continue;
+    if (mentions(whole, PREFERRED) && !mentions(whole, COMMON)) continue;
     const amount = commonAmount(s);
     if (!amount || Number(amount) <= 0) continue;
     // The payment and record dates are in this sentence or the next two, up to a sentence about preferred stock only.
@@ -112,7 +127,8 @@ function dividends(f: Filing, ss: string[]): CorporateAction[] {
     // Quote up to the sentence that completes the dates, not the paragraph after.
     const upto = win.findIndex((_, k) => dateAfter(win.slice(0, k + 1).join(' '), /\b(?:of record|record date|record holders)\b/, f.filed, 70, /payable|paid\b/) && dateAfter(win.slice(0, k + 1).join(' '), /\b(?:payable|to be paid|will be paid|paid|payment date)\b/, f.filed, 50, /record/));
     const e: CorporateAction = {
-      ...base(f, 'dividend', pay, win.slice(0, upto + 1).join(' '), DECLARED),
+      // The whole sentence as quoted, so a reader sees what came before the declaration too.
+      ...base(f, 'dividend', pay, [whole, ...win.slice(1, upto + 1)].join(' '), DECLARED),
       dates: { announced: f.filed, record, ex: stated ?? record, pay },
       ...(stated ? {} : { exDateRule: true }),
       cash: { amount, currency: 'USD' },
@@ -188,7 +204,8 @@ function closingDate(f: Filing, ss: string[]): { date: string; idx: number } | u
 }
 
 export const CASH_TERMS = /\bright to receive\b[^;]{0,80}?(?:\$\s?(\d{1,6}(?:,\d{3})*(?:\.\d+)?)(?:\s+per share)?\s+in cash|an amount in cash(?: equal to)?\s+\$\s?(\d{1,6}(?:\.\d+)?))/i;
-export const STOCK_TERMS = /\bright to receive\b[^;$]{0,80}?\b(\d+(?:\.\d+)?)\s+(?:fully paid[^,]*,\s*)?(?:validly issued\s+)?(?:shares?|of a share)\s+of\b/i;
+// Not part of a bigger number ("an aggregate of 1,379,980 shares", VESI 2026-11-25): (?<![\d,.]).
+export const STOCK_TERMS = /\bright to receive\b[^;$]{0,80}?(?<![\d,.])\b(\d+(?:\.\d+)?)\s+(?:fully paid[^,]*,\s*)?(?:validly issued\s+)?(?:shares?|of a share)\s+of\b/i;
 
 /** A company name without punctuation, case or a legal suffix, to compare two spellings of one company. */
 const companyKey = (s: string) =>
@@ -217,7 +234,8 @@ function mergers(f: Filing, ss: string[]): CorporateAction[] {
   const c = CASH_TERMS.exec(terms);
   const cash = c ? (c[1] ?? c[2]).replace(/,/g, '') : undefined;
   const st = STOCK_TERMS.exec(terms);
-  const per = st ? Number(st[1]) : undefined;
+  // "the right to receive an aggregate of 1,379,980 shares": a total for all holders, not shares per share.
+  const per = st && !/\baggregate\b/i.test(st[0]) ? Number(st[1]) : undefined;
   const around = ss.slice(Math.max(0, closing.idx - 2), closing.idx + 3).join(' ');
   const before = ss.slice(0, closing.idx + 3).join(' ');
   const acq = [

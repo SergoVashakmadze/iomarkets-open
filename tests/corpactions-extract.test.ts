@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { extract, splitRatio, type Filing } from '../corpactions/src/extract'
 import { clip, dateAfter, dollars, htmlToText, parseDate, sentences } from '../corpactions/src/text'
-import { parseDisplayName } from '../corpactions/src/edgar'
+import { parseDisplayName, stale } from '../corpactions/src/edgar'
 
 // Sentences from real 8-K filings (October 2026), cut to the part that matters.
 const filing = (text: string, over: Partial<Filing> = {}): Filing => ({
@@ -155,5 +155,42 @@ describe('mergers', () => {
     const other = text.replace(' Also on November 20, 2026, Rallybio changed its name from "Rallybio Corporation" to "Avenzo Therapeutics, Inc." (the "Company").', '')
     expect(other).not.toMatch(/changed its name/)
     expect(extract(filing(other, avzo)).filter((e) => e.type === 'merger')).toHaveLength(1)
+  })
+})
+
+// Errors the filing evidence view (/filing-evidence) found in the feed on 2026-12-11: the reader took the first
+// record date or per-share amount in the sentence, even when it came before "declared" and belonged to something else.
+describe('reading the declared dividend, not what comes before it', () => {
+  it('two dividends in one sentence: the one declared, not the one paid (PK 8-K, 2026-11-04)', () => {
+    const [e] = extract(filing('Park Hotels & Resorts Inc. highlights. In October 2026, paid its third quarter cash dividend of $0.25 per share to stockholders of record as of September 30, 2026 and declared its fourth quarter cash dividend of $0.25 per share to stockholders of record as of December 31, 2026, to be paid on January 15, 2027; and.', { filed: '2026-11-04' }))
+    expect(e.dates).toMatchObject({ record: '2026-12-31', pay: '2027-01-15' })
+    expect(e.cash).toEqual({ amount: '0.25', currency: 'USD' })
+  })
+
+  it('another per-share figure earlier in a run-on sentence (modelled on SBAC 8-K, 2026-11-02)', () => {
+    const [e] = extract(filing('AFFO per share was $2.19 per share for the quarter and the Company sold all towers in Peru In addition, the Company announced today that its Board of Directors has declared a quarterly cash dividend of $1.25 per share of the Company\'s Class A Common Stock. The distribution is payable December 10, 2026 to the shareholders of record at the close of business on November 12, 2026.', { filed: '2026-11-02' }))
+    expect(e.cash?.amount).toBe('1.25')
+  })
+
+  it('a slide deck bullet list with no full stops (modelled on AMTB, 2026-11-13)', () => {
+    const [e] = extract(filing('Tangible book value of $22.71 per share and 1.06x of book value per share Return of capital to shareholders through quarterly cash dividend Declared a cash dividend of $0.09 per common share on October 21, 2026 payable on November 27, 2026 to shareholders of record as of November 13, 2026 (1) Regulatory minimum to be considered "Well-Capitalized".', { filed: '2026-11-13' }))
+    expect(e.cash?.amount).toBe('0.09')
+    expect(e.dates).toMatchObject({ record: '2026-11-13', pay: '2026-11-27' })
+  })
+
+  it('an aggregate share count is not a per-share ratio (VESI 8-K, 2026-11-25)', () => {
+    const text = 'On November 19, 2026 (the "Closing Date"), Black Hawk consummated the previously announced business combination contemplated by the Business Combination Agreement (the "Business Combination"), as described below. Upon consummation of the Business Combination, the outstanding Black Hawk Rights were converted into the right to receive an aggregate of 1,379,980 shares of PubCo Common Stock in accordance with their terms.'
+    const out = extract(filing(text, { filed: '2026-11-25', items: ['2.01', '3.01', '9.01'] }))
+    expect(out.every((e) => !e.ratio || e.ratio.new !== 980)).toBe(true)
+  })
+})
+
+describe('a re-read filing that no longer yields an event drops it (VESI 2026-12-11)', () => {
+  const ev = (id: string, url: string) => ({ id, source: { url } }) as unknown as import('../corpactions/src/types').CorporateAction
+  it('drops only events whose own document was read again and not found', () => {
+    const prev = [ev('merger-a', 'https://x/a.htm'), ev('dividend-b', 'https://x/b.htm'), ev('dividend-c', 'https://x/c.htm')]
+    const found = [ev('dividend-b', 'https://x/b.htm')]
+    // a.htm read again, no event: dropped. b.htm found again: kept. c.htm not read this run (outside the window): kept.
+    expect(stale(prev, found, ['https://x/a.htm', 'https://x/b.htm']).map((e) => e.id)).toEqual(['merger-a'])
   })
 })
