@@ -96,6 +96,8 @@ export async function gatherDomain(host: string, opts: { f?: typeof fetch; web?:
       f(`https://${host}/`, { redirect: 'manual', headers: ua, signal: AbortSignal.timeout(10_000) }).catch(() => null),
       f(`https://${host}/.well-known/security.txt`, { redirect: 'follow', headers: ua, signal: AbortSignal.timeout(10_000) }).catch(() => null),
     ]);
+    // Run on iomarkets.tech for iomarkets.tech itself, this sees the Pages header, not the zone's HSTS setting
+    // that browsers get (features §29): only a self-check is affected.
     https = p ? { ok: true, status: p.status, hsts: p.headers.get('strict-transport-security') } : { ok: false, status: 0, hsts: null };
     const body = s && s.ok ? (await s.text().catch(() => '')).slice(0, 20_000) : null;
     securityTxt = { status: s?.status ?? 0, text: body && !/^\s*<(!doctype|html)/i.test(body) ? body : null };
@@ -127,7 +129,7 @@ export function domainChecks(d: DomainFacts): DomainTrust {
   else if (d.caa.records.length) {
     const issuers = [...new Set(d.caa.records.map((r) => /issue(?:wild)?\s+"?([^";\s]*)/i.exec(r)?.[1]).filter((x): x is string => !!x))];
     add({ id: 'caa', title: 'Certificate authorities (CAA)', level: 'pass', detail: `${d.caa.at} names who may issue its certificates${issuers.length ? `: ${issuers.join(', ')}` : ''}, so no other authority should issue one for an impostor.` });
-  } else add({ id: 'caa', title: 'Certificate authorities (CAA)', level: 'warn', detail: `No CAA record from ${d.host} up to ${d.apex}: any certificate authority may issue a certificate for it.`, fix: `Add CAA records for the authorities you use, e.g. ${d.apex}. CAA 0 issue "letsencrypt.org".` });
+  } else add({ id: 'caa', title: 'Certificate authorities (CAA)', level: 'warn', detail: `No CAA record ${d.host === d.apex ? `for ${d.apex}` : `from ${d.host} up to ${d.apex}`}: any certificate authority may issue a certificate for it.`, fix: `Add CAA records for the authorities you use, e.g. ${d.apex}. CAA 0 issue "letsencrypt.org".` });
 
   // Email: DMARC (who may send as the domain, and what to do with forgeries) and SPF.
   const dm = ofType(d.dmarc, TYPE.TXT).map(unquote).find((t) => /^v=DMARC1/i.test(t));

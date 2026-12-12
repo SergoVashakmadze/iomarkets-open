@@ -36,6 +36,8 @@ describe('domain trust', () => {
     const r = domainChecks({ ...good, ds: ok([]), addr: ok([{ type: 1, data: '192.0.2.1' }], false), caa: { at: 'example.co.uk', records: [] }, txt: ok([{ type: 16, data: '"v=spf1 include:x ?all"' }]), dmarc: ok([]), https: { ok: true, status: 200, hsts: null }, securityTxt: { status: 404, text: null } })
     expect(level(r, 'dnssec')).toBe('warn')
     expect(level(r, 'dmarc')).toBe('fail')
+    expect(r.checks.find((c) => c.id === 'caa')!.detail).toContain('from investor.example.co.uk up to example.co.uk')
+    expect(domainChecks({ ...good, host: 'example.co.uk', caa: { at: 'example.co.uk', records: [] } }).checks.find((c) => c.id === 'caa')!.detail).toContain('No CAA record for example.co.uk')
     expect(r.checks.find((c) => c.id === 'dmarc')!.detail).toContain('@example.co.uk')
     expect(['caa', 'spf', 'hsts', 'security-txt'].map((id) => level(r, id))).toEqual(['warn', 'warn', 'warn', 'warn'])
     expect(r.checks.filter((c) => c.level !== 'pass').every((c) => c.fix)).toBe(true)
