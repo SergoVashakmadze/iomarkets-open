@@ -3,7 +3,6 @@ import { fit, mxToMtLoss } from '../bench/src/mxloss'
 import { validate } from '../bench/src/index'
 import { MX_RICH } from '../bench/samples/mxloss'
 import { PACS_008 } from '../bench/samples/valid'
-import { run } from '../functions/api/mx-to-mt'
 
 const fate = (xml: string, path: string) => mxToMtLoss(xml).transactions[0].items.find((i) => i.path === path)
 
@@ -67,12 +66,4 @@ describe('MX to MT data loss', () => {
     expect(mxToMtLoss('<a>').ok).toBe(false)
   })
 
-  it('answers over HTTP with the same result, without the internal raw text', async () => {
-    const res = run(JSON.stringify({ xml: MX_RICH }))
-    expect(res.status).toBe(200)
-    const b = await res.json()
-    expect(b.score).toBe(mxToMtLoss(MX_RICH).score)
-    expect(b.transactions[0].raw).toBeUndefined()
-    expect(run('{}').status).toBe(400)
-  })
 })

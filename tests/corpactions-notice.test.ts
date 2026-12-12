@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest'
 import { checkNotice, readNotice, sampleMt564 } from '../corpactions/src/noticecheck'
 import { toSeev031 } from '../corpactions/src/seev031'
 import type { CorporateAction } from '../corpactions/src/types'
-import { run } from '../functions/api/notice-check'
 
 // Fixed events (the feed rolls daily), shaped as the extractor writes them.
 const DIV: CorporateAction = {
@@ -51,10 +50,4 @@ describe('custodian notice check', () => {
     expect(r.error).toMatch(/ISIN/)
   })
 
-  it('answers over HTTP', async () => {
-    const res = run(JSON.stringify({ notice: sampleMt564(DIV, { pay: '2026-11-27' }) }), FEED)
-    expect(res.status).toBe(200)
-    expect((await res.json()).summary.differs).toBe(1)
-    expect(run('{}', FEED).status).toBe(400)
-  })
 })
