@@ -1,0 +1,34 @@
+# Dependabot: security fixes only, one grouped PR per ecosystem.
+#
+# Operator decision 2026-12-12: every live project gets security-only Dependabot
+# that fixes itself. Here:
+#
+# - open-pull-requests-limit: 0 turns OFF routine version-bump PRs. Security
+#   updates are not affected by that limit and still open.
+# - The "security" group puts every security fix for an ecosystem into ONE PR.
+# - .github/workflows/dependabot-automerge.yml merges those PRs once every check
+#   on them (the "Test" workflow) has passed (patch/minor only; a major waits
+#   for a human).
+# - Transitive npm fixes Dependabot cannot make itself go into package.json
+#   "overrides", as ranged entries ("pkg@>=X <Y": "^Y").
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    groups:
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 0
+    groups:
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
