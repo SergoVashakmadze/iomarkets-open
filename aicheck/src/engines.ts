@@ -51,7 +51,7 @@ async function post(f: Fetch, url: string, headers: Record<string, string>, body
     const why = await r.text().catch(() => '');
     console.warn(`ai-check ${new URL(url).hostname} HTTP ${r.status}: ${why.slice(0, 400)}`);
   }
-  if (!r.ok) throw new Error(r.status === 401 || r.status === 403 ? 'the key was refused' : r.status === 429 ? 'rate-limited or out of credit' : `HTTP ${r.status}`);
+  if (!r.ok) throw new Error(r.status === 401 || r.status === 403 ? 'the key was refused' : r.status === 402 || r.status === 429 ? 'rate-limited or out of credit' : `HTTP ${r.status}`);
   return (await r.json()) as Obj;
 }
 
@@ -77,7 +77,8 @@ export async function askEngine(id: EngineId, prompt: string, env: EngineEnv, f:
         ...(id === 'perplexity' ? {} : { plugins: [{ id: 'web', engine: 'native', max_results: 8 }] }),
         // Reasoning models spend output tokens thinking before they answer: keep that small and leave room for the answer.
         ...(id === 'perplexity' ? {} : { reasoning: { effort: 'low' } }),
-        max_tokens: 2500,
+        // GPT-5.4 Mini gave an empty answer to 3 of 8 questions at 2500 (2026-12-15), so OpenAI gets more room.
+        max_tokens: id === 'openai' ? 8000 : 2500,
       });
       const msg = (arr(j.choices)[0]?.message ?? {}) as Obj;
       text = str(msg.content);
