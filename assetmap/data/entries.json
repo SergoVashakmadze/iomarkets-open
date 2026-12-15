@@ -1378,6 +1378,112 @@
     ]
   },
   {
+    "id": "xstocks-nvdax",
+    "security": {
+      "name": "NVIDIA xStock",
+      "issuer": "Backed (xStocks)",
+      "kind": "tokenized-stock",
+      "isin": "CH1436219195",
+      "ticker": "NVDAx",
+      "token": "1 NVDAx is backed 1:1 by NVDA held in custody, times a multiplier that rises as dividends are reinvested and moves with splits; not offered to US persons.",
+      "underlying": {
+        "ticker": "NVDA",
+        "figi": "BBG000BBJQV0",
+        "exchange": "XNAS"
+      }
+    },
+    "tokens": [
+      {
+        "chain": "arbitrum",
+        "address": "0xc845b2894dbddd03858fd2d643b4ef725fe0849d",
+        "symbol": "NVDAx",
+        "source": 0
+      },
+      {
+        "chain": "bnb",
+        "address": "0xc845b2894dbddd03858fd2d643b4ef725fe0849d",
+        "symbol": "NVDAx",
+        "source": 0
+      },
+      {
+        "chain": "ethereum",
+        "address": "0xc845b2894dbddd03858fd2d643b4ef725fe0849d",
+        "symbol": "NVDAx",
+        "source": 0
+      },
+      {
+        "chain": "hyperevm",
+        "address": "0xc845b2894dbddd03858fd2d643b4ef725fe0849d",
+        "symbol": "NVDAx",
+        "source": 0
+      },
+      {
+        "chain": "ink",
+        "address": "0xc845b2894dbddd03858fd2d643b4ef725fe0849d",
+        "symbol": "NVDAx",
+        "source": 0
+      },
+      {
+        "chain": "mantle",
+        "address": "0xc845b2894dbddd03858fd2d643b4ef725fe0849d",
+        "symbol": "NVDAx",
+        "source": 0
+      },
+      {
+        "chain": "monad",
+        "address": "0xc845b2894dbddd03858fd2d643b4ef725fe0849d",
+        "symbol": "NVDAx",
+        "source": 0
+      },
+      {
+        "chain": "optimism",
+        "address": "0xc845b2894dbddd03858fd2d643b4ef725fe0849d",
+        "symbol": "NVDAx",
+        "source": 0
+      },
+      {
+        "chain": "solana",
+        "address": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+        "symbol": "NVDAx",
+        "source": 0
+      },
+      {
+        "chain": "ton",
+        "address": "EQCva-Of7acQdU_piADdlcbzsFtA-xJwZoctz8ZOXBdBoaB8",
+        "symbol": "NVDAx",
+        "source": 0
+      },
+      {
+        "chain": "tron",
+        "address": "TNMR6r9Z4cL7eWNrNQ4e4sm2XPhhifexZU",
+        "symbol": "NVDAx",
+        "source": 0
+      },
+      {
+        "chain": "xlayer",
+        "address": "0xc845b2894dbddd03858fd2d643b4ef725fe0849d",
+        "symbol": "NVDAx",
+        "source": 0
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://api.xstocks.fi/api/v2/public/assets/NVDAx",
+        "publisher": "xStocks",
+        "kind": "issuer-api",
+        "checked": "2026-12-15"
+      }
+    ],
+    "updated": "2026-12-15",
+    "attestations": [
+      {
+        "by": "IoMarkets",
+        "key": "iomarkets-assetmap-2026-10",
+        "sig": "0e4568c41d0c3304c7694faf42f09095d886a12c32f931302837d039e5d419c2f94ca82f93344a5520614b92385ce33198eaf108c15a55e8ee114493bc93170f"
+      }
+    ]
+  },
+  {
     "id": "xstocks-strcx",
     "security": {
       "name": "Strategy PP Variable xStock",
@@ -1470,121 +1576,15 @@
         "url": "https://api.xstocks.fi/api/v2/public/assets/STRCx",
         "publisher": "xStocks",
         "kind": "issuer-api",
-        "checked": "2026-10-29"
+        "checked": "2026-12-15"
       }
     ],
-    "updated": "2026-10-29",
+    "updated": "2026-12-15",
     "attestations": [
       {
         "by": "IoMarkets",
         "key": "iomarkets-assetmap-2026-10",
-        "sig": "7a4d6f78da309bad402586622dbda146590f15fca420b6a4be86af31d9f6c1ae73c2802861552e62ff04733d48d14915ba13d555d1b90dfd04cb579577ed970c"
-      }
-    ]
-  },
-  {
-    "id": "xstocks-mstrx",
-    "security": {
-      "name": "MicroStrategy xStock",
-      "issuer": "Backed (xStocks)",
-      "kind": "tokenized-stock",
-      "isin": "CH1436219633",
-      "ticker": "MSTRx",
-      "token": "1 MSTRx is backed 1:1 by MSTR held in custody, times a multiplier that rises as dividends are reinvested and moves with splits; not offered to US persons.",
-      "underlying": {
-        "ticker": "MSTR",
-        "figi": "BBG000GQJPZ0",
-        "exchange": "XNAS"
-      }
-    },
-    "tokens": [
-      {
-        "chain": "arbitrum",
-        "address": "0xae2f842ef90c0d5213259ab82639d5bbf649b08e",
-        "symbol": "MSTRx",
-        "source": 0
-      },
-      {
-        "chain": "bnb",
-        "address": "0xae2f842ef90c0d5213259ab82639d5bbf649b08e",
-        "symbol": "MSTRx",
-        "source": 0
-      },
-      {
-        "chain": "ethereum",
-        "address": "0xae2f842ef90c0d5213259ab82639d5bbf649b08e",
-        "symbol": "MSTRx",
-        "source": 0
-      },
-      {
-        "chain": "hyperevm",
-        "address": "0xae2f842ef90c0d5213259ab82639d5bbf649b08e",
-        "symbol": "MSTRx",
-        "source": 0
-      },
-      {
-        "chain": "ink",
-        "address": "0xae2f842ef90c0d5213259ab82639d5bbf649b08e",
-        "symbol": "MSTRx",
-        "source": 0
-      },
-      {
-        "chain": "mantle",
-        "address": "0xae2f842ef90c0d5213259ab82639d5bbf649b08e",
-        "symbol": "MSTRx",
-        "source": 0
-      },
-      {
-        "chain": "monad",
-        "address": "0xae2f842ef90c0d5213259ab82639d5bbf649b08e",
-        "symbol": "MSTRx",
-        "source": 0
-      },
-      {
-        "chain": "optimism",
-        "address": "0xae2f842ef90c0d5213259ab82639d5bbf649b08e",
-        "symbol": "MSTRx",
-        "source": 0
-      },
-      {
-        "chain": "solana",
-        "address": "XsP7xzNPvEHS1m6qfanPUGjNmdnmsLKEoNAnHjdxxyZ",
-        "symbol": "MSTRx",
-        "source": 0
-      },
-      {
-        "chain": "ton",
-        "address": "EQBbsLYH5sD74gYO4DOoj0QsHaNL81NLD13AdhkmD0Up-46H",
-        "symbol": "MSTRx",
-        "source": 0
-      },
-      {
-        "chain": "tron",
-        "address": "TYiMPNKE31VcfwaYgU8Wn1RzjLDi932LkV",
-        "symbol": "MSTRx",
-        "source": 0
-      },
-      {
-        "chain": "xlayer",
-        "address": "0xae2f842ef90c0d5213259ab82639d5bbf649b08e",
-        "symbol": "MSTRx",
-        "source": 0
-      }
-    ],
-    "sources": [
-      {
-        "url": "https://api.xstocks.fi/api/v2/public/assets/MSTRx",
-        "publisher": "xStocks",
-        "kind": "issuer-api",
-        "checked": "2026-10-29"
-      }
-    ],
-    "updated": "2026-10-29",
-    "attestations": [
-      {
-        "by": "IoMarkets",
-        "key": "iomarkets-assetmap-2026-10",
-        "sig": "bad28e2d4f9d33dab89bc0288f9eecf2553c0e1434f6066ab84840b15b2a2fbf7da4860cf2ee38a843363880205361ad085c4e02e2dfe25b1781c7a45c87d709"
+        "sig": "f7b442501ccba22e4929fd729791fa10c828df661c129a2f145f3aab49afbca43e80c4d9b1f596e4bbf4439ba4271d98695ca313efe9ae9a0eb83395b7a5c201"
       }
     ]
   },
@@ -1682,121 +1682,15 @@
         "url": "https://api.xstocks.fi/api/v2/public/assets/CRCLx",
         "publisher": "xStocks",
         "kind": "issuer-api",
-        "checked": "2026-10-29"
+        "checked": "2026-12-15"
       }
     ],
-    "updated": "2026-10-29",
+    "updated": "2026-12-15",
     "attestations": [
       {
         "by": "IoMarkets",
         "key": "iomarkets-assetmap-2026-10",
-        "sig": "563d2ec7370a9ad71921eab4f2a71f909dd5427b03e245d4bf33fb8af0362fa5d88dc9b939464f396127bc5742e5b2e86d05a934184e574a13dd8cc37318640c"
-      }
-    ]
-  },
-  {
-    "id": "xstocks-tslax",
-    "security": {
-      "name": "Tesla xStock",
-      "issuer": "Backed (xStocks)",
-      "kind": "tokenized-stock",
-      "isin": "CH1436219252",
-      "ticker": "TSLAx",
-      "token": "1 TSLAx is backed 1:1 by TSLA held in custody, times a multiplier that rises as dividends are reinvested and moves with splits; not offered to US persons.",
-      "underlying": {
-        "ticker": "TSLA",
-        "figi": "BBG000N9MNX3",
-        "exchange": "XNAS"
-      }
-    },
-    "tokens": [
-      {
-        "chain": "arbitrum",
-        "address": "0x8ad3c73f833d3f9a523ab01476625f269aeb7cf0",
-        "symbol": "TSLAx",
-        "source": 0
-      },
-      {
-        "chain": "bnb",
-        "address": "0x8ad3c73f833d3f9a523ab01476625f269aeb7cf0",
-        "symbol": "TSLAx",
-        "source": 0
-      },
-      {
-        "chain": "ethereum",
-        "address": "0x8ad3c73f833d3f9a523ab01476625f269aeb7cf0",
-        "symbol": "TSLAx",
-        "source": 0
-      },
-      {
-        "chain": "hyperevm",
-        "address": "0x8ad3c73f833d3f9a523ab01476625f269aeb7cf0",
-        "symbol": "TSLAx",
-        "source": 0
-      },
-      {
-        "chain": "ink",
-        "address": "0x8ad3c73f833d3f9a523ab01476625f269aeb7cf0",
-        "symbol": "TSLAx",
-        "source": 0
-      },
-      {
-        "chain": "mantle",
-        "address": "0x8ad3c73f833d3f9a523ab01476625f269aeb7cf0",
-        "symbol": "TSLAx",
-        "source": 0
-      },
-      {
-        "chain": "monad",
-        "address": "0x8ad3c73f833d3f9a523ab01476625f269aeb7cf0",
-        "symbol": "TSLAx",
-        "source": 0
-      },
-      {
-        "chain": "optimism",
-        "address": "0x8ad3c73f833d3f9a523ab01476625f269aeb7cf0",
-        "symbol": "TSLAx",
-        "source": 0
-      },
-      {
-        "chain": "solana",
-        "address": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
-        "symbol": "TSLAx",
-        "source": 0
-      },
-      {
-        "chain": "ton",
-        "address": "EQB4IwqWZPUczntdry8vSN2tsJKt-9F7iIb7gEFREYYOB563",
-        "symbol": "TSLAx",
-        "source": 0
-      },
-      {
-        "chain": "tron",
-        "address": "TTfj39Vm7ATpNJMsfDUWYVzxK8mPPA4yYE",
-        "symbol": "TSLAx",
-        "source": 0
-      },
-      {
-        "chain": "xlayer",
-        "address": "0x8ad3c73f833d3f9a523ab01476625f269aeb7cf0",
-        "symbol": "TSLAx",
-        "source": 0
-      }
-    ],
-    "sources": [
-      {
-        "url": "https://api.xstocks.fi/api/v2/public/assets/TSLAx",
-        "publisher": "xStocks",
-        "kind": "issuer-api",
-        "checked": "2026-10-29"
-      }
-    ],
-    "updated": "2026-10-29",
-    "attestations": [
-      {
-        "by": "IoMarkets",
-        "key": "iomarkets-assetmap-2026-10",
-        "sig": "164a039749fa6cc13daa4c7bb9b4d16a9ff7084b37b8b4f526b6667e8beb31bf079b40862040572d9a9741d0347da54c5f67fe85ac5ef8644c3da82e30d9a804"
+        "sig": "5526f5bedb940a180ec861a59ce62c57504d517cc23e8e81209b3bbbb949b090de2cf57da989751e0f49a895803340d207cd7b64cbe7f6554c6029ea13fe960d"
       }
     ]
   },
@@ -1888,15 +1782,15 @@
         "url": "https://api.xstocks.fi/api/v2/public/assets/SPCXx",
         "publisher": "xStocks",
         "kind": "issuer-api",
-        "checked": "2026-10-29"
+        "checked": "2026-12-15"
       }
     ],
-    "updated": "2026-10-29",
+    "updated": "2026-12-15",
     "attestations": [
       {
         "by": "IoMarkets",
         "key": "iomarkets-assetmap-2026-10",
-        "sig": "3c14eac12448489fefb7ee9b32e8c0ae1b1ad8c3081517eff8342002590d7b61804a307f33ecfb0a6137a0159b78c590bac0e44f91d079e286485f9ac1a6af08"
+        "sig": "5a4086435d9d9a14fbcdeb996e08219a465ac60227d372dbd8456ec8de8280c550433f3c3408861392c4770bf1c48cc20032eea180882480ecdb6f4d2410a00c"
       }
     ]
   },
@@ -1994,121 +1888,15 @@
         "url": "https://api.xstocks.fi/api/v2/public/assets/SPYx",
         "publisher": "xStocks",
         "kind": "issuer-api",
-        "checked": "2026-10-29"
+        "checked": "2026-12-15"
       }
     ],
-    "updated": "2026-10-29",
+    "updated": "2026-12-15",
     "attestations": [
       {
         "by": "IoMarkets",
         "key": "iomarkets-assetmap-2026-10",
-        "sig": "0eabfac74a4a7d4dfd782f39a911fdbbcd8aafa661b17ccfdbf1ea5377efe87f453dda9f93638c0473f337e10afc3635c4fea8562989d39d5a59b8d980b6d60c"
-      }
-    ]
-  },
-  {
-    "id": "xstocks-googlx",
-    "security": {
-      "name": "Alphabet xStock",
-      "issuer": "Backed (xStocks)",
-      "kind": "tokenized-stock",
-      "isin": "CH1436219237",
-      "ticker": "GOOGLx",
-      "token": "1 GOOGLx is backed 1:1 by GOOGL held in custody, times a multiplier that rises as dividends are reinvested and moves with splits; not offered to US persons.",
-      "underlying": {
-        "ticker": "GOOGL",
-        "figi": "BBG009S39JX6",
-        "exchange": "XNAS"
-      }
-    },
-    "tokens": [
-      {
-        "chain": "arbitrum",
-        "address": "0xe92f673ca36c5e2efd2de7628f815f84807e803f",
-        "symbol": "GOOGLx",
-        "source": 0
-      },
-      {
-        "chain": "bnb",
-        "address": "0xe92f673ca36c5e2efd2de7628f815f84807e803f",
-        "symbol": "GOOGLx",
-        "source": 0
-      },
-      {
-        "chain": "ethereum",
-        "address": "0xe92f673ca36c5e2efd2de7628f815f84807e803f",
-        "symbol": "GOOGLx",
-        "source": 0
-      },
-      {
-        "chain": "hyperevm",
-        "address": "0xe92f673ca36c5e2efd2de7628f815f84807e803f",
-        "symbol": "GOOGLx",
-        "source": 0
-      },
-      {
-        "chain": "ink",
-        "address": "0xe92f673ca36c5e2efd2de7628f815f84807e803f",
-        "symbol": "GOOGLx",
-        "source": 0
-      },
-      {
-        "chain": "mantle",
-        "address": "0xe92f673ca36c5e2efd2de7628f815f84807e803f",
-        "symbol": "GOOGLx",
-        "source": 0
-      },
-      {
-        "chain": "monad",
-        "address": "0xe92f673ca36c5e2efd2de7628f815f84807e803f",
-        "symbol": "GOOGLx",
-        "source": 0
-      },
-      {
-        "chain": "optimism",
-        "address": "0xe92f673ca36c5e2efd2de7628f815f84807e803f",
-        "symbol": "GOOGLx",
-        "source": 0
-      },
-      {
-        "chain": "solana",
-        "address": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN",
-        "symbol": "GOOGLx",
-        "source": 0
-      },
-      {
-        "chain": "ton",
-        "address": "EQALwJzXnxFjckNsurCi9O2kVg_0b1KdtjOSfvOedlY37iZc",
-        "symbol": "GOOGLx",
-        "source": 0
-      },
-      {
-        "chain": "tron",
-        "address": "TX34MBKqsHzvon1JX4mokJ8CLeh5QmBqNd",
-        "symbol": "GOOGLx",
-        "source": 0
-      },
-      {
-        "chain": "xlayer",
-        "address": "0xe92f673ca36c5e2efd2de7628f815f84807e803f",
-        "symbol": "GOOGLx",
-        "source": 0
-      }
-    ],
-    "sources": [
-      {
-        "url": "https://api.xstocks.fi/api/v2/public/assets/GOOGLx",
-        "publisher": "xStocks",
-        "kind": "issuer-api",
-        "checked": "2026-10-29"
-      }
-    ],
-    "updated": "2026-10-29",
-    "attestations": [
-      {
-        "by": "IoMarkets",
-        "key": "iomarkets-assetmap-2026-10",
-        "sig": "1646e0b73b7c937a830cce38cf98c1575ce0856f216dffe648ea6e6a9fcbcf5f5a8b6487fad05206d22b03d0eb468b8e40056054328723bfe593b6c3bd7cc90a"
+        "sig": "f6708b1158cd4d628ab57c751de485969b842079edd7a9c818666c37350d315365cf306300304c4aa66879b8229de8689fde4107a2d0e3baa2306e918684ca05"
       }
     ]
   },
@@ -2206,215 +1994,433 @@
         "url": "https://api.xstocks.fi/api/v2/public/assets/QQQx",
         "publisher": "xStocks",
         "kind": "issuer-api",
-        "checked": "2026-10-29"
+        "checked": "2026-12-15"
       }
     ],
-    "updated": "2026-10-29",
+    "updated": "2026-12-15",
     "attestations": [
       {
         "by": "IoMarkets",
         "key": "iomarkets-assetmap-2026-10",
-        "sig": "54fd7a891d1aaa3fb0ba9ccf99f916b636ad34b0f0e53abb45003506a1711f6414fff8ebe0115041d45303843c8335d929048cd4b569f002f1dd4c698253340e"
+        "sig": "253da23a61e3033c82944f1b432654cf6d88de29d8b6f082f815393189f4e2b8ec6686945a259eff8caaff8351c499ab9375375216adaf1c0d7c8d0fbe130a03"
       }
     ]
   },
   {
-    "id": "xstocks-nvdax",
+    "id": "xstocks-mstrx",
     "security": {
-      "name": "NVIDIA xStock",
+      "name": "MicroStrategy xStock",
       "issuer": "Backed (xStocks)",
       "kind": "tokenized-stock",
-      "isin": "CH1436219195",
-      "ticker": "NVDAx",
-      "token": "1 NVDAx is backed 1:1 by NVDA held in custody, times a multiplier that rises as dividends are reinvested and moves with splits; not offered to US persons.",
+      "isin": "CH1436219633",
+      "ticker": "MSTRx",
+      "token": "1 MSTRx is backed 1:1 by MSTR held in custody, times a multiplier that rises as dividends are reinvested and moves with splits; not offered to US persons.",
       "underlying": {
-        "ticker": "NVDA",
-        "figi": "BBG000BBJQV0",
+        "ticker": "MSTR",
+        "figi": "BBG000GQJPZ0",
         "exchange": "XNAS"
       }
     },
     "tokens": [
       {
         "chain": "arbitrum",
-        "address": "0xc845b2894dbddd03858fd2d643b4ef725fe0849d",
-        "symbol": "NVDAx",
+        "address": "0xae2f842ef90c0d5213259ab82639d5bbf649b08e",
+        "symbol": "MSTRx",
         "source": 0
       },
       {
         "chain": "bnb",
-        "address": "0xc845b2894dbddd03858fd2d643b4ef725fe0849d",
-        "symbol": "NVDAx",
+        "address": "0xae2f842ef90c0d5213259ab82639d5bbf649b08e",
+        "symbol": "MSTRx",
         "source": 0
       },
       {
         "chain": "ethereum",
-        "address": "0xc845b2894dbddd03858fd2d643b4ef725fe0849d",
-        "symbol": "NVDAx",
+        "address": "0xae2f842ef90c0d5213259ab82639d5bbf649b08e",
+        "symbol": "MSTRx",
         "source": 0
       },
       {
         "chain": "hyperevm",
-        "address": "0xc845b2894dbddd03858fd2d643b4ef725fe0849d",
-        "symbol": "NVDAx",
+        "address": "0xae2f842ef90c0d5213259ab82639d5bbf649b08e",
+        "symbol": "MSTRx",
         "source": 0
       },
       {
         "chain": "ink",
-        "address": "0xc845b2894dbddd03858fd2d643b4ef725fe0849d",
-        "symbol": "NVDAx",
+        "address": "0xae2f842ef90c0d5213259ab82639d5bbf649b08e",
+        "symbol": "MSTRx",
         "source": 0
       },
       {
         "chain": "mantle",
-        "address": "0xc845b2894dbddd03858fd2d643b4ef725fe0849d",
-        "symbol": "NVDAx",
+        "address": "0xae2f842ef90c0d5213259ab82639d5bbf649b08e",
+        "symbol": "MSTRx",
         "source": 0
       },
       {
         "chain": "monad",
-        "address": "0xc845b2894dbddd03858fd2d643b4ef725fe0849d",
-        "symbol": "NVDAx",
+        "address": "0xae2f842ef90c0d5213259ab82639d5bbf649b08e",
+        "symbol": "MSTRx",
         "source": 0
       },
       {
         "chain": "optimism",
-        "address": "0xc845b2894dbddd03858fd2d643b4ef725fe0849d",
-        "symbol": "NVDAx",
+        "address": "0xae2f842ef90c0d5213259ab82639d5bbf649b08e",
+        "symbol": "MSTRx",
         "source": 0
       },
       {
         "chain": "solana",
-        "address": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
-        "symbol": "NVDAx",
+        "address": "XsP7xzNPvEHS1m6qfanPUGjNmdnmsLKEoNAnHjdxxyZ",
+        "symbol": "MSTRx",
         "source": 0
       },
       {
         "chain": "ton",
-        "address": "EQCva-Of7acQdU_piADdlcbzsFtA-xJwZoctz8ZOXBdBoaB8",
-        "symbol": "NVDAx",
+        "address": "EQBbsLYH5sD74gYO4DOoj0QsHaNL81NLD13AdhkmD0Up-46H",
+        "symbol": "MSTRx",
         "source": 0
       },
       {
         "chain": "tron",
-        "address": "TNMR6r9Z4cL7eWNrNQ4e4sm2XPhhifexZU",
-        "symbol": "NVDAx",
+        "address": "TYiMPNKE31VcfwaYgU8Wn1RzjLDi932LkV",
+        "symbol": "MSTRx",
         "source": 0
       },
       {
         "chain": "xlayer",
-        "address": "0xc845b2894dbddd03858fd2d643b4ef725fe0849d",
-        "symbol": "NVDAx",
+        "address": "0xae2f842ef90c0d5213259ab82639d5bbf649b08e",
+        "symbol": "MSTRx",
         "source": 0
       }
     ],
     "sources": [
       {
-        "url": "https://api.xstocks.fi/api/v2/public/assets/NVDAx",
+        "url": "https://api.xstocks.fi/api/v2/public/assets/MSTRx",
         "publisher": "xStocks",
         "kind": "issuer-api",
-        "checked": "2026-10-29"
+        "checked": "2026-12-15"
       }
     ],
-    "updated": "2026-10-29",
+    "updated": "2026-12-15",
     "attestations": [
       {
         "by": "IoMarkets",
         "key": "iomarkets-assetmap-2026-10",
-        "sig": "c3ad48bd5c087f555630a95a7f6224b8bc6494d795828f58fb2fa0a4d523caef1de27e3946988048198203e173cbe044edac53014bf7cddf89f1f913eb0ddc0a"
+        "sig": "7e66403da6d4bbab15d35e5c44b4eb099715a19baeeac71b5f815ce0c57fef45786d8a9c45ad89c60462d20328fc7cbbb8a8d286df6e53217ab738c18191a003"
       }
     ]
   },
   {
-    "id": "xstocks-sndkx",
+    "id": "xstocks-googlx",
     "security": {
-      "name": "Sandisk Corporation xStock",
+      "name": "Alphabet xStock",
       "issuer": "Backed (xStocks)",
       "kind": "tokenized-stock",
-      "isin": "CH1500008748",
-      "ticker": "SNDKx",
-      "token": "1 SNDKx is backed 1:1 by SNDK held in custody, times a multiplier that rises as dividends are reinvested and moves with splits; not offered to US persons.",
+      "isin": "CH1436219237",
+      "ticker": "GOOGLx",
+      "token": "1 GOOGLx is backed 1:1 by GOOGL held in custody, times a multiplier that rises as dividends are reinvested and moves with splits; not offered to US persons.",
       "underlying": {
-        "ticker": "SNDK",
-        "figi": "BBG01R388JG1",
+        "ticker": "GOOGL",
+        "figi": "BBG009S39JX6",
         "exchange": "XNAS"
       }
     },
     "tokens": [
       {
+        "chain": "arbitrum",
+        "address": "0xe92f673ca36c5e2efd2de7628f815f84807e803f",
+        "symbol": "GOOGLx",
+        "source": 0
+      },
+      {
         "chain": "bnb",
-        "address": "0xb63efbc28860c8097e341de1fcf59456161e9d98",
-        "symbol": "SNDKx",
+        "address": "0xe92f673ca36c5e2efd2de7628f815f84807e803f",
+        "symbol": "GOOGLx",
         "source": 0
       },
       {
         "chain": "ethereum",
-        "address": "0xb63efbc28860c8097e341de1fcf59456161e9d98",
-        "symbol": "SNDKx",
+        "address": "0xe92f673ca36c5e2efd2de7628f815f84807e803f",
+        "symbol": "GOOGLx",
         "source": 0
       },
       {
         "chain": "hyperevm",
-        "address": "0xb63efbc28860c8097e341de1fcf59456161e9d98",
-        "symbol": "SNDKx",
+        "address": "0xe92f673ca36c5e2efd2de7628f815f84807e803f",
+        "symbol": "GOOGLx",
         "source": 0
       },
       {
         "chain": "ink",
-        "address": "0xb63efbc28860c8097e341de1fcf59456161e9d98",
-        "symbol": "SNDKx",
+        "address": "0xe92f673ca36c5e2efd2de7628f815f84807e803f",
+        "symbol": "GOOGLx",
         "source": 0
       },
       {
         "chain": "mantle",
-        "address": "0xb63efbc28860c8097e341de1fcf59456161e9d98",
-        "symbol": "SNDKx",
+        "address": "0xe92f673ca36c5e2efd2de7628f815f84807e803f",
+        "symbol": "GOOGLx",
         "source": 0
       },
       {
         "chain": "monad",
-        "address": "0xb63efbc28860c8097e341de1fcf59456161e9d98",
-        "symbol": "SNDKx",
+        "address": "0xe92f673ca36c5e2efd2de7628f815f84807e803f",
+        "symbol": "GOOGLx",
         "source": 0
       },
       {
         "chain": "optimism",
-        "address": "0xb63efbc28860c8097e341de1fcf59456161e9d98",
-        "symbol": "SNDKx",
+        "address": "0xe92f673ca36c5e2efd2de7628f815f84807e803f",
+        "symbol": "GOOGLx",
         "source": 0
       },
       {
         "chain": "solana",
-        "address": "Xswbpc8UqU6e1j9QZEWCjBMjyvz4twqD7PCy6j2e7jj",
-        "symbol": "SNDKx",
+        "address": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN",
+        "symbol": "GOOGLx",
         "source": 0
       },
       {
         "chain": "ton",
-        "address": "EQDueP2yEIESbcrwJrH6WI8JOym4Zjb6zw1hTclaQ-r0aP5n",
-        "symbol": "SNDKx",
+        "address": "EQALwJzXnxFjckNsurCi9O2kVg_0b1KdtjOSfvOedlY37iZc",
+        "symbol": "GOOGLx",
+        "source": 0
+      },
+      {
+        "chain": "tron",
+        "address": "TX34MBKqsHzvon1JX4mokJ8CLeh5QmBqNd",
+        "symbol": "GOOGLx",
         "source": 0
       },
       {
         "chain": "xlayer",
-        "address": "0xb63efbc28860c8097e341de1fcf59456161e9d98",
-        "symbol": "SNDKx",
+        "address": "0xe92f673ca36c5e2efd2de7628f815f84807e803f",
+        "symbol": "GOOGLx",
         "source": 0
       }
     ],
     "sources": [
       {
-        "url": "https://api.xstocks.fi/api/v2/public/assets/SNDKx",
+        "url": "https://api.xstocks.fi/api/v2/public/assets/GOOGLx",
         "publisher": "xStocks",
         "kind": "issuer-api",
-        "checked": "2026-10-29"
+        "checked": "2026-12-15"
       }
     ],
-    "updated": "2026-10-29",
+    "updated": "2026-12-15",
     "attestations": [
       {
         "by": "IoMarkets",
         "key": "iomarkets-assetmap-2026-10",
-        "sig": "abdbc80bd2b92e8cea7ea0036bad077c80b11191324a711f63c2bf99c3fdc1836abcc52eff2d7ebb5b051347ea02c499d024220077d1c5e0dacf0ea06f91e10d"
+        "sig": "f11e868d861debe379605430a804398c53637a1c1b21fd619c06268ba371caf94186d0ca626f4111ac6e0a5b21d07964e543e5d97b0148ab43f1c94459fea602"
+      }
+    ]
+  },
+  {
+    "id": "xstocks-tslax",
+    "security": {
+      "name": "Tesla xStock",
+      "issuer": "Backed (xStocks)",
+      "kind": "tokenized-stock",
+      "isin": "CH1436219252",
+      "ticker": "TSLAx",
+      "token": "1 TSLAx is backed 1:1 by TSLA held in custody, times a multiplier that rises as dividends are reinvested and moves with splits; not offered to US persons.",
+      "underlying": {
+        "ticker": "TSLA",
+        "figi": "BBG000N9MNX3",
+        "exchange": "XNAS"
+      }
+    },
+    "tokens": [
+      {
+        "chain": "arbitrum",
+        "address": "0x8ad3c73f833d3f9a523ab01476625f269aeb7cf0",
+        "symbol": "TSLAx",
+        "source": 0
+      },
+      {
+        "chain": "bnb",
+        "address": "0x8ad3c73f833d3f9a523ab01476625f269aeb7cf0",
+        "symbol": "TSLAx",
+        "source": 0
+      },
+      {
+        "chain": "ethereum",
+        "address": "0x8ad3c73f833d3f9a523ab01476625f269aeb7cf0",
+        "symbol": "TSLAx",
+        "source": 0
+      },
+      {
+        "chain": "hyperevm",
+        "address": "0x8ad3c73f833d3f9a523ab01476625f269aeb7cf0",
+        "symbol": "TSLAx",
+        "source": 0
+      },
+      {
+        "chain": "ink",
+        "address": "0x8ad3c73f833d3f9a523ab01476625f269aeb7cf0",
+        "symbol": "TSLAx",
+        "source": 0
+      },
+      {
+        "chain": "mantle",
+        "address": "0x8ad3c73f833d3f9a523ab01476625f269aeb7cf0",
+        "symbol": "TSLAx",
+        "source": 0
+      },
+      {
+        "chain": "monad",
+        "address": "0x8ad3c73f833d3f9a523ab01476625f269aeb7cf0",
+        "symbol": "TSLAx",
+        "source": 0
+      },
+      {
+        "chain": "optimism",
+        "address": "0x8ad3c73f833d3f9a523ab01476625f269aeb7cf0",
+        "symbol": "TSLAx",
+        "source": 0
+      },
+      {
+        "chain": "solana",
+        "address": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+        "symbol": "TSLAx",
+        "source": 0
+      },
+      {
+        "chain": "ton",
+        "address": "EQB4IwqWZPUczntdry8vSN2tsJKt-9F7iIb7gEFREYYOB563",
+        "symbol": "TSLAx",
+        "source": 0
+      },
+      {
+        "chain": "tron",
+        "address": "TTfj39Vm7ATpNJMsfDUWYVzxK8mPPA4yYE",
+        "symbol": "TSLAx",
+        "source": 0
+      },
+      {
+        "chain": "xlayer",
+        "address": "0x8ad3c73f833d3f9a523ab01476625f269aeb7cf0",
+        "symbol": "TSLAx",
+        "source": 0
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://api.xstocks.fi/api/v2/public/assets/TSLAx",
+        "publisher": "xStocks",
+        "kind": "issuer-api",
+        "checked": "2026-12-15"
+      }
+    ],
+    "updated": "2026-12-15",
+    "attestations": [
+      {
+        "by": "IoMarkets",
+        "key": "iomarkets-assetmap-2026-10",
+        "sig": "07d3a93a8ca0670aa44cc47cdf5c4db1d35e9ec62b59b67993db870b657728eb7dbf0e61e0a7371aa93edd04d41ea3b7778ddcbee7c54e707c19b91dd807cb03"
+      }
+    ]
+  },
+  {
+    "id": "xstocks-antx",
+    "security": {
+      "name": "Anthropic xStock",
+      "issuer": "Backed (xStocks)",
+      "kind": "tokenized-stock",
+      "isin": "CH1588667217",
+      "ticker": "ANTx",
+      "token": "1 ANTx is backed 1:1 by ANT held in custody, times a multiplier that rises as dividends are reinvested and moves with splits; not offered to US persons.",
+      "underlying": {
+        "ticker": "ANT",
+        "figi": "BBG0118LR3N0",
+        "exchange": "XNAS"
+      }
+    },
+    "tokens": [
+      {
+        "chain": "arbitrum",
+        "address": "0x909369940f22dc1c143ac78753a33f41597138b1",
+        "symbol": "ANTx",
+        "source": 0
+      },
+      {
+        "chain": "bnb",
+        "address": "0x909369940f22dc1c143ac78753a33f41597138b1",
+        "symbol": "ANTx",
+        "source": 0
+      },
+      {
+        "chain": "ethereum",
+        "address": "0x909369940f22dc1c143ac78753a33f41597138b1",
+        "symbol": "ANTx",
+        "source": 0
+      },
+      {
+        "chain": "hyperevm",
+        "address": "0x909369940f22dc1c143ac78753a33f41597138b1",
+        "symbol": "ANTx",
+        "source": 0
+      },
+      {
+        "chain": "ink",
+        "address": "0x909369940f22dc1c143ac78753a33f41597138b1",
+        "symbol": "ANTx",
+        "source": 0
+      },
+      {
+        "chain": "mantle",
+        "address": "0x909369940f22dc1c143ac78753a33f41597138b1",
+        "symbol": "ANTx",
+        "source": 0
+      },
+      {
+        "chain": "monad",
+        "address": "0x909369940f22dc1c143ac78753a33f41597138b1",
+        "symbol": "ANTx",
+        "source": 0
+      },
+      {
+        "chain": "optimism",
+        "address": "0x909369940f22dc1c143ac78753a33f41597138b1",
+        "symbol": "ANTx",
+        "source": 0
+      },
+      {
+        "chain": "solana",
+        "address": "XsYzw7XHj8K2WHeoeNQVyevMmzjzXfcJ8tQ4FmdN1DL",
+        "symbol": "ANTx",
+        "source": 0
+      },
+      {
+        "chain": "ton",
+        "address": "EQBfYiMWCUDvFdzfVt-0QcsUMOUTQlS6HdNKh429jsq4AkvH",
+        "symbol": "ANTx",
+        "source": 0
+      },
+      {
+        "chain": "xlayer",
+        "address": "0x909369940f22dc1c143ac78753a33f41597138b1",
+        "symbol": "ANTx",
+        "source": 0
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://api.xstocks.fi/api/v2/public/assets/ANTx",
+        "publisher": "xStocks",
+        "kind": "issuer-api",
+        "checked": "2026-12-15"
+      }
+    ],
+    "updated": "2026-12-15",
+    "attestations": [
+      {
+        "by": "IoMarkets",
+        "key": "iomarkets-assetmap-2026-10",
+        "sig": "541797084884e9e29df57d66145af38cbe99acca05ad3a338e77ccc1c09de4858e23726d1d125c40316b24b59cb89a409db11a5500072b22c1968e186642da0d"
       }
     ]
   },
@@ -2506,433 +2512,15 @@
         "url": "https://api.xstocks.fi/api/v2/public/assets/MUx",
         "publisher": "xStocks",
         "kind": "issuer-api",
-        "checked": "2026-10-29"
+        "checked": "2026-12-15"
       }
     ],
-    "updated": "2026-10-29",
+    "updated": "2026-12-15",
     "attestations": [
       {
         "by": "IoMarkets",
         "key": "iomarkets-assetmap-2026-10",
-        "sig": "37f114841e0f34b6d3f4167d2a7f99ec752f2d8e856eaed9bfecfa5fc04e1949b36d13519296f6dc9a9e791acc7919e17a8136cc949d52ed1a669d6b2da22509"
-      }
-    ]
-  },
-  {
-    "id": "xstocks-coinx",
-    "security": {
-      "name": "Coinbase xStock",
-      "issuer": "Backed (xStocks)",
-      "kind": "tokenized-stock",
-      "isin": "CH1436219708",
-      "ticker": "COINx",
-      "token": "1 COINx is backed 1:1 by COIN held in custody, times a multiplier that rises as dividends are reinvested and moves with splits; not offered to US persons.",
-      "underlying": {
-        "ticker": "COIN",
-        "figi": "BBG00ZGF7771",
-        "exchange": "XNAS"
-      }
-    },
-    "tokens": [
-      {
-        "chain": "arbitrum",
-        "address": "0x364f210f430ec2448fc68a49203040f6124096f0",
-        "symbol": "COINx",
-        "source": 0
-      },
-      {
-        "chain": "bnb",
-        "address": "0x364f210f430ec2448fc68a49203040f6124096f0",
-        "symbol": "COINx",
-        "source": 0
-      },
-      {
-        "chain": "ethereum",
-        "address": "0x364f210f430ec2448fc68a49203040f6124096f0",
-        "symbol": "COINx",
-        "source": 0
-      },
-      {
-        "chain": "hyperevm",
-        "address": "0x364f210f430ec2448fc68a49203040f6124096f0",
-        "symbol": "COINx",
-        "source": 0
-      },
-      {
-        "chain": "ink",
-        "address": "0x364f210f430ec2448fc68a49203040f6124096f0",
-        "symbol": "COINx",
-        "source": 0
-      },
-      {
-        "chain": "mantle",
-        "address": "0x364f210f430ec2448fc68a49203040f6124096f0",
-        "symbol": "COINx",
-        "source": 0
-      },
-      {
-        "chain": "monad",
-        "address": "0x364f210f430ec2448fc68a49203040f6124096f0",
-        "symbol": "COINx",
-        "source": 0
-      },
-      {
-        "chain": "optimism",
-        "address": "0x364f210f430ec2448fc68a49203040f6124096f0",
-        "symbol": "COINx",
-        "source": 0
-      },
-      {
-        "chain": "solana",
-        "address": "Xs7ZdzSHLU9ftNJsii5fCeJhoRWSC32SQGzGQtePxNu",
-        "symbol": "COINx",
-        "source": 0
-      },
-      {
-        "chain": "ton",
-        "address": "EQCvk4Oq2l5Yts_S7Q4j08fB9Ftzx3IY-7UI1AqssyKGDt_I",
-        "symbol": "COINx",
-        "source": 0
-      },
-      {
-        "chain": "tron",
-        "address": "TCaGwbURbmdYkG7fE8uXdbnofhw1uhA9zL",
-        "symbol": "COINx",
-        "source": 0
-      },
-      {
-        "chain": "xlayer",
-        "address": "0x364f210f430ec2448fc68a49203040f6124096f0",
-        "symbol": "COINx",
-        "source": 0
-      }
-    ],
-    "sources": [
-      {
-        "url": "https://api.xstocks.fi/api/v2/public/assets/COINx",
-        "publisher": "xStocks",
-        "kind": "issuer-api",
-        "checked": "2026-10-29"
-      }
-    ],
-    "updated": "2026-10-29",
-    "attestations": [
-      {
-        "by": "IoMarkets",
-        "key": "iomarkets-assetmap-2026-10",
-        "sig": "c6ef222f1fc7e3708f62f676395216b30496a227cc9b19dd9af9ad147dc42d8d06491c66b904ea871934cc2ebc7435ebbc78b44a43c4cccb6179ac03eed3220b"
-      }
-    ]
-  },
-  {
-    "id": "xstocks-aaplx",
-    "security": {
-      "name": "Apple xStock",
-      "issuer": "Backed (xStocks)",
-      "kind": "tokenized-stock",
-      "isin": "CH1436219187",
-      "ticker": "AAPLx",
-      "token": "1 AAPLx is backed 1:1 by AAPL held in custody, times a multiplier that rises as dividends are reinvested and moves with splits; not offered to US persons.",
-      "underlying": {
-        "ticker": "AAPL",
-        "figi": "BBG000B9XRY4",
-        "exchange": "XNAS"
-      }
-    },
-    "tokens": [
-      {
-        "chain": "arbitrum",
-        "address": "0x9d275685dc284c8eb1c79f6aba7a63dc75ec890a",
-        "symbol": "AAPLx",
-        "source": 0
-      },
-      {
-        "chain": "bnb",
-        "address": "0x9d275685dc284c8eb1c79f6aba7a63dc75ec890a",
-        "symbol": "AAPLx",
-        "source": 0
-      },
-      {
-        "chain": "ethereum",
-        "address": "0x9d275685dc284c8eb1c79f6aba7a63dc75ec890a",
-        "symbol": "AAPLx",
-        "source": 0
-      },
-      {
-        "chain": "hyperevm",
-        "address": "0x9d275685dc284c8eb1c79f6aba7a63dc75ec890a",
-        "symbol": "AAPLx",
-        "source": 0
-      },
-      {
-        "chain": "ink",
-        "address": "0x9d275685dc284c8eb1c79f6aba7a63dc75ec890a",
-        "symbol": "AAPLx",
-        "source": 0
-      },
-      {
-        "chain": "mantle",
-        "address": "0x9d275685dc284c8eb1c79f6aba7a63dc75ec890a",
-        "symbol": "AAPLx",
-        "source": 0
-      },
-      {
-        "chain": "monad",
-        "address": "0x9d275685dc284c8eb1c79f6aba7a63dc75ec890a",
-        "symbol": "AAPLx",
-        "source": 0
-      },
-      {
-        "chain": "optimism",
-        "address": "0x9d275685dc284c8eb1c79f6aba7a63dc75ec890a",
-        "symbol": "AAPLx",
-        "source": 0
-      },
-      {
-        "chain": "solana",
-        "address": "XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp",
-        "symbol": "AAPLx",
-        "source": 0
-      },
-      {
-        "chain": "ton",
-        "address": "EQDsjAwfKo-6FVZv2EYt-1CaZTY_ZL-pfkSId6jeQchNwmdo",
-        "symbol": "AAPLx",
-        "source": 0
-      },
-      {
-        "chain": "tron",
-        "address": "TZ7nsyCuQq1cusCtex6V4qbzWcb3NbibAM",
-        "symbol": "AAPLx",
-        "source": 0
-      },
-      {
-        "chain": "xlayer",
-        "address": "0x9d275685dc284c8eb1c79f6aba7a63dc75ec890a",
-        "symbol": "AAPLx",
-        "source": 0
-      }
-    ],
-    "sources": [
-      {
-        "url": "https://api.xstocks.fi/api/v2/public/assets/AAPLx",
-        "publisher": "xStocks",
-        "kind": "issuer-api",
-        "checked": "2026-10-29"
-      }
-    ],
-    "updated": "2026-10-29",
-    "attestations": [
-      {
-        "by": "IoMarkets",
-        "key": "iomarkets-assetmap-2026-10",
-        "sig": "87e6d8576687ed34371b1033700478f7002fe8ea833e82bcead263a188ac75e406a59765e6a0854bac1e5ec14aab1f05c32af2be0c072dfabf8b03ed5382520d"
-      }
-    ]
-  },
-  {
-    "id": "xstocks-skhyx",
-    "security": {
-      "name": "SK hynix xStock",
-      "issuer": "Backed (xStocks)",
-      "kind": "tokenized-stock",
-      "isin": "CH1580497340",
-      "ticker": "SKHYx",
-      "token": "1 SKHYx is backed 1:1 by SKHY held in custody, times a multiplier that rises as dividends are reinvested and moves with splits; not offered to US persons.",
-      "underlying": {
-        "ticker": "SKHY",
-        "figi": "BBG0238L5JS9",
-        "exchange": "XNAS"
-      }
-    },
-    "tokens": [
-      {
-        "chain": "arbitrum",
-        "address": "0x58100046a4afcd4ee4fadbd4244f3f895a341c56",
-        "symbol": "SKHYx",
-        "source": 0
-      },
-      {
-        "chain": "bnb",
-        "address": "0x58100046a4afcd4ee4fadbd4244f3f895a341c56",
-        "symbol": "SKHYx",
-        "source": 0
-      },
-      {
-        "chain": "ethereum",
-        "address": "0x58100046a4afcd4ee4fadbd4244f3f895a341c56",
-        "symbol": "SKHYx",
-        "source": 0
-      },
-      {
-        "chain": "hyperevm",
-        "address": "0x58100046a4afcd4ee4fadbd4244f3f895a341c56",
-        "symbol": "SKHYx",
-        "source": 0
-      },
-      {
-        "chain": "ink",
-        "address": "0x58100046a4afcd4ee4fadbd4244f3f895a341c56",
-        "symbol": "SKHYx",
-        "source": 0
-      },
-      {
-        "chain": "mantle",
-        "address": "0x58100046a4afcd4ee4fadbd4244f3f895a341c56",
-        "symbol": "SKHYx",
-        "source": 0
-      },
-      {
-        "chain": "monad",
-        "address": "0x58100046a4afcd4ee4fadbd4244f3f895a341c56",
-        "symbol": "SKHYx",
-        "source": 0
-      },
-      {
-        "chain": "optimism",
-        "address": "0x58100046a4afcd4ee4fadbd4244f3f895a341c56",
-        "symbol": "SKHYx",
-        "source": 0
-      },
-      {
-        "chain": "solana",
-        "address": "XsnhgGRQwhExfS2bmWzR6EYddKGPRGDEjeJsatkmKqU",
-        "symbol": "SKHYx",
-        "source": 0
-      },
-      {
-        "chain": "ton",
-        "address": "EQAAeiQvlTTyF48sbx1Am_muV5h6FXC0EMhrAJyK_yVG2qhB",
-        "symbol": "SKHYx",
-        "source": 0
-      },
-      {
-        "chain": "xlayer",
-        "address": "0x58100046a4afcd4ee4fadbd4244f3f895a341c56",
-        "symbol": "SKHYx",
-        "source": 0
-      }
-    ],
-    "sources": [
-      {
-        "url": "https://api.xstocks.fi/api/v2/public/assets/SKHYx",
-        "publisher": "xStocks",
-        "kind": "issuer-api",
-        "checked": "2026-10-29"
-      }
-    ],
-    "updated": "2026-10-29",
-    "attestations": [
-      {
-        "by": "IoMarkets",
-        "key": "iomarkets-assetmap-2026-10",
-        "sig": "47009872bdea53ce4ed0357965358249803b1ecb7701bd65aae18df295bedffcdcae4dd476157a1c42ccfeccca8d5954b460605adfa0d95a5cf8c6b9ec91250c"
-      }
-    ]
-  },
-  {
-    "id": "xstocks-gldx",
-    "security": {
-      "name": "Gold xStock",
-      "issuer": "Backed (xStocks)",
-      "kind": "tokenized-stock",
-      "isin": "CH1436219740",
-      "ticker": "GLDx",
-      "token": "1 GLDx is backed 1:1 by GLD held in custody, times a multiplier that rises as dividends are reinvested and moves with splits; not offered to US persons.",
-      "underlying": {
-        "ticker": "GLD",
-        "figi": "BBG000CRF6Q8",
-        "exchange": "ARCX"
-      }
-    },
-    "tokens": [
-      {
-        "chain": "arbitrum",
-        "address": "0x2380f2673c640fb67e2d6b55b44c62f0e0e69da9",
-        "symbol": "GLDx",
-        "source": 0
-      },
-      {
-        "chain": "bnb",
-        "address": "0x2380f2673c640fb67e2d6b55b44c62f0e0e69da9",
-        "symbol": "GLDx",
-        "source": 0
-      },
-      {
-        "chain": "ethereum",
-        "address": "0x2380f2673c640fb67e2d6b55b44c62f0e0e69da9",
-        "symbol": "GLDx",
-        "source": 0
-      },
-      {
-        "chain": "hyperevm",
-        "address": "0x2380f2673c640fb67e2d6b55b44c62f0e0e69da9",
-        "symbol": "GLDx",
-        "source": 0
-      },
-      {
-        "chain": "ink",
-        "address": "0x2380f2673c640fb67e2d6b55b44c62f0e0e69da9",
-        "symbol": "GLDx",
-        "source": 0
-      },
-      {
-        "chain": "mantle",
-        "address": "0x2380f2673c640fb67e2d6b55b44c62f0e0e69da9",
-        "symbol": "GLDx",
-        "source": 0
-      },
-      {
-        "chain": "monad",
-        "address": "0x2380f2673c640fb67e2d6b55b44c62f0e0e69da9",
-        "symbol": "GLDx",
-        "source": 0
-      },
-      {
-        "chain": "optimism",
-        "address": "0x2380f2673c640fb67e2d6b55b44c62f0e0e69da9",
-        "symbol": "GLDx",
-        "source": 0
-      },
-      {
-        "chain": "solana",
-        "address": "Xsv9hRk1z5ystj9MhnA7Lq4vjSsLwzL2nxrwmwtD3re",
-        "symbol": "GLDx",
-        "source": 0
-      },
-      {
-        "chain": "ton",
-        "address": "EQC49j6vUmrarJzSOlZfNHYHoNEHX3__0oX1dZLEfE7Vyybe",
-        "symbol": "GLDx",
-        "source": 0
-      },
-      {
-        "chain": "tron",
-        "address": "TQnorYAdiQTAEexqaB53MFpKpnLAdMe4sw",
-        "symbol": "GLDx",
-        "source": 0
-      },
-      {
-        "chain": "xlayer",
-        "address": "0x2380f2673c640fb67e2d6b55b44c62f0e0e69da9",
-        "symbol": "GLDx",
-        "source": 0
-      }
-    ],
-    "sources": [
-      {
-        "url": "https://api.xstocks.fi/api/v2/public/assets/GLDx",
-        "publisher": "xStocks",
-        "kind": "issuer-api",
-        "checked": "2026-10-29"
-      }
-    ],
-    "updated": "2026-10-29",
-    "attestations": [
-      {
-        "by": "IoMarkets",
-        "key": "iomarkets-assetmap-2026-10",
-        "sig": "7cb411c0ae6f758219e4423e60485b7672f15f3cddb06e11b88717a0aa0f6ea56f76748963ff7c109ae93e4446207defbab4cf0d76507a5e8503bee5d2765c0b"
+        "sig": "dc7d0af2a2cacb555904861d0a7e31d8bc45ba4b1e7d311d57b9ae6eef44b9d21644c0671b882f79f65b76e514b2abdad57d1523ec6fc979f3850f2f9478ab04"
       }
     ]
   },
@@ -3030,121 +2618,215 @@
         "url": "https://api.xstocks.fi/api/v2/public/assets/INTCx",
         "publisher": "xStocks",
         "kind": "issuer-api",
-        "checked": "2026-10-29"
+        "checked": "2026-12-15"
       }
     ],
-    "updated": "2026-10-29",
+    "updated": "2026-12-15",
     "attestations": [
       {
         "by": "IoMarkets",
         "key": "iomarkets-assetmap-2026-10",
-        "sig": "9520fd7b5f23ecb8738cb1548b51cd6f38014ee22a46516be2f1dc64753a91a96a34b45fd28f71a1e60e5eee9eff613dd0ea4e84a63f9c4b8b860fdd5970f50c"
+        "sig": "7230d58dfc642eac91c0e74003d47f613d90d9e6dbb85474956094fa7888ecfc362628e1e6ef04b7a247df8dfdb89f9592e9c660d34802cbdd8279d99aa33104"
       }
     ]
   },
   {
-    "id": "xstocks-metax",
+    "id": "xstocks-sndkx",
     "security": {
-      "name": "Meta xStock",
+      "name": "Sandisk Corporation xStock",
       "issuer": "Backed (xStocks)",
       "kind": "tokenized-stock",
-      "isin": "CH1436219229",
-      "ticker": "METAx",
-      "token": "1 METAx is backed 1:1 by META held in custody, times a multiplier that rises as dividends are reinvested and moves with splits; not offered to US persons.",
+      "isin": "CH1500008748",
+      "ticker": "SNDKx",
+      "token": "1 SNDKx is backed 1:1 by SNDK held in custody, times a multiplier that rises as dividends are reinvested and moves with splits; not offered to US persons.",
       "underlying": {
-        "ticker": "META",
-        "figi": "BBG000MM2P62",
+        "ticker": "SNDK",
+        "figi": "BBG01R388JG1",
+        "exchange": "XNAS"
+      }
+    },
+    "tokens": [
+      {
+        "chain": "bnb",
+        "address": "0xb63efbc28860c8097e341de1fcf59456161e9d98",
+        "symbol": "SNDKx",
+        "source": 0
+      },
+      {
+        "chain": "ethereum",
+        "address": "0xb63efbc28860c8097e341de1fcf59456161e9d98",
+        "symbol": "SNDKx",
+        "source": 0
+      },
+      {
+        "chain": "hyperevm",
+        "address": "0xb63efbc28860c8097e341de1fcf59456161e9d98",
+        "symbol": "SNDKx",
+        "source": 0
+      },
+      {
+        "chain": "ink",
+        "address": "0xb63efbc28860c8097e341de1fcf59456161e9d98",
+        "symbol": "SNDKx",
+        "source": 0
+      },
+      {
+        "chain": "mantle",
+        "address": "0xb63efbc28860c8097e341de1fcf59456161e9d98",
+        "symbol": "SNDKx",
+        "source": 0
+      },
+      {
+        "chain": "monad",
+        "address": "0xb63efbc28860c8097e341de1fcf59456161e9d98",
+        "symbol": "SNDKx",
+        "source": 0
+      },
+      {
+        "chain": "optimism",
+        "address": "0xb63efbc28860c8097e341de1fcf59456161e9d98",
+        "symbol": "SNDKx",
+        "source": 0
+      },
+      {
+        "chain": "solana",
+        "address": "Xswbpc8UqU6e1j9QZEWCjBMjyvz4twqD7PCy6j2e7jj",
+        "symbol": "SNDKx",
+        "source": 0
+      },
+      {
+        "chain": "ton",
+        "address": "EQDueP2yEIESbcrwJrH6WI8JOym4Zjb6zw1hTclaQ-r0aP5n",
+        "symbol": "SNDKx",
+        "source": 0
+      },
+      {
+        "chain": "xlayer",
+        "address": "0xb63efbc28860c8097e341de1fcf59456161e9d98",
+        "symbol": "SNDKx",
+        "source": 0
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://api.xstocks.fi/api/v2/public/assets/SNDKx",
+        "publisher": "xStocks",
+        "kind": "issuer-api",
+        "checked": "2026-12-15"
+      }
+    ],
+    "updated": "2026-12-15",
+    "attestations": [
+      {
+        "by": "IoMarkets",
+        "key": "iomarkets-assetmap-2026-10",
+        "sig": "25f881aff434a0213293649048d26c6efea6d9681d8ff59588f12d4667af133d139e29aacd6f981f31c6919d73795fe420829ad1e7c0b8cf89ec5476f87a6c05"
+      }
+    ]
+  },
+  {
+    "id": "xstocks-aaplx",
+    "security": {
+      "name": "Apple xStock",
+      "issuer": "Backed (xStocks)",
+      "kind": "tokenized-stock",
+      "isin": "CH1436219187",
+      "ticker": "AAPLx",
+      "token": "1 AAPLx is backed 1:1 by AAPL held in custody, times a multiplier that rises as dividends are reinvested and moves with splits; not offered to US persons.",
+      "underlying": {
+        "ticker": "AAPL",
+        "figi": "BBG000B9XRY4",
         "exchange": "XNAS"
       }
     },
     "tokens": [
       {
         "chain": "arbitrum",
-        "address": "0x96702be57cd9777f835117a809c7124fe4ec989a",
-        "symbol": "METAx",
+        "address": "0x9d275685dc284c8eb1c79f6aba7a63dc75ec890a",
+        "symbol": "AAPLx",
         "source": 0
       },
       {
         "chain": "bnb",
-        "address": "0x96702be57cd9777f835117a809c7124fe4ec989a",
-        "symbol": "METAx",
+        "address": "0x9d275685dc284c8eb1c79f6aba7a63dc75ec890a",
+        "symbol": "AAPLx",
         "source": 0
       },
       {
         "chain": "ethereum",
-        "address": "0x96702be57cd9777f835117a809c7124fe4ec989a",
-        "symbol": "METAx",
+        "address": "0x9d275685dc284c8eb1c79f6aba7a63dc75ec890a",
+        "symbol": "AAPLx",
         "source": 0
       },
       {
         "chain": "hyperevm",
-        "address": "0x96702be57cd9777f835117a809c7124fe4ec989a",
-        "symbol": "METAx",
+        "address": "0x9d275685dc284c8eb1c79f6aba7a63dc75ec890a",
+        "symbol": "AAPLx",
         "source": 0
       },
       {
         "chain": "ink",
-        "address": "0x96702be57cd9777f835117a809c7124fe4ec989a",
-        "symbol": "METAx",
+        "address": "0x9d275685dc284c8eb1c79f6aba7a63dc75ec890a",
+        "symbol": "AAPLx",
         "source": 0
       },
       {
         "chain": "mantle",
-        "address": "0x96702be57cd9777f835117a809c7124fe4ec989a",
-        "symbol": "METAx",
+        "address": "0x9d275685dc284c8eb1c79f6aba7a63dc75ec890a",
+        "symbol": "AAPLx",
         "source": 0
       },
       {
         "chain": "monad",
-        "address": "0x96702be57cd9777f835117a809c7124fe4ec989a",
-        "symbol": "METAx",
+        "address": "0x9d275685dc284c8eb1c79f6aba7a63dc75ec890a",
+        "symbol": "AAPLx",
         "source": 0
       },
       {
         "chain": "optimism",
-        "address": "0x96702be57cd9777f835117a809c7124fe4ec989a",
-        "symbol": "METAx",
+        "address": "0x9d275685dc284c8eb1c79f6aba7a63dc75ec890a",
+        "symbol": "AAPLx",
         "source": 0
       },
       {
         "chain": "solana",
-        "address": "Xsa62P5mvPszXL1krVUnU5ar38bBSVcWAB6fmPCo5Zu",
-        "symbol": "METAx",
+        "address": "XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp",
+        "symbol": "AAPLx",
         "source": 0
       },
       {
         "chain": "ton",
-        "address": "EQD3cgQg432BiCSRli-hMswoVuvNnO42FuMdc-AXqd83SfcV",
-        "symbol": "METAx",
+        "address": "EQDsjAwfKo-6FVZv2EYt-1CaZTY_ZL-pfkSId6jeQchNwmdo",
+        "symbol": "AAPLx",
         "source": 0
       },
       {
         "chain": "tron",
-        "address": "TGJaEbWPNmM6NErggxJwWQ5ChRH7KxXF3a",
-        "symbol": "METAx",
+        "address": "TZ7nsyCuQq1cusCtex6V4qbzWcb3NbibAM",
+        "symbol": "AAPLx",
         "source": 0
       },
       {
         "chain": "xlayer",
-        "address": "0x96702be57cd9777f835117a809c7124fe4ec989a",
-        "symbol": "METAx",
+        "address": "0x9d275685dc284c8eb1c79f6aba7a63dc75ec890a",
+        "symbol": "AAPLx",
         "source": 0
       }
     ],
     "sources": [
       {
-        "url": "https://api.xstocks.fi/api/v2/public/assets/METAx",
+        "url": "https://api.xstocks.fi/api/v2/public/assets/AAPLx",
         "publisher": "xStocks",
         "kind": "issuer-api",
-        "checked": "2026-10-29"
+        "checked": "2026-12-15"
       }
     ],
-    "updated": "2026-10-29",
+    "updated": "2026-12-15",
     "attestations": [
       {
         "by": "IoMarkets",
         "key": "iomarkets-assetmap-2026-10",
-        "sig": "95a9a3e0e4d61bb671d6a8ec57ae080ba20ebb59c0243f4ae6e06a63d92a5e3ec7762cc6a94d2162b19788b7bf18724f7b2e58bdd16470999bfebb2812697f0f"
+        "sig": "fce4942c6605ef90afe62c0ef3cab90b27b926a93b7631b2274aad13a2e8d30cdd107525894dc75885332e7f1110cd577a9c1905011cca5fffb1cfd6b599360a"
       }
     ]
   },
@@ -3236,121 +2918,221 @@
         "url": "https://api.xstocks.fi/api/v2/public/assets/SOXLx",
         "publisher": "xStocks",
         "kind": "issuer-api",
-        "checked": "2026-10-29"
+        "checked": "2026-12-15"
       }
     ],
-    "updated": "2026-10-29",
+    "updated": "2026-12-15",
     "attestations": [
       {
         "by": "IoMarkets",
         "key": "iomarkets-assetmap-2026-10",
-        "sig": "f666790a192a943c89339cfe2335b62be34cb1272b6525bd59a2950fd766b77d3420db2051e423462c48d63663665a55f2cbe2fedf70aebea315d025cef94605"
+        "sig": "18e1c0c089a29b38fc67ad31010d412676b9ddba3dae7806797a1abc523518d9bc23020b5216ca2b819dd93b43912985ebe40df35e03f5b3cb6253ee57f47304"
       }
     ]
   },
   {
-    "id": "xstocks-hoodx",
+    "id": "xstocks-jaaax",
     "security": {
-      "name": "Robinhood xStock",
+      "name": "Janus Henderson AAA CLO xStock",
       "issuer": "Backed (xStocks)",
       "kind": "tokenized-stock",
-      "isin": "CH1436219666",
-      "ticker": "HOODx",
-      "token": "1 HOODx is backed 1:1 by HOOD held in custody, times a multiplier that rises as dividends are reinvested and moves with splits; not offered to US persons.",
+      "isin": "CH1564487218",
+      "ticker": "JAAAx",
+      "token": "1 JAAAx is backed 1:1 by JAAA held in custody, times a multiplier that rises as dividends are reinvested and moves with splits; not offered to US persons.",
       "underlying": {
-        "ticker": "HOOD",
-        "figi": "BBG008NMBXN8",
+        "ticker": "JAAA",
+        "figi": "BBG00XX897J8",
+        "exchange": "ARCX"
+      }
+    },
+    "tokens": [
+      {
+        "chain": "arbitrum",
+        "address": "0x3bf2e3be4a829bb3a5f5be450ae4c8eb3488da71",
+        "symbol": "JAAAx",
+        "source": 0
+      },
+      {
+        "chain": "bnb",
+        "address": "0x3bf2e3be4a829bb3a5f5be450ae4c8eb3488da71",
+        "symbol": "JAAAx",
+        "source": 0
+      },
+      {
+        "chain": "ethereum",
+        "address": "0x3bf2e3be4a829bb3a5f5be450ae4c8eb3488da71",
+        "symbol": "JAAAx",
+        "source": 0
+      },
+      {
+        "chain": "hyperevm",
+        "address": "0x3bf2e3be4a829bb3a5f5be450ae4c8eb3488da71",
+        "symbol": "JAAAx",
+        "source": 0
+      },
+      {
+        "chain": "ink",
+        "address": "0x3bf2e3be4a829bb3a5f5be450ae4c8eb3488da71",
+        "symbol": "JAAAx",
+        "source": 0
+      },
+      {
+        "chain": "mantle",
+        "address": "0x3bf2e3be4a829bb3a5f5be450ae4c8eb3488da71",
+        "symbol": "JAAAx",
+        "source": 0
+      },
+      {
+        "chain": "monad",
+        "address": "0x3bf2e3be4a829bb3a5f5be450ae4c8eb3488da71",
+        "symbol": "JAAAx",
+        "source": 0
+      },
+      {
+        "chain": "optimism",
+        "address": "0x3bf2e3be4a829bb3a5f5be450ae4c8eb3488da71",
+        "symbol": "JAAAx",
+        "source": 0
+      },
+      {
+        "chain": "solana",
+        "address": "XsEYQJtVa51Ww3y28jV1FwheMgmDj8BpxYiCPThcLWW",
+        "symbol": "JAAAx",
+        "source": 0
+      },
+      {
+        "chain": "ton",
+        "address": "EQC6zbhyBSjeXTfW40s9tKncwhOtW4QgOQU_87dAa9PEFHcg",
+        "symbol": "JAAAx",
+        "source": 0
+      },
+      {
+        "chain": "xlayer",
+        "address": "0x3bf2e3be4a829bb3a5f5be450ae4c8eb3488da71",
+        "symbol": "JAAAx",
+        "source": 0
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://api.xstocks.fi/api/v2/public/assets/JAAAx",
+        "publisher": "xStocks",
+        "kind": "issuer-api",
+        "checked": "2026-12-15"
+      }
+    ],
+    "updated": "2026-12-15",
+    "attestations": [
+      {
+        "by": "IoMarkets",
+        "key": "iomarkets-assetmap-2026-10",
+        "sig": "2eeeeb0a7f6f2553c2579ee1464f61638c97ffbe64da34ee063eaa3165da7d1f1380e2448252689672de9c24cacde4696a391e83d769bc5c1cd934930a5bef06"
+      }
+    ]
+  },
+  {
+    "id": "xstocks-coinx",
+    "security": {
+      "name": "Coinbase xStock",
+      "issuer": "Backed (xStocks)",
+      "kind": "tokenized-stock",
+      "isin": "CH1436219708",
+      "ticker": "COINx",
+      "token": "1 COINx is backed 1:1 by COIN held in custody, times a multiplier that rises as dividends are reinvested and moves with splits; not offered to US persons.",
+      "underlying": {
+        "ticker": "COIN",
+        "figi": "BBG00ZGF7771",
         "exchange": "XNAS"
       }
     },
     "tokens": [
       {
         "chain": "arbitrum",
-        "address": "0xe1385fdd5ffb10081cd52c56584f25efa9084015",
-        "symbol": "HOODx",
+        "address": "0x364f210f430ec2448fc68a49203040f6124096f0",
+        "symbol": "COINx",
         "source": 0
       },
       {
         "chain": "bnb",
-        "address": "0xe1385fdd5ffb10081cd52c56584f25efa9084015",
-        "symbol": "HOODx",
+        "address": "0x364f210f430ec2448fc68a49203040f6124096f0",
+        "symbol": "COINx",
         "source": 0
       },
       {
         "chain": "ethereum",
-        "address": "0xe1385fdd5ffb10081cd52c56584f25efa9084015",
-        "symbol": "HOODx",
+        "address": "0x364f210f430ec2448fc68a49203040f6124096f0",
+        "symbol": "COINx",
         "source": 0
       },
       {
         "chain": "hyperevm",
-        "address": "0xe1385fdd5ffb10081cd52c56584f25efa9084015",
-        "symbol": "HOODx",
+        "address": "0x364f210f430ec2448fc68a49203040f6124096f0",
+        "symbol": "COINx",
         "source": 0
       },
       {
         "chain": "ink",
-        "address": "0xe1385fdd5ffb10081cd52c56584f25efa9084015",
-        "symbol": "HOODx",
+        "address": "0x364f210f430ec2448fc68a49203040f6124096f0",
+        "symbol": "COINx",
         "source": 0
       },
       {
         "chain": "mantle",
-        "address": "0xe1385fdd5ffb10081cd52c56584f25efa9084015",
-        "symbol": "HOODx",
+        "address": "0x364f210f430ec2448fc68a49203040f6124096f0",
+        "symbol": "COINx",
         "source": 0
       },
       {
         "chain": "monad",
-        "address": "0xe1385fdd5ffb10081cd52c56584f25efa9084015",
-        "symbol": "HOODx",
+        "address": "0x364f210f430ec2448fc68a49203040f6124096f0",
+        "symbol": "COINx",
         "source": 0
       },
       {
         "chain": "optimism",
-        "address": "0xe1385fdd5ffb10081cd52c56584f25efa9084015",
-        "symbol": "HOODx",
+        "address": "0x364f210f430ec2448fc68a49203040f6124096f0",
+        "symbol": "COINx",
         "source": 0
       },
       {
         "chain": "solana",
-        "address": "XsvNBAYkrDRNhA7wPHQfX3ZUXZyZLdnCQDfHZ56bzpg",
-        "symbol": "HOODx",
+        "address": "Xs7ZdzSHLU9ftNJsii5fCeJhoRWSC32SQGzGQtePxNu",
+        "symbol": "COINx",
         "source": 0
       },
       {
         "chain": "ton",
-        "address": "EQAHz1jK27NO5IdHrht8146-EFz9p4kSZZx2H1xXuNQOYp_r",
-        "symbol": "HOODx",
+        "address": "EQCvk4Oq2l5Yts_S7Q4j08fB9Ftzx3IY-7UI1AqssyKGDt_I",
+        "symbol": "COINx",
         "source": 0
       },
       {
         "chain": "tron",
-        "address": "TUQsUkzfwKegioj2utgYxQ9scPFZ5Aj68M",
-        "symbol": "HOODx",
+        "address": "TCaGwbURbmdYkG7fE8uXdbnofhw1uhA9zL",
+        "symbol": "COINx",
         "source": 0
       },
       {
         "chain": "xlayer",
-        "address": "0xe1385fdd5ffb10081cd52c56584f25efa9084015",
-        "symbol": "HOODx",
+        "address": "0x364f210f430ec2448fc68a49203040f6124096f0",
+        "symbol": "COINx",
         "source": 0
       }
     ],
     "sources": [
       {
-        "url": "https://api.xstocks.fi/api/v2/public/assets/HOODx",
+        "url": "https://api.xstocks.fi/api/v2/public/assets/COINx",
         "publisher": "xStocks",
         "kind": "issuer-api",
-        "checked": "2026-10-29"
+        "checked": "2026-12-15"
       }
     ],
-    "updated": "2026-10-29",
+    "updated": "2026-12-15",
     "attestations": [
       {
         "by": "IoMarkets",
         "key": "iomarkets-assetmap-2026-10",
-        "sig": "7d91292301ff59339c8959bd2d37689bf283ffc93f926b8e8ebc58cb6fb2778bf5738625f5bba65739cdcc4f977555e7e99208b8e3bd26a8892d8e54766b7b0f"
+        "sig": "d9d1c27532d143527404096dce6b82537979770d7f530ec4e3e94beaef50c7a161d2ae78decd28ce7b5faf3d5cab0309a08efa5f8bdc6437324702a4a474e505"
       }
     ]
   },
@@ -3448,845 +3230,433 @@
         "url": "https://api.xstocks.fi/api/v2/public/assets/AMZNx",
         "publisher": "xStocks",
         "kind": "issuer-api",
-        "checked": "2026-10-29"
+        "checked": "2026-12-15"
       }
     ],
-    "updated": "2026-10-29",
+    "updated": "2026-12-15",
     "attestations": [
       {
         "by": "IoMarkets",
         "key": "iomarkets-assetmap-2026-10",
-        "sig": "96e254d39e2857da21bddc51625234bc0230475a2e7b3e78549069d8321e8e8a22e604486f1541da56cb9a01ad2664822777612f299166c8f8b368d591139304"
+        "sig": "4696d3d03492c7c0489a4d6eec8f9182266a9ba340e8ba1487c07ae1291294a2226a2867e0201e460a4bda9686ba7fd2f604f6f28a6129182058b7a2a6b4a50e"
       }
     ]
   },
   {
-    "id": "xstocks-msftx",
+    "id": "xstocks-gldx",
     "security": {
-      "name": "Microsoft xStock",
+      "name": "Gold xStock",
       "issuer": "Backed (xStocks)",
       "kind": "tokenized-stock",
-      "isin": "CH1436219203",
-      "ticker": "MSFTx",
-      "token": "1 MSFTx is backed 1:1 by MSFT held in custody, times a multiplier that rises as dividends are reinvested and moves with splits; not offered to US persons.",
+      "isin": "CH1436219740",
+      "ticker": "GLDx",
+      "token": "1 GLDx is backed 1:1 by GLD held in custody, times a multiplier that rises as dividends are reinvested and moves with splits; not offered to US persons.",
       "underlying": {
-        "ticker": "MSFT",
-        "figi": "BBG000BPH459",
-        "exchange": "XNAS"
-      }
-    },
-    "tokens": [
-      {
-        "chain": "arbitrum",
-        "address": "0x5621737f42dae558b81269fcb9e9e70c19aa6b35",
-        "symbol": "MSFTx",
-        "source": 0
-      },
-      {
-        "chain": "bnb",
-        "address": "0x5621737f42dae558b81269fcb9e9e70c19aa6b35",
-        "symbol": "MSFTx",
-        "source": 0
-      },
-      {
-        "chain": "ethereum",
-        "address": "0x5621737f42dae558b81269fcb9e9e70c19aa6b35",
-        "symbol": "MSFTx",
-        "source": 0
-      },
-      {
-        "chain": "hyperevm",
-        "address": "0x5621737f42dae558b81269fcb9e9e70c19aa6b35",
-        "symbol": "MSFTx",
-        "source": 0
-      },
-      {
-        "chain": "ink",
-        "address": "0x5621737f42dae558b81269fcb9e9e70c19aa6b35",
-        "symbol": "MSFTx",
-        "source": 0
-      },
-      {
-        "chain": "mantle",
-        "address": "0x5621737f42dae558b81269fcb9e9e70c19aa6b35",
-        "symbol": "MSFTx",
-        "source": 0
-      },
-      {
-        "chain": "monad",
-        "address": "0x5621737f42dae558b81269fcb9e9e70c19aa6b35",
-        "symbol": "MSFTx",
-        "source": 0
-      },
-      {
-        "chain": "optimism",
-        "address": "0x5621737f42dae558b81269fcb9e9e70c19aa6b35",
-        "symbol": "MSFTx",
-        "source": 0
-      },
-      {
-        "chain": "solana",
-        "address": "XspzcW1PRtgf6Wj92HCiZdjzKCyFekVD8P5Ueh3dRMX",
-        "symbol": "MSFTx",
-        "source": 0
-      },
-      {
-        "chain": "ton",
-        "address": "EQDI9JwkYTEHM2TSFPSWFbwznBq07_I4Apy9TBhxsDlZaBvg",
-        "symbol": "MSFTx",
-        "source": 0
-      },
-      {
-        "chain": "tron",
-        "address": "TDVHfwqTFimf8bAYSkzvQe3vwArRDMdcFh",
-        "symbol": "MSFTx",
-        "source": 0
-      },
-      {
-        "chain": "xlayer",
-        "address": "0x5621737f42dae558b81269fcb9e9e70c19aa6b35",
-        "symbol": "MSFTx",
-        "source": 0
-      }
-    ],
-    "sources": [
-      {
-        "url": "https://api.xstocks.fi/api/v2/public/assets/MSFTx",
-        "publisher": "xStocks",
-        "kind": "issuer-api",
-        "checked": "2026-10-29"
-      }
-    ],
-    "updated": "2026-10-29",
-    "attestations": [
-      {
-        "by": "IoMarkets",
-        "key": "iomarkets-assetmap-2026-10",
-        "sig": "8feb888686860768f249c2ecf397314ea1ec6c44b9af4159790c5487a306e3b1ea5a384c122bcfdf47dc492741c2fed9665925522f0ce59ad2738f6798ebe20b"
-      }
-    ]
-  },
-  {
-    "id": "xstocks-avgox",
-    "security": {
-      "name": "Broadcom xStock",
-      "issuer": "Backed (xStocks)",
-      "kind": "tokenized-stock",
-      "isin": "CH1436219245",
-      "ticker": "AVGOx",
-      "token": "1 AVGOx is backed 1:1 by AVGO held in custody, times a multiplier that rises as dividends are reinvested and moves with splits; not offered to US persons.",
-      "underlying": {
-        "ticker": "AVGO",
-        "figi": "BBG00KHY5S69",
-        "exchange": "XNAS"
-      }
-    },
-    "tokens": [
-      {
-        "chain": "arbitrum",
-        "address": "0x38bac69cbbd28156796e4163b2b6dcb81e336565",
-        "symbol": "AVGOx",
-        "source": 0
-      },
-      {
-        "chain": "bnb",
-        "address": "0x38bac69cbbd28156796e4163b2b6dcb81e336565",
-        "symbol": "AVGOx",
-        "source": 0
-      },
-      {
-        "chain": "ethereum",
-        "address": "0x38bac69cbbd28156796e4163b2b6dcb81e336565",
-        "symbol": "AVGOx",
-        "source": 0
-      },
-      {
-        "chain": "hyperevm",
-        "address": "0x38bac69cbbd28156796e4163b2b6dcb81e336565",
-        "symbol": "AVGOx",
-        "source": 0
-      },
-      {
-        "chain": "ink",
-        "address": "0x38bac69cbbd28156796e4163b2b6dcb81e336565",
-        "symbol": "AVGOx",
-        "source": 0
-      },
-      {
-        "chain": "mantle",
-        "address": "0x38bac69cbbd28156796e4163b2b6dcb81e336565",
-        "symbol": "AVGOx",
-        "source": 0
-      },
-      {
-        "chain": "monad",
-        "address": "0x38bac69cbbd28156796e4163b2b6dcb81e336565",
-        "symbol": "AVGOx",
-        "source": 0
-      },
-      {
-        "chain": "optimism",
-        "address": "0x38bac69cbbd28156796e4163b2b6dcb81e336565",
-        "symbol": "AVGOx",
-        "source": 0
-      },
-      {
-        "chain": "solana",
-        "address": "XsgSaSvNSqLTtFuyWPBhK9196Xb9Bbdyjj4fH3cPJGo",
-        "symbol": "AVGOx",
-        "source": 0
-      },
-      {
-        "chain": "ton",
-        "address": "EQDs4k7PSAH3nuXw3bXPEZ7aFatcejkKrf_Mi4Cv3-yLAmuG",
-        "symbol": "AVGOx",
-        "source": 0
-      },
-      {
-        "chain": "tron",
-        "address": "TTsPtgroqB964V7dKq1bcur11Py6KCJjjE",
-        "symbol": "AVGOx",
-        "source": 0
-      },
-      {
-        "chain": "xlayer",
-        "address": "0x38bac69cbbd28156796e4163b2b6dcb81e336565",
-        "symbol": "AVGOx",
-        "source": 0
-      }
-    ],
-    "sources": [
-      {
-        "url": "https://api.xstocks.fi/api/v2/public/assets/AVGOx",
-        "publisher": "xStocks",
-        "kind": "issuer-api",
-        "checked": "2026-10-29"
-      }
-    ],
-    "updated": "2026-10-29",
-    "attestations": [
-      {
-        "by": "IoMarkets",
-        "key": "iomarkets-assetmap-2026-10",
-        "sig": "631a47887024cc8c75ac193519f392d2fa085149e60da7f9963f9ee5bc193384920f3c50752c39ca8d63f3c2cc34aeec7302ee985d821f7224c28ad8cd355e0a"
-      }
-    ]
-  },
-  {
-    "id": "xstocks-mrvlx",
-    "security": {
-      "name": "Marvell xStock",
-      "issuer": "Backed (xStocks)",
-      "kind": "tokenized-stock",
-      "isin": "CH1436219658",
-      "ticker": "MRVLx",
-      "token": "1 MRVLx is backed 1:1 by MRVL held in custody, times a multiplier that rises as dividends are reinvested and moves with splits; not offered to US persons.",
-      "underlying": {
-        "ticker": "MRVL",
-        "figi": "BBG00ZXBJ153",
-        "exchange": "XNAS"
-      }
-    },
-    "tokens": [
-      {
-        "chain": "arbitrum",
-        "address": "0xeaad46f4146ded5a47b55aa7f6c48c191deaec88",
-        "symbol": "MRVLx",
-        "source": 0
-      },
-      {
-        "chain": "bnb",
-        "address": "0xeaad46f4146ded5a47b55aa7f6c48c191deaec88",
-        "symbol": "MRVLx",
-        "source": 0
-      },
-      {
-        "chain": "ethereum",
-        "address": "0xeaad46f4146ded5a47b55aa7f6c48c191deaec88",
-        "symbol": "MRVLx",
-        "source": 0
-      },
-      {
-        "chain": "hyperevm",
-        "address": "0xeaad46f4146ded5a47b55aa7f6c48c191deaec88",
-        "symbol": "MRVLx",
-        "source": 0
-      },
-      {
-        "chain": "ink",
-        "address": "0xeaad46f4146ded5a47b55aa7f6c48c191deaec88",
-        "symbol": "MRVLx",
-        "source": 0
-      },
-      {
-        "chain": "mantle",
-        "address": "0xeaad46f4146ded5a47b55aa7f6c48c191deaec88",
-        "symbol": "MRVLx",
-        "source": 0
-      },
-      {
-        "chain": "monad",
-        "address": "0xeaad46f4146ded5a47b55aa7f6c48c191deaec88",
-        "symbol": "MRVLx",
-        "source": 0
-      },
-      {
-        "chain": "optimism",
-        "address": "0xeaad46f4146ded5a47b55aa7f6c48c191deaec88",
-        "symbol": "MRVLx",
-        "source": 0
-      },
-      {
-        "chain": "solana",
-        "address": "XsuxRGDzbLjnJ72v74b7p9VY6N66uYgTCyfwwRjVCJA",
-        "symbol": "MRVLx",
-        "source": 0
-      },
-      {
-        "chain": "ton",
-        "address": "EQDr0UNbQ3fLjH9czsFp-Uq9AG_BLP87yc6abzKfQS727x51",
-        "symbol": "MRVLx",
-        "source": 0
-      },
-      {
-        "chain": "tron",
-        "address": "TB6SgnNZyqz2KnFRw6yQM7AqVSCphfvBXy",
-        "symbol": "MRVLx",
-        "source": 0
-      },
-      {
-        "chain": "xlayer",
-        "address": "0xeaad46f4146ded5a47b55aa7f6c48c191deaec88",
-        "symbol": "MRVLx",
-        "source": 0
-      }
-    ],
-    "sources": [
-      {
-        "url": "https://api.xstocks.fi/api/v2/public/assets/MRVLx",
-        "publisher": "xStocks",
-        "kind": "issuer-api",
-        "checked": "2026-10-29"
-      }
-    ],
-    "updated": "2026-10-29",
-    "attestations": [
-      {
-        "by": "IoMarkets",
-        "key": "iomarkets-assetmap-2026-10",
-        "sig": "49eded49c7b487aa25106486c47df7f694c46212549f08220eaa5a7c151f2cfdcba386feab7e07634325c2bc8b0963cf48bc5a8ee6bd4c440e79dcb200285b0a"
-      }
-    ]
-  },
-  {
-    "id": "xstocks-amdx",
-    "security": {
-      "name": "AMD xStock",
-      "issuer": "Backed (xStocks)",
-      "kind": "tokenized-stock",
-      "isin": "CH1473121254",
-      "ticker": "AMDx",
-      "token": "1 AMDx is backed 1:1 by AMD held in custody, times a multiplier that rises as dividends are reinvested and moves with splits; not offered to US persons.",
-      "underlying": {
-        "ticker": "AMD",
-        "figi": "BBG000BBQCY0",
-        "exchange": "XNAS"
-      }
-    },
-    "tokens": [
-      {
-        "chain": "arbitrum",
-        "address": "0x3522513e5f146a2006e2901b05f16b2821485e19",
-        "symbol": "AMDx",
-        "source": 0
-      },
-      {
-        "chain": "bnb",
-        "address": "0x3522513e5f146a2006e2901b05f16b2821485e19",
-        "symbol": "AMDx",
-        "source": 0
-      },
-      {
-        "chain": "ethereum",
-        "address": "0x3522513e5f146a2006e2901b05f16b2821485e19",
-        "symbol": "AMDx",
-        "source": 0
-      },
-      {
-        "chain": "hyperevm",
-        "address": "0x3522513e5f146a2006e2901b05f16b2821485e19",
-        "symbol": "AMDx",
-        "source": 0
-      },
-      {
-        "chain": "ink",
-        "address": "0x3522513e5f146a2006e2901b05f16b2821485e19",
-        "symbol": "AMDx",
-        "source": 0
-      },
-      {
-        "chain": "mantle",
-        "address": "0x3522513e5f146a2006e2901b05f16b2821485e19",
-        "symbol": "AMDx",
-        "source": 0
-      },
-      {
-        "chain": "monad",
-        "address": "0x3522513e5f146a2006e2901b05f16b2821485e19",
-        "symbol": "AMDx",
-        "source": 0
-      },
-      {
-        "chain": "optimism",
-        "address": "0x3522513e5f146a2006e2901b05f16b2821485e19",
-        "symbol": "AMDx",
-        "source": 0
-      },
-      {
-        "chain": "solana",
-        "address": "XsXcJ6GZ9kVnjqGsjBnktRcuwMBmvKWh8S93RefZ1rF",
-        "symbol": "AMDx",
-        "source": 0
-      },
-      {
-        "chain": "ton",
-        "address": "EQC0gyePHOKu2qG8jfqc7wAIOOB-dVKfDeOiqXuCAsGzarL9",
-        "symbol": "AMDx",
-        "source": 0
-      },
-      {
-        "chain": "tron",
-        "address": "TSrLhu1fVjPDtGbZD6Fn4ra9gHFUUAjzkN",
-        "symbol": "AMDx",
-        "source": 0
-      },
-      {
-        "chain": "xlayer",
-        "address": "0x3522513e5f146a2006e2901b05f16b2821485e19",
-        "symbol": "AMDx",
-        "source": 0
-      }
-    ],
-    "sources": [
-      {
-        "url": "https://api.xstocks.fi/api/v2/public/assets/AMDx",
-        "publisher": "xStocks",
-        "kind": "issuer-api",
-        "checked": "2026-10-29"
-      }
-    ],
-    "updated": "2026-10-29",
-    "attestations": [
-      {
-        "by": "IoMarkets",
-        "key": "iomarkets-assetmap-2026-10",
-        "sig": "84d2b158e521d22e3b5c72dcc637b2f187bee63541e4a669b3a4bc5b3978fee4ed8dfa0d551b0d42b72208aa4c968cda0efb1fe5498a53aa3df56d430093890a"
-      }
-    ]
-  },
-  {
-    "id": "xstocks-tsmx",
-    "security": {
-      "name": "TSMC xStock",
-      "issuer": "Backed (xStocks)",
-      "kind": "tokenized-stock",
-      "isin": "CH1473121247",
-      "ticker": "TSMx",
-      "token": "1 TSMx is backed 1:1 by TSM held in custody, times a multiplier that rises as dividends are reinvested and moves with splits; not offered to US persons.",
-      "underlying": {
-        "ticker": "TSM",
-        "figi": "BBG000BD8ZK0",
-        "exchange": "XNYS"
-      }
-    },
-    "tokens": [
-      {
-        "chain": "arbitrum",
-        "address": "0x9e3bf4ecfc44eedd624f26656b6736a3f093b073",
-        "symbol": "TSMx",
-        "source": 0
-      },
-      {
-        "chain": "bnb",
-        "address": "0x9e3bf4ecfc44eedd624f26656b6736a3f093b073",
-        "symbol": "TSMx",
-        "source": 0
-      },
-      {
-        "chain": "ethereum",
-        "address": "0x9e3bf4ecfc44eedd624f26656b6736a3f093b073",
-        "symbol": "TSMx",
-        "source": 0
-      },
-      {
-        "chain": "hyperevm",
-        "address": "0x9e3bf4ecfc44eedd624f26656b6736a3f093b073",
-        "symbol": "TSMx",
-        "source": 0
-      },
-      {
-        "chain": "ink",
-        "address": "0x9e3bf4ecfc44eedd624f26656b6736a3f093b073",
-        "symbol": "TSMx",
-        "source": 0
-      },
-      {
-        "chain": "mantle",
-        "address": "0x9e3bf4ecfc44eedd624f26656b6736a3f093b073",
-        "symbol": "TSMx",
-        "source": 0
-      },
-      {
-        "chain": "monad",
-        "address": "0x9e3bf4ecfc44eedd624f26656b6736a3f093b073",
-        "symbol": "TSMx",
-        "source": 0
-      },
-      {
-        "chain": "optimism",
-        "address": "0x9e3bf4ecfc44eedd624f26656b6736a3f093b073",
-        "symbol": "TSMx",
-        "source": 0
-      },
-      {
-        "chain": "solana",
-        "address": "XsafvsGtzFqqHgTnA3aPC83EAMkacU5mcGtcSayhpVV",
-        "symbol": "TSMx",
-        "source": 0
-      },
-      {
-        "chain": "ton",
-        "address": "EQCKRrt9nk6IBTqkt-pYpFnW5xrgAlniMr3SAdzuiIJueURO",
-        "symbol": "TSMx",
-        "source": 0
-      },
-      {
-        "chain": "xlayer",
-        "address": "0x9e3bf4ecfc44eedd624f26656b6736a3f093b073",
-        "symbol": "TSMx",
-        "source": 0
-      }
-    ],
-    "sources": [
-      {
-        "url": "https://api.xstocks.fi/api/v2/public/assets/TSMx",
-        "publisher": "xStocks",
-        "kind": "issuer-api",
-        "checked": "2026-10-29"
-      }
-    ],
-    "updated": "2026-10-29",
-    "attestations": [
-      {
-        "by": "IoMarkets",
-        "key": "iomarkets-assetmap-2026-10",
-        "sig": "f4680a702e11725890cd96ad6d77cd0ed15fc9df8d89f4fbba21b08916244060abd76edb98bc4055e142c636d87d09f68a0d61ec0b9809f18a97177b08cc8409"
-      }
-    ]
-  },
-  {
-    "id": "xstocks-orclx",
-    "security": {
-      "name": "Oracle xStock",
-      "issuer": "Backed (xStocks)",
-      "kind": "tokenized-stock",
-      "isin": "CH1436219450",
-      "ticker": "ORCLx",
-      "token": "1 ORCLx is backed 1:1 by ORCL held in custody, times a multiplier that rises as dividends are reinvested and moves with splits; not offered to US persons.",
-      "underlying": {
-        "ticker": "ORCL",
-        "figi": "BBG000BQLTW7",
-        "exchange": "XNYS"
-      }
-    },
-    "tokens": [
-      {
-        "chain": "arbitrum",
-        "address": "0x548308e91ec9f285c7bff05295badbd56a6e4971",
-        "symbol": "ORCLx",
-        "source": 0
-      },
-      {
-        "chain": "bnb",
-        "address": "0x548308e91ec9f285c7bff05295badbd56a6e4971",
-        "symbol": "ORCLx",
-        "source": 0
-      },
-      {
-        "chain": "ethereum",
-        "address": "0x548308e91ec9f285c7bff05295badbd56a6e4971",
-        "symbol": "ORCLx",
-        "source": 0
-      },
-      {
-        "chain": "hyperevm",
-        "address": "0x548308e91ec9f285c7bff05295badbd56a6e4971",
-        "symbol": "ORCLx",
-        "source": 0
-      },
-      {
-        "chain": "ink",
-        "address": "0x548308e91ec9f285c7bff05295badbd56a6e4971",
-        "symbol": "ORCLx",
-        "source": 0
-      },
-      {
-        "chain": "mantle",
-        "address": "0x548308e91ec9f285c7bff05295badbd56a6e4971",
-        "symbol": "ORCLx",
-        "source": 0
-      },
-      {
-        "chain": "monad",
-        "address": "0x548308e91ec9f285c7bff05295badbd56a6e4971",
-        "symbol": "ORCLx",
-        "source": 0
-      },
-      {
-        "chain": "optimism",
-        "address": "0x548308e91ec9f285c7bff05295badbd56a6e4971",
-        "symbol": "ORCLx",
-        "source": 0
-      },
-      {
-        "chain": "solana",
-        "address": "XsjFwUPiLofddX5cWFHW35GCbXcSu1BCUGfxoQAQjeL",
-        "symbol": "ORCLx",
-        "source": 0
-      },
-      {
-        "chain": "ton",
-        "address": "EQBV-ZOPN0sq_kAEUeGJ3QTvllV_ass2ed-wA5CNmjs7i55l",
-        "symbol": "ORCLx",
-        "source": 0
-      },
-      {
-        "chain": "tron",
-        "address": "TWWTQF417iXzAeBfZDfNMfnzH74iKvVFtF",
-        "symbol": "ORCLx",
-        "source": 0
-      },
-      {
-        "chain": "xlayer",
-        "address": "0x548308e91ec9f285c7bff05295badbd56a6e4971",
-        "symbol": "ORCLx",
-        "source": 0
-      }
-    ],
-    "sources": [
-      {
-        "url": "https://api.xstocks.fi/api/v2/public/assets/ORCLx",
-        "publisher": "xStocks",
-        "kind": "issuer-api",
-        "checked": "2026-10-29"
-      }
-    ],
-    "updated": "2026-10-29",
-    "attestations": [
-      {
-        "by": "IoMarkets",
-        "key": "iomarkets-assetmap-2026-10",
-        "sig": "4ecbfcf46330b5b416d13f544bfb4d8c31c5e052110376ab7f99fe19d67d5c1c8f7069998bc36b0de78e423bfa343bdf935f1d72fa16bbd53373644211393f03"
-      }
-    ]
-  },
-  {
-    "id": "xstocks-ewyx",
-    "security": {
-      "name": "iShares MSCI South Korea xStock",
-      "issuer": "Backed (xStocks)",
-      "kind": "tokenized-stock",
-      "isin": "CH1564487333",
-      "ticker": "EWYx",
-      "token": "1 EWYx is backed 1:1 by EWY held in custody, times a multiplier that rises as dividends are reinvested and moves with splits; not offered to US persons.",
-      "underlying": {
-        "ticker": "EWY",
-        "figi": "BBG000CDKWX8",
+        "ticker": "GLD",
+        "figi": "BBG000CRF6Q8",
         "exchange": "ARCX"
       }
     },
     "tokens": [
       {
         "chain": "arbitrum",
-        "address": "0x299c95eb52bfd5bc98d924bce17197b64864589b",
-        "symbol": "EWYx",
+        "address": "0x2380f2673c640fb67e2d6b55b44c62f0e0e69da9",
+        "symbol": "GLDx",
         "source": 0
       },
       {
         "chain": "bnb",
-        "address": "0x299c95eb52bfd5bc98d924bce17197b64864589b",
-        "symbol": "EWYx",
+        "address": "0x2380f2673c640fb67e2d6b55b44c62f0e0e69da9",
+        "symbol": "GLDx",
         "source": 0
       },
       {
         "chain": "ethereum",
-        "address": "0x299c95eb52bfd5bc98d924bce17197b64864589b",
-        "symbol": "EWYx",
+        "address": "0x2380f2673c640fb67e2d6b55b44c62f0e0e69da9",
+        "symbol": "GLDx",
         "source": 0
       },
       {
         "chain": "hyperevm",
-        "address": "0x299c95eb52bfd5bc98d924bce17197b64864589b",
-        "symbol": "EWYx",
+        "address": "0x2380f2673c640fb67e2d6b55b44c62f0e0e69da9",
+        "symbol": "GLDx",
         "source": 0
       },
       {
         "chain": "ink",
-        "address": "0x299c95eb52bfd5bc98d924bce17197b64864589b",
-        "symbol": "EWYx",
+        "address": "0x2380f2673c640fb67e2d6b55b44c62f0e0e69da9",
+        "symbol": "GLDx",
         "source": 0
       },
       {
         "chain": "mantle",
-        "address": "0x299c95eb52bfd5bc98d924bce17197b64864589b",
-        "symbol": "EWYx",
+        "address": "0x2380f2673c640fb67e2d6b55b44c62f0e0e69da9",
+        "symbol": "GLDx",
         "source": 0
       },
       {
         "chain": "monad",
-        "address": "0x299c95eb52bfd5bc98d924bce17197b64864589b",
-        "symbol": "EWYx",
+        "address": "0x2380f2673c640fb67e2d6b55b44c62f0e0e69da9",
+        "symbol": "GLDx",
         "source": 0
       },
       {
         "chain": "optimism",
-        "address": "0x299c95eb52bfd5bc98d924bce17197b64864589b",
-        "symbol": "EWYx",
+        "address": "0x2380f2673c640fb67e2d6b55b44c62f0e0e69da9",
+        "symbol": "GLDx",
         "source": 0
       },
       {
         "chain": "solana",
-        "address": "XswenHXJtDWYMh89uRYx2tZcABxwXSn7j3jidDPS1Yo",
-        "symbol": "EWYx",
+        "address": "Xsv9hRk1z5ystj9MhnA7Lq4vjSsLwzL2nxrwmwtD3re",
+        "symbol": "GLDx",
         "source": 0
       },
       {
         "chain": "ton",
-        "address": "EQBBVPhBi5InXHqIO-Xi55jsRi9ZYtbqgLmzoNTfQnHoEY1k",
-        "symbol": "EWYx",
+        "address": "EQC49j6vUmrarJzSOlZfNHYHoNEHX3__0oX1dZLEfE7Vyybe",
+        "symbol": "GLDx",
+        "source": 0
+      },
+      {
+        "chain": "tron",
+        "address": "TQnorYAdiQTAEexqaB53MFpKpnLAdMe4sw",
+        "symbol": "GLDx",
         "source": 0
       },
       {
         "chain": "xlayer",
-        "address": "0x299c95eb52bfd5bc98d924bce17197b64864589b",
-        "symbol": "EWYx",
+        "address": "0x2380f2673c640fb67e2d6b55b44c62f0e0e69da9",
+        "symbol": "GLDx",
         "source": 0
       }
     ],
     "sources": [
       {
-        "url": "https://api.xstocks.fi/api/v2/public/assets/EWYx",
+        "url": "https://api.xstocks.fi/api/v2/public/assets/GLDx",
         "publisher": "xStocks",
         "kind": "issuer-api",
-        "checked": "2026-10-29"
+        "checked": "2026-12-15"
       }
     ],
-    "updated": "2026-10-29",
+    "updated": "2026-12-15",
     "attestations": [
       {
         "by": "IoMarkets",
         "key": "iomarkets-assetmap-2026-10",
-        "sig": "b1a77cd49dfc359ecfa859733ef92cc6cb07047cc1213c9ebcf4ba1914cde6f2242c8780b6d2784a1d46b236df0944e193380ec5fed17905cc331f13d41a0401"
+        "sig": "37d316d5a9590b5725e0abdd032931ca4d503820a5f0ea1cab9d9fb6a26743517b799007c7c7837e51a8219f006059c188b06fb58b391a392c44491c548ba904"
       }
     ]
   },
   {
-    "id": "xstocks-jaaax",
+    "id": "xstocks-skhyx",
     "security": {
-      "name": "Janus Henderson AAA CLO xStock",
+      "name": "SK hynix xStock",
       "issuer": "Backed (xStocks)",
       "kind": "tokenized-stock",
-      "isin": "CH1564487218",
-      "ticker": "JAAAx",
-      "token": "1 JAAAx is backed 1:1 by JAAA held in custody, times a multiplier that rises as dividends are reinvested and moves with splits; not offered to US persons.",
+      "isin": "CH1580497340",
+      "ticker": "SKHYx",
+      "token": "1 SKHYx is backed 1:1 by SKHY held in custody, times a multiplier that rises as dividends are reinvested and moves with splits; not offered to US persons.",
       "underlying": {
-        "ticker": "JAAA",
-        "figi": "BBG00XX897J8",
-        "exchange": "ARCX"
+        "ticker": "SKHY",
+        "figi": "BBG0238L5JS9",
+        "exchange": "XNAS"
       }
     },
     "tokens": [
       {
         "chain": "arbitrum",
-        "address": "0x3bf2e3be4a829bb3a5f5be450ae4c8eb3488da71",
-        "symbol": "JAAAx",
+        "address": "0x58100046a4afcd4ee4fadbd4244f3f895a341c56",
+        "symbol": "SKHYx",
         "source": 0
       },
       {
         "chain": "bnb",
-        "address": "0x3bf2e3be4a829bb3a5f5be450ae4c8eb3488da71",
-        "symbol": "JAAAx",
+        "address": "0x58100046a4afcd4ee4fadbd4244f3f895a341c56",
+        "symbol": "SKHYx",
         "source": 0
       },
       {
         "chain": "ethereum",
-        "address": "0x3bf2e3be4a829bb3a5f5be450ae4c8eb3488da71",
-        "symbol": "JAAAx",
+        "address": "0x58100046a4afcd4ee4fadbd4244f3f895a341c56",
+        "symbol": "SKHYx",
         "source": 0
       },
       {
         "chain": "hyperevm",
-        "address": "0x3bf2e3be4a829bb3a5f5be450ae4c8eb3488da71",
-        "symbol": "JAAAx",
+        "address": "0x58100046a4afcd4ee4fadbd4244f3f895a341c56",
+        "symbol": "SKHYx",
         "source": 0
       },
       {
         "chain": "ink",
-        "address": "0x3bf2e3be4a829bb3a5f5be450ae4c8eb3488da71",
-        "symbol": "JAAAx",
+        "address": "0x58100046a4afcd4ee4fadbd4244f3f895a341c56",
+        "symbol": "SKHYx",
         "source": 0
       },
       {
         "chain": "mantle",
-        "address": "0x3bf2e3be4a829bb3a5f5be450ae4c8eb3488da71",
-        "symbol": "JAAAx",
+        "address": "0x58100046a4afcd4ee4fadbd4244f3f895a341c56",
+        "symbol": "SKHYx",
         "source": 0
       },
       {
         "chain": "monad",
-        "address": "0x3bf2e3be4a829bb3a5f5be450ae4c8eb3488da71",
-        "symbol": "JAAAx",
+        "address": "0x58100046a4afcd4ee4fadbd4244f3f895a341c56",
+        "symbol": "SKHYx",
         "source": 0
       },
       {
         "chain": "optimism",
-        "address": "0x3bf2e3be4a829bb3a5f5be450ae4c8eb3488da71",
-        "symbol": "JAAAx",
+        "address": "0x58100046a4afcd4ee4fadbd4244f3f895a341c56",
+        "symbol": "SKHYx",
         "source": 0
       },
       {
         "chain": "solana",
-        "address": "XsEYQJtVa51Ww3y28jV1FwheMgmDj8BpxYiCPThcLWW",
-        "symbol": "JAAAx",
+        "address": "XsnhgGRQwhExfS2bmWzR6EYddKGPRGDEjeJsatkmKqU",
+        "symbol": "SKHYx",
         "source": 0
       },
       {
         "chain": "ton",
-        "address": "EQC6zbhyBSjeXTfW40s9tKncwhOtW4QgOQU_87dAa9PEFHcg",
-        "symbol": "JAAAx",
+        "address": "EQAAeiQvlTTyF48sbx1Am_muV5h6FXC0EMhrAJyK_yVG2qhB",
+        "symbol": "SKHYx",
         "source": 0
       },
       {
         "chain": "xlayer",
-        "address": "0x3bf2e3be4a829bb3a5f5be450ae4c8eb3488da71",
-        "symbol": "JAAAx",
+        "address": "0x58100046a4afcd4ee4fadbd4244f3f895a341c56",
+        "symbol": "SKHYx",
         "source": 0
       }
     ],
     "sources": [
       {
-        "url": "https://api.xstocks.fi/api/v2/public/assets/JAAAx",
+        "url": "https://api.xstocks.fi/api/v2/public/assets/SKHYx",
         "publisher": "xStocks",
         "kind": "issuer-api",
-        "checked": "2026-10-29"
+        "checked": "2026-12-15"
       }
     ],
-    "updated": "2026-10-29",
+    "updated": "2026-12-15",
     "attestations": [
       {
         "by": "IoMarkets",
         "key": "iomarkets-assetmap-2026-10",
-        "sig": "5beb599039e69b14b074f669466d65a9bb09ea7911f290b388f7bf9bc82a1bc90c19202b547060cf5650fb425c60636250a2af309af9254092ee0aa43b7cd908"
+        "sig": "596d0b04be39645babc99bec95f2a008bae8cfed508d733315b603fe4099db1fb1264c72aad4db0f211e9004419826621bd553e5955727dd2d7a0e4c5c3a8d03"
+      }
+    ]
+  },
+  {
+    "id": "xstocks-metax",
+    "security": {
+      "name": "Meta xStock",
+      "issuer": "Backed (xStocks)",
+      "kind": "tokenized-stock",
+      "isin": "CH1436219229",
+      "ticker": "METAx",
+      "token": "1 METAx is backed 1:1 by META held in custody, times a multiplier that rises as dividends are reinvested and moves with splits; not offered to US persons.",
+      "underlying": {
+        "ticker": "META",
+        "figi": "BBG000MM2P62",
+        "exchange": "XNAS"
+      }
+    },
+    "tokens": [
+      {
+        "chain": "arbitrum",
+        "address": "0x96702be57cd9777f835117a809c7124fe4ec989a",
+        "symbol": "METAx",
+        "source": 0
+      },
+      {
+        "chain": "bnb",
+        "address": "0x96702be57cd9777f835117a809c7124fe4ec989a",
+        "symbol": "METAx",
+        "source": 0
+      },
+      {
+        "chain": "ethereum",
+        "address": "0x96702be57cd9777f835117a809c7124fe4ec989a",
+        "symbol": "METAx",
+        "source": 0
+      },
+      {
+        "chain": "hyperevm",
+        "address": "0x96702be57cd9777f835117a809c7124fe4ec989a",
+        "symbol": "METAx",
+        "source": 0
+      },
+      {
+        "chain": "ink",
+        "address": "0x96702be57cd9777f835117a809c7124fe4ec989a",
+        "symbol": "METAx",
+        "source": 0
+      },
+      {
+        "chain": "mantle",
+        "address": "0x96702be57cd9777f835117a809c7124fe4ec989a",
+        "symbol": "METAx",
+        "source": 0
+      },
+      {
+        "chain": "monad",
+        "address": "0x96702be57cd9777f835117a809c7124fe4ec989a",
+        "symbol": "METAx",
+        "source": 0
+      },
+      {
+        "chain": "optimism",
+        "address": "0x96702be57cd9777f835117a809c7124fe4ec989a",
+        "symbol": "METAx",
+        "source": 0
+      },
+      {
+        "chain": "solana",
+        "address": "Xsa62P5mvPszXL1krVUnU5ar38bBSVcWAB6fmPCo5Zu",
+        "symbol": "METAx",
+        "source": 0
+      },
+      {
+        "chain": "ton",
+        "address": "EQD3cgQg432BiCSRli-hMswoVuvNnO42FuMdc-AXqd83SfcV",
+        "symbol": "METAx",
+        "source": 0
+      },
+      {
+        "chain": "tron",
+        "address": "TGJaEbWPNmM6NErggxJwWQ5ChRH7KxXF3a",
+        "symbol": "METAx",
+        "source": 0
+      },
+      {
+        "chain": "xlayer",
+        "address": "0x96702be57cd9777f835117a809c7124fe4ec989a",
+        "symbol": "METAx",
+        "source": 0
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://api.xstocks.fi/api/v2/public/assets/METAx",
+        "publisher": "xStocks",
+        "kind": "issuer-api",
+        "checked": "2026-12-15"
+      }
+    ],
+    "updated": "2026-12-15",
+    "attestations": [
+      {
+        "by": "IoMarkets",
+        "key": "iomarkets-assetmap-2026-10",
+        "sig": "0c8bc84b3089f0ebbd85361f091834a71aba76426afbbeb4ab3d9d4ad987bc0ef38f59cae4f05ac84832fc44feb76235ba4dc752f29bc64138ec455b083c2909"
+      }
+    ]
+  },
+  {
+    "id": "xstocks-hoodx",
+    "security": {
+      "name": "Robinhood xStock",
+      "issuer": "Backed (xStocks)",
+      "kind": "tokenized-stock",
+      "isin": "CH1436219666",
+      "ticker": "HOODx",
+      "token": "1 HOODx is backed 1:1 by HOOD held in custody, times a multiplier that rises as dividends are reinvested and moves with splits; not offered to US persons.",
+      "underlying": {
+        "ticker": "HOOD",
+        "figi": "BBG008NMBXN8",
+        "exchange": "XNAS"
+      }
+    },
+    "tokens": [
+      {
+        "chain": "arbitrum",
+        "address": "0xe1385fdd5ffb10081cd52c56584f25efa9084015",
+        "symbol": "HOODx",
+        "source": 0
+      },
+      {
+        "chain": "bnb",
+        "address": "0xe1385fdd5ffb10081cd52c56584f25efa9084015",
+        "symbol": "HOODx",
+        "source": 0
+      },
+      {
+        "chain": "ethereum",
+        "address": "0xe1385fdd5ffb10081cd52c56584f25efa9084015",
+        "symbol": "HOODx",
+        "source": 0
+      },
+      {
+        "chain": "hyperevm",
+        "address": "0xe1385fdd5ffb10081cd52c56584f25efa9084015",
+        "symbol": "HOODx",
+        "source": 0
+      },
+      {
+        "chain": "ink",
+        "address": "0xe1385fdd5ffb10081cd52c56584f25efa9084015",
+        "symbol": "HOODx",
+        "source": 0
+      },
+      {
+        "chain": "mantle",
+        "address": "0xe1385fdd5ffb10081cd52c56584f25efa9084015",
+        "symbol": "HOODx",
+        "source": 0
+      },
+      {
+        "chain": "monad",
+        "address": "0xe1385fdd5ffb10081cd52c56584f25efa9084015",
+        "symbol": "HOODx",
+        "source": 0
+      },
+      {
+        "chain": "optimism",
+        "address": "0xe1385fdd5ffb10081cd52c56584f25efa9084015",
+        "symbol": "HOODx",
+        "source": 0
+      },
+      {
+        "chain": "solana",
+        "address": "XsvNBAYkrDRNhA7wPHQfX3ZUXZyZLdnCQDfHZ56bzpg",
+        "symbol": "HOODx",
+        "source": 0
+      },
+      {
+        "chain": "ton",
+        "address": "EQAHz1jK27NO5IdHrht8146-EFz9p4kSZZx2H1xXuNQOYp_r",
+        "symbol": "HOODx",
+        "source": 0
+      },
+      {
+        "chain": "tron",
+        "address": "TUQsUkzfwKegioj2utgYxQ9scPFZ5Aj68M",
+        "symbol": "HOODx",
+        "source": 0
+      },
+      {
+        "chain": "xlayer",
+        "address": "0xe1385fdd5ffb10081cd52c56584f25efa9084015",
+        "symbol": "HOODx",
+        "source": 0
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://api.xstocks.fi/api/v2/public/assets/HOODx",
+        "publisher": "xStocks",
+        "kind": "issuer-api",
+        "checked": "2026-12-15"
+      }
+    ],
+    "updated": "2026-12-15",
+    "attestations": [
+      {
+        "by": "IoMarkets",
+        "key": "iomarkets-assetmap-2026-10",
+        "sig": "ad980c621cce21bcd3bbad20f5ce38c557eee375c697e3c125f53550e174631e388cc78d7674fc9e056c70f6460f276a4f35b9b338ec6bda3940954a8020f303"
       }
     ]
   },
@@ -4384,121 +3754,733 @@
         "url": "https://api.xstocks.fi/api/v2/public/assets/TQQQx",
         "publisher": "xStocks",
         "kind": "issuer-api",
-        "checked": "2026-10-29"
+        "checked": "2026-12-15"
       }
     ],
-    "updated": "2026-10-29",
+    "updated": "2026-12-15",
     "attestations": [
       {
         "by": "IoMarkets",
         "key": "iomarkets-assetmap-2026-10",
-        "sig": "fd121b57d97a111b40b87c20fdda30c37d306dabe1bb25918da8063b0565905558b1af152f8e28b64db03fe148bfe04c96f51b48399f38638de68d6a31519101"
+        "sig": "4ddc497c3d8b638dc5d3e9fe428d2e0ccdb8bdc6443a3fa222cb2d48337fc3c0cf91c110d95d8bfa24fe93381a7d51f4bdc7864e82c0798218dd4b4c3df84b0e"
       }
     ]
   },
   {
-    "id": "xstocks-bmnrx",
+    "id": "xstocks-msftx",
     "security": {
-      "name": "Bitmine xStock",
+      "name": "Microsoft xStock",
       "issuer": "Backed (xStocks)",
       "kind": "tokenized-stock",
-      "isin": "CH1173294385",
-      "ticker": "BMNRx",
-      "token": "1 BMNRx is backed 1:1 by BMNR held in custody, times a multiplier that rises as dividends are reinvested and moves with splits; not offered to US persons.",
+      "isin": "CH1436219203",
+      "ticker": "MSFTx",
+      "token": "1 MSFTx is backed 1:1 by MSFT held in custody, times a multiplier that rises as dividends are reinvested and moves with splits; not offered to US persons.",
       "underlying": {
-        "ticker": "BMNR",
-        "figi": "BBG000BWFL03",
+        "ticker": "MSFT",
+        "figi": "BBG000BPH459",
+        "exchange": "XNAS"
+      }
+    },
+    "tokens": [
+      {
+        "chain": "arbitrum",
+        "address": "0x5621737f42dae558b81269fcb9e9e70c19aa6b35",
+        "symbol": "MSFTx",
+        "source": 0
+      },
+      {
+        "chain": "bnb",
+        "address": "0x5621737f42dae558b81269fcb9e9e70c19aa6b35",
+        "symbol": "MSFTx",
+        "source": 0
+      },
+      {
+        "chain": "ethereum",
+        "address": "0x5621737f42dae558b81269fcb9e9e70c19aa6b35",
+        "symbol": "MSFTx",
+        "source": 0
+      },
+      {
+        "chain": "hyperevm",
+        "address": "0x5621737f42dae558b81269fcb9e9e70c19aa6b35",
+        "symbol": "MSFTx",
+        "source": 0
+      },
+      {
+        "chain": "ink",
+        "address": "0x5621737f42dae558b81269fcb9e9e70c19aa6b35",
+        "symbol": "MSFTx",
+        "source": 0
+      },
+      {
+        "chain": "mantle",
+        "address": "0x5621737f42dae558b81269fcb9e9e70c19aa6b35",
+        "symbol": "MSFTx",
+        "source": 0
+      },
+      {
+        "chain": "monad",
+        "address": "0x5621737f42dae558b81269fcb9e9e70c19aa6b35",
+        "symbol": "MSFTx",
+        "source": 0
+      },
+      {
+        "chain": "optimism",
+        "address": "0x5621737f42dae558b81269fcb9e9e70c19aa6b35",
+        "symbol": "MSFTx",
+        "source": 0
+      },
+      {
+        "chain": "solana",
+        "address": "XspzcW1PRtgf6Wj92HCiZdjzKCyFekVD8P5Ueh3dRMX",
+        "symbol": "MSFTx",
+        "source": 0
+      },
+      {
+        "chain": "ton",
+        "address": "EQDI9JwkYTEHM2TSFPSWFbwznBq07_I4Apy9TBhxsDlZaBvg",
+        "symbol": "MSFTx",
+        "source": 0
+      },
+      {
+        "chain": "tron",
+        "address": "TDVHfwqTFimf8bAYSkzvQe3vwArRDMdcFh",
+        "symbol": "MSFTx",
+        "source": 0
+      },
+      {
+        "chain": "xlayer",
+        "address": "0x5621737f42dae558b81269fcb9e9e70c19aa6b35",
+        "symbol": "MSFTx",
+        "source": 0
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://api.xstocks.fi/api/v2/public/assets/MSFTx",
+        "publisher": "xStocks",
+        "kind": "issuer-api",
+        "checked": "2026-12-15"
+      }
+    ],
+    "updated": "2026-12-15",
+    "attestations": [
+      {
+        "by": "IoMarkets",
+        "key": "iomarkets-assetmap-2026-10",
+        "sig": "2ce233593b44cc0b13305630d5da99a0fc2b44740bffd4f3f01e2b3de15876286b5279a24c0a3dd62acf8c62e787dacbfd785dfdbe60b1c62d023cb89924d70f"
+      }
+    ]
+  },
+  {
+    "id": "xstocks-avgox",
+    "security": {
+      "name": "Broadcom xStock",
+      "issuer": "Backed (xStocks)",
+      "kind": "tokenized-stock",
+      "isin": "CH1436219245",
+      "ticker": "AVGOx",
+      "token": "1 AVGOx is backed 1:1 by AVGO held in custody, times a multiplier that rises as dividends are reinvested and moves with splits; not offered to US persons.",
+      "underlying": {
+        "ticker": "AVGO",
+        "figi": "BBG00KHY5S69",
+        "exchange": "XNAS"
+      }
+    },
+    "tokens": [
+      {
+        "chain": "arbitrum",
+        "address": "0x38bac69cbbd28156796e4163b2b6dcb81e336565",
+        "symbol": "AVGOx",
+        "source": 0
+      },
+      {
+        "chain": "bnb",
+        "address": "0x38bac69cbbd28156796e4163b2b6dcb81e336565",
+        "symbol": "AVGOx",
+        "source": 0
+      },
+      {
+        "chain": "ethereum",
+        "address": "0x38bac69cbbd28156796e4163b2b6dcb81e336565",
+        "symbol": "AVGOx",
+        "source": 0
+      },
+      {
+        "chain": "hyperevm",
+        "address": "0x38bac69cbbd28156796e4163b2b6dcb81e336565",
+        "symbol": "AVGOx",
+        "source": 0
+      },
+      {
+        "chain": "ink",
+        "address": "0x38bac69cbbd28156796e4163b2b6dcb81e336565",
+        "symbol": "AVGOx",
+        "source": 0
+      },
+      {
+        "chain": "mantle",
+        "address": "0x38bac69cbbd28156796e4163b2b6dcb81e336565",
+        "symbol": "AVGOx",
+        "source": 0
+      },
+      {
+        "chain": "monad",
+        "address": "0x38bac69cbbd28156796e4163b2b6dcb81e336565",
+        "symbol": "AVGOx",
+        "source": 0
+      },
+      {
+        "chain": "optimism",
+        "address": "0x38bac69cbbd28156796e4163b2b6dcb81e336565",
+        "symbol": "AVGOx",
+        "source": 0
+      },
+      {
+        "chain": "solana",
+        "address": "XsgSaSvNSqLTtFuyWPBhK9196Xb9Bbdyjj4fH3cPJGo",
+        "symbol": "AVGOx",
+        "source": 0
+      },
+      {
+        "chain": "ton",
+        "address": "EQDs4k7PSAH3nuXw3bXPEZ7aFatcejkKrf_Mi4Cv3-yLAmuG",
+        "symbol": "AVGOx",
+        "source": 0
+      },
+      {
+        "chain": "tron",
+        "address": "TTsPtgroqB964V7dKq1bcur11Py6KCJjjE",
+        "symbol": "AVGOx",
+        "source": 0
+      },
+      {
+        "chain": "xlayer",
+        "address": "0x38bac69cbbd28156796e4163b2b6dcb81e336565",
+        "symbol": "AVGOx",
+        "source": 0
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://api.xstocks.fi/api/v2/public/assets/AVGOx",
+        "publisher": "xStocks",
+        "kind": "issuer-api",
+        "checked": "2026-12-15"
+      }
+    ],
+    "updated": "2026-12-15",
+    "attestations": [
+      {
+        "by": "IoMarkets",
+        "key": "iomarkets-assetmap-2026-10",
+        "sig": "f4faa326c6a1a494606a0509f9d06bcbd85d749864e601d0b65458a182673c16e706ceec7aa167f9d91b854d3e5cc8939d4f34fdeca044abba399cfbb9055a00"
+      }
+    ]
+  },
+  {
+    "id": "xstocks-amdx",
+    "security": {
+      "name": "AMD xStock",
+      "issuer": "Backed (xStocks)",
+      "kind": "tokenized-stock",
+      "isin": "CH1473121254",
+      "ticker": "AMDx",
+      "token": "1 AMDx is backed 1:1 by AMD held in custody, times a multiplier that rises as dividends are reinvested and moves with splits; not offered to US persons.",
+      "underlying": {
+        "ticker": "AMD",
+        "figi": "BBG000BBQCY0",
+        "exchange": "XNAS"
+      }
+    },
+    "tokens": [
+      {
+        "chain": "arbitrum",
+        "address": "0x3522513e5f146a2006e2901b05f16b2821485e19",
+        "symbol": "AMDx",
+        "source": 0
+      },
+      {
+        "chain": "bnb",
+        "address": "0x3522513e5f146a2006e2901b05f16b2821485e19",
+        "symbol": "AMDx",
+        "source": 0
+      },
+      {
+        "chain": "ethereum",
+        "address": "0x3522513e5f146a2006e2901b05f16b2821485e19",
+        "symbol": "AMDx",
+        "source": 0
+      },
+      {
+        "chain": "hyperevm",
+        "address": "0x3522513e5f146a2006e2901b05f16b2821485e19",
+        "symbol": "AMDx",
+        "source": 0
+      },
+      {
+        "chain": "ink",
+        "address": "0x3522513e5f146a2006e2901b05f16b2821485e19",
+        "symbol": "AMDx",
+        "source": 0
+      },
+      {
+        "chain": "mantle",
+        "address": "0x3522513e5f146a2006e2901b05f16b2821485e19",
+        "symbol": "AMDx",
+        "source": 0
+      },
+      {
+        "chain": "monad",
+        "address": "0x3522513e5f146a2006e2901b05f16b2821485e19",
+        "symbol": "AMDx",
+        "source": 0
+      },
+      {
+        "chain": "optimism",
+        "address": "0x3522513e5f146a2006e2901b05f16b2821485e19",
+        "symbol": "AMDx",
+        "source": 0
+      },
+      {
+        "chain": "solana",
+        "address": "XsXcJ6GZ9kVnjqGsjBnktRcuwMBmvKWh8S93RefZ1rF",
+        "symbol": "AMDx",
+        "source": 0
+      },
+      {
+        "chain": "ton",
+        "address": "EQC0gyePHOKu2qG8jfqc7wAIOOB-dVKfDeOiqXuCAsGzarL9",
+        "symbol": "AMDx",
+        "source": 0
+      },
+      {
+        "chain": "tron",
+        "address": "TSrLhu1fVjPDtGbZD6Fn4ra9gHFUUAjzkN",
+        "symbol": "AMDx",
+        "source": 0
+      },
+      {
+        "chain": "xlayer",
+        "address": "0x3522513e5f146a2006e2901b05f16b2821485e19",
+        "symbol": "AMDx",
+        "source": 0
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://api.xstocks.fi/api/v2/public/assets/AMDx",
+        "publisher": "xStocks",
+        "kind": "issuer-api",
+        "checked": "2026-12-15"
+      }
+    ],
+    "updated": "2026-12-15",
+    "attestations": [
+      {
+        "by": "IoMarkets",
+        "key": "iomarkets-assetmap-2026-10",
+        "sig": "bfe216f2ed6a7ea7ef28857d8ee5117003ccffd7f237709973cf53da70e9b49fc8b8e3103e350b48321c94e86414395585ba808e7c3bce706eb9f760cf066b00"
+      }
+    ]
+  },
+  {
+    "id": "xstocks-mrvlx",
+    "security": {
+      "name": "Marvell xStock",
+      "issuer": "Backed (xStocks)",
+      "kind": "tokenized-stock",
+      "isin": "CH1436219658",
+      "ticker": "MRVLx",
+      "token": "1 MRVLx is backed 1:1 by MRVL held in custody, times a multiplier that rises as dividends are reinvested and moves with splits; not offered to US persons.",
+      "underlying": {
+        "ticker": "MRVL",
+        "figi": "BBG00ZXBJ153",
+        "exchange": "XNAS"
+      }
+    },
+    "tokens": [
+      {
+        "chain": "arbitrum",
+        "address": "0xeaad46f4146ded5a47b55aa7f6c48c191deaec88",
+        "symbol": "MRVLx",
+        "source": 0
+      },
+      {
+        "chain": "bnb",
+        "address": "0xeaad46f4146ded5a47b55aa7f6c48c191deaec88",
+        "symbol": "MRVLx",
+        "source": 0
+      },
+      {
+        "chain": "ethereum",
+        "address": "0xeaad46f4146ded5a47b55aa7f6c48c191deaec88",
+        "symbol": "MRVLx",
+        "source": 0
+      },
+      {
+        "chain": "hyperevm",
+        "address": "0xeaad46f4146ded5a47b55aa7f6c48c191deaec88",
+        "symbol": "MRVLx",
+        "source": 0
+      },
+      {
+        "chain": "ink",
+        "address": "0xeaad46f4146ded5a47b55aa7f6c48c191deaec88",
+        "symbol": "MRVLx",
+        "source": 0
+      },
+      {
+        "chain": "mantle",
+        "address": "0xeaad46f4146ded5a47b55aa7f6c48c191deaec88",
+        "symbol": "MRVLx",
+        "source": 0
+      },
+      {
+        "chain": "monad",
+        "address": "0xeaad46f4146ded5a47b55aa7f6c48c191deaec88",
+        "symbol": "MRVLx",
+        "source": 0
+      },
+      {
+        "chain": "optimism",
+        "address": "0xeaad46f4146ded5a47b55aa7f6c48c191deaec88",
+        "symbol": "MRVLx",
+        "source": 0
+      },
+      {
+        "chain": "solana",
+        "address": "XsuxRGDzbLjnJ72v74b7p9VY6N66uYgTCyfwwRjVCJA",
+        "symbol": "MRVLx",
+        "source": 0
+      },
+      {
+        "chain": "ton",
+        "address": "EQDr0UNbQ3fLjH9czsFp-Uq9AG_BLP87yc6abzKfQS727x51",
+        "symbol": "MRVLx",
+        "source": 0
+      },
+      {
+        "chain": "tron",
+        "address": "TB6SgnNZyqz2KnFRw6yQM7AqVSCphfvBXy",
+        "symbol": "MRVLx",
+        "source": 0
+      },
+      {
+        "chain": "xlayer",
+        "address": "0xeaad46f4146ded5a47b55aa7f6c48c191deaec88",
+        "symbol": "MRVLx",
+        "source": 0
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://api.xstocks.fi/api/v2/public/assets/MRVLx",
+        "publisher": "xStocks",
+        "kind": "issuer-api",
+        "checked": "2026-12-15"
+      }
+    ],
+    "updated": "2026-12-15",
+    "attestations": [
+      {
+        "by": "IoMarkets",
+        "key": "iomarkets-assetmap-2026-10",
+        "sig": "a13512260cbf2f6bea6a10efc8be4dc535900aba5376b90e9710859bca9a92caf013b97c07ee124bfe9006c16e12c301a06d11e17983eed453668566fd5ca806"
+      }
+    ]
+  },
+  {
+    "id": "xstocks-sgovx",
+    "security": {
+      "name": "iShares 0-3 Month Treasury Bond ETF xStock",
+      "issuer": "Backed (xStocks)",
+      "kind": "tokenized-stock",
+      "isin": "CH1500008805",
+      "ticker": "SGOVx",
+      "token": "1 SGOVx is backed 1:1 by SGOV held in custody, times a multiplier that rises as dividends are reinvested and moves with splits; not offered to US persons.",
+      "underlying": {
+        "ticker": "SGOV",
+        "figi": "BBG00TZR7XN3",
+        "exchange": "XNYS"
+      }
+    },
+    "tokens": [
+      {
+        "chain": "bnb",
+        "address": "0x2dafa4732c8c1b25701a33b05f10f437f9599326",
+        "symbol": "SGOVx",
+        "source": 0
+      },
+      {
+        "chain": "ethereum",
+        "address": "0x2dafa4732c8c1b25701a33b05f10f437f9599326",
+        "symbol": "SGOVx",
+        "source": 0
+      },
+      {
+        "chain": "ink",
+        "address": "0x2dafa4732c8c1b25701a33b05f10f437f9599326",
+        "symbol": "SGOVx",
+        "source": 0
+      },
+      {
+        "chain": "mantle",
+        "address": "0x2dafa4732c8c1b25701a33b05f10f437f9599326",
+        "symbol": "SGOVx",
+        "source": 0
+      },
+      {
+        "chain": "monad",
+        "address": "0x2dafa4732c8c1b25701a33b05f10f437f9599326",
+        "symbol": "SGOVx",
+        "source": 0
+      },
+      {
+        "chain": "optimism",
+        "address": "0x2dafa4732c8c1b25701a33b05f10f437f9599326",
+        "symbol": "SGOVx",
+        "source": 0
+      },
+      {
+        "chain": "solana",
+        "address": "XsYD72ntjj7ZwoFDZCDmN2gamTcLpnywqvG7PQN5vCN",
+        "symbol": "SGOVx",
+        "source": 0
+      },
+      {
+        "chain": "ton",
+        "address": "EQBuAjc8i9U_9fwrnr5I4QohzNjuc8QsU8JiwQWsmSATg1a7",
+        "symbol": "SGOVx",
+        "source": 0
+      },
+      {
+        "chain": "xlayer",
+        "address": "0x2dafa4732c8c1b25701a33b05f10f437f9599326",
+        "symbol": "SGOVx",
+        "source": 0
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://api.xstocks.fi/api/v2/public/assets/SGOVx",
+        "publisher": "xStocks",
+        "kind": "issuer-api",
+        "checked": "2026-12-15"
+      }
+    ],
+    "updated": "2026-12-15",
+    "attestations": [
+      {
+        "by": "IoMarkets",
+        "key": "iomarkets-assetmap-2026-10",
+        "sig": "21e80dd9581cea0e2781402fc21facb7ce080b26ae5558b5695f9bd715a194262a299e23254adc839da4b28f7b983bf10311d4c186e64a7df40592f9cc73b301"
+      }
+    ]
+  },
+  {
+    "id": "xstocks-tsmx",
+    "security": {
+      "name": "TSMC xStock",
+      "issuer": "Backed (xStocks)",
+      "kind": "tokenized-stock",
+      "isin": "CH1473121247",
+      "ticker": "TSMx",
+      "token": "1 TSMx is backed 1:1 by TSM held in custody, times a multiplier that rises as dividends are reinvested and moves with splits; not offered to US persons.",
+      "underlying": {
+        "ticker": "TSM",
+        "figi": "BBG000BD8ZK0",
         "exchange": "XNYS"
       }
     },
     "tokens": [
       {
         "chain": "arbitrum",
-        "address": "0xaeb681b69e5094e04d11bcef51a71358a374c3ed",
-        "symbol": "BMNRx",
+        "address": "0x9e3bf4ecfc44eedd624f26656b6736a3f093b073",
+        "symbol": "TSMx",
         "source": 0
       },
       {
         "chain": "bnb",
-        "address": "0xaeb681b69e5094e04d11bcef51a71358a374c3ed",
-        "symbol": "BMNRx",
+        "address": "0x9e3bf4ecfc44eedd624f26656b6736a3f093b073",
+        "symbol": "TSMx",
         "source": 0
       },
       {
         "chain": "ethereum",
-        "address": "0xaeb681b69e5094e04d11bcef51a71358a374c3ed",
-        "symbol": "BMNRx",
+        "address": "0x9e3bf4ecfc44eedd624f26656b6736a3f093b073",
+        "symbol": "TSMx",
         "source": 0
       },
       {
         "chain": "hyperevm",
-        "address": "0xaeb681b69e5094e04d11bcef51a71358a374c3ed",
-        "symbol": "BMNRx",
+        "address": "0x9e3bf4ecfc44eedd624f26656b6736a3f093b073",
+        "symbol": "TSMx",
         "source": 0
       },
       {
         "chain": "ink",
-        "address": "0xaeb681b69e5094e04d11bcef51a71358a374c3ed",
-        "symbol": "BMNRx",
+        "address": "0x9e3bf4ecfc44eedd624f26656b6736a3f093b073",
+        "symbol": "TSMx",
         "source": 0
       },
       {
         "chain": "mantle",
-        "address": "0xaeb681b69e5094e04d11bcef51a71358a374c3ed",
-        "symbol": "BMNRx",
+        "address": "0x9e3bf4ecfc44eedd624f26656b6736a3f093b073",
+        "symbol": "TSMx",
         "source": 0
       },
       {
         "chain": "monad",
-        "address": "0xaeb681b69e5094e04d11bcef51a71358a374c3ed",
-        "symbol": "BMNRx",
+        "address": "0x9e3bf4ecfc44eedd624f26656b6736a3f093b073",
+        "symbol": "TSMx",
         "source": 0
       },
       {
         "chain": "optimism",
-        "address": "0xaeb681b69e5094e04d11bcef51a71358a374c3ed",
-        "symbol": "BMNRx",
+        "address": "0x9e3bf4ecfc44eedd624f26656b6736a3f093b073",
+        "symbol": "TSMx",
         "source": 0
       },
       {
         "chain": "solana",
-        "address": "XsrBCwaH8c46xiqXBChzobgufRKxQxAWUWbndgBNzFn",
-        "symbol": "BMNRx",
+        "address": "XsafvsGtzFqqHgTnA3aPC83EAMkacU5mcGtcSayhpVV",
+        "symbol": "TSMx",
         "source": 0
       },
       {
         "chain": "ton",
-        "address": "EQAvL-WWhFk51DEzdnE7fskWpip9EFZV8JTJAjZfGxgYIijL",
-        "symbol": "BMNRx",
-        "source": 0
-      },
-      {
-        "chain": "tron",
-        "address": "TSYfjdt4x3QDEFADucb6TSzz1XUCTSq1NU",
-        "symbol": "BMNRx",
+        "address": "EQCKRrt9nk6IBTqkt-pYpFnW5xrgAlniMr3SAdzuiIJueURO",
+        "symbol": "TSMx",
         "source": 0
       },
       {
         "chain": "xlayer",
-        "address": "0xaeb681b69e5094e04d11bcef51a71358a374c3ed",
-        "symbol": "BMNRx",
+        "address": "0x9e3bf4ecfc44eedd624f26656b6736a3f093b073",
+        "symbol": "TSMx",
         "source": 0
       }
     ],
     "sources": [
       {
-        "url": "https://api.xstocks.fi/api/v2/public/assets/BMNRx",
+        "url": "https://api.xstocks.fi/api/v2/public/assets/TSMx",
         "publisher": "xStocks",
         "kind": "issuer-api",
-        "checked": "2026-10-29"
+        "checked": "2026-12-15"
       }
     ],
-    "updated": "2026-10-29",
+    "updated": "2026-12-15",
     "attestations": [
       {
         "by": "IoMarkets",
         "key": "iomarkets-assetmap-2026-10",
-        "sig": "bcc4c7f46004503efc3ab2a2f459b11e140abb8d4153ffdb2ed5e0b0e7d5f663c7263b0de7fedcaa9a02aea18b1d0b8603187a5c7b3c7a6b68ff3c6510c46803"
+        "sig": "c889f5b05cf2182b207b9077d1bc8c863e32fc0b8f907a73baeb464f6415a1dda805eef5a4cf6985a0a77cc3eaa508f85815033a349223f25d3e8dcc509dd701"
+      }
+    ]
+  },
+  {
+    "id": "xstocks-orclx",
+    "security": {
+      "name": "Oracle xStock",
+      "issuer": "Backed (xStocks)",
+      "kind": "tokenized-stock",
+      "isin": "CH1436219450",
+      "ticker": "ORCLx",
+      "token": "1 ORCLx is backed 1:1 by ORCL held in custody, times a multiplier that rises as dividends are reinvested and moves with splits; not offered to US persons.",
+      "underlying": {
+        "ticker": "ORCL",
+        "figi": "BBG000BQLTW7",
+        "exchange": "XNYS"
+      }
+    },
+    "tokens": [
+      {
+        "chain": "arbitrum",
+        "address": "0x548308e91ec9f285c7bff05295badbd56a6e4971",
+        "symbol": "ORCLx",
+        "source": 0
+      },
+      {
+        "chain": "bnb",
+        "address": "0x548308e91ec9f285c7bff05295badbd56a6e4971",
+        "symbol": "ORCLx",
+        "source": 0
+      },
+      {
+        "chain": "ethereum",
+        "address": "0x548308e91ec9f285c7bff05295badbd56a6e4971",
+        "symbol": "ORCLx",
+        "source": 0
+      },
+      {
+        "chain": "hyperevm",
+        "address": "0x548308e91ec9f285c7bff05295badbd56a6e4971",
+        "symbol": "ORCLx",
+        "source": 0
+      },
+      {
+        "chain": "ink",
+        "address": "0x548308e91ec9f285c7bff05295badbd56a6e4971",
+        "symbol": "ORCLx",
+        "source": 0
+      },
+      {
+        "chain": "mantle",
+        "address": "0x548308e91ec9f285c7bff05295badbd56a6e4971",
+        "symbol": "ORCLx",
+        "source": 0
+      },
+      {
+        "chain": "monad",
+        "address": "0x548308e91ec9f285c7bff05295badbd56a6e4971",
+        "symbol": "ORCLx",
+        "source": 0
+      },
+      {
+        "chain": "optimism",
+        "address": "0x548308e91ec9f285c7bff05295badbd56a6e4971",
+        "symbol": "ORCLx",
+        "source": 0
+      },
+      {
+        "chain": "solana",
+        "address": "XsjFwUPiLofddX5cWFHW35GCbXcSu1BCUGfxoQAQjeL",
+        "symbol": "ORCLx",
+        "source": 0
+      },
+      {
+        "chain": "ton",
+        "address": "EQBV-ZOPN0sq_kAEUeGJ3QTvllV_ass2ed-wA5CNmjs7i55l",
+        "symbol": "ORCLx",
+        "source": 0
+      },
+      {
+        "chain": "tron",
+        "address": "TWWTQF417iXzAeBfZDfNMfnzH74iKvVFtF",
+        "symbol": "ORCLx",
+        "source": 0
+      },
+      {
+        "chain": "xlayer",
+        "address": "0x548308e91ec9f285c7bff05295badbd56a6e4971",
+        "symbol": "ORCLx",
+        "source": 0
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://api.xstocks.fi/api/v2/public/assets/ORCLx",
+        "publisher": "xStocks",
+        "kind": "issuer-api",
+        "checked": "2026-12-15"
+      }
+    ],
+    "updated": "2026-12-15",
+    "attestations": [
+      {
+        "by": "IoMarkets",
+        "key": "iomarkets-assetmap-2026-10",
+        "sig": "03c732cc253e2000482997f57de49da3496f512673beb66524df3c5ab18e18356ebb5f43b9d3962a70a1127ec5baf2e02655890e1893d85a3905a65d0dcd9f03"
       }
     ]
   },
@@ -4553,15 +4535,15 @@
         "url": "https://docs.ondo.finance/partner-docs/tokens",
         "publisher": "Ondo Finance",
         "kind": "issuer-page",
-        "checked": "2026-10-30"
+        "checked": "2026-12-15"
       }
     ],
-    "updated": "2026-10-30",
+    "updated": "2026-12-15",
     "attestations": [
       {
         "by": "IoMarkets",
         "key": "iomarkets-assetmap-2026-10",
-        "sig": "21cbcea5084dbbf2ca15cef0991b3f3cd26d2f9a369dfdf9931353401f3a3e5aa15f30d756caeac5b06b0ac75f94e6d914a9620901de7235429f978a1f2dc809"
+        "sig": "936f1521917378fda79905eb22029f9d98b267fd125d9a6d5b61dc595425b062c9a27670080c72ebec1a17035f02b5f8888728bf0a94442a4bc26319da83dd09"
       }
     ]
   },
@@ -4610,15 +4592,15 @@
         "url": "https://docs.ondo.finance/partner-docs/tokens",
         "publisher": "Ondo Finance",
         "kind": "issuer-page",
-        "checked": "2026-10-30"
+        "checked": "2026-12-15"
       }
     ],
-    "updated": "2026-10-30",
+    "updated": "2026-12-15",
     "attestations": [
       {
         "by": "IoMarkets",
         "key": "iomarkets-assetmap-2026-10",
-        "sig": "c23ffc47700078a06832a8966ce1c7c90f41097ac514b4dc46b23d1695acde6b43e1a05525697bd9e61d15496745ecdabfa48a32016d3bbcc3762f48a22aef05"
+        "sig": "0be9af4a7ee978c2f1558a4bb2b535ad423d1518362087eb4794240f724b9e07efc00d8f90e5a948f365afd34010c99f990e748045cdfac12e895036f36c2004"
       }
     ]
   },
@@ -4667,15 +4649,15 @@
         "url": "https://docs.ondo.finance/partner-docs/tokens",
         "publisher": "Ondo Finance",
         "kind": "issuer-page",
-        "checked": "2026-10-30"
+        "checked": "2026-12-15"
       }
     ],
-    "updated": "2026-10-30",
+    "updated": "2026-12-15",
     "attestations": [
       {
         "by": "IoMarkets",
         "key": "iomarkets-assetmap-2026-10",
-        "sig": "553f6fc0aee6d1d2eacd061d9a6d8c49abd0349787be1dca7812a321269c21b087b35b42c9b7771d8520a4558e900c96306bbe5502be5b21cab9854390e06903"
+        "sig": "56700764c515eca5dfebe292949636f18a1e312f248e48ed4abf8c824efb22343ef010859809528ea46b17589f42eee947a0c0cc53a2ba157393f4ba1db41704"
       }
     ]
   },
@@ -4718,72 +4700,15 @@
         "url": "https://docs.ondo.finance/partner-docs/tokens",
         "publisher": "Ondo Finance",
         "kind": "issuer-page",
-        "checked": "2026-10-30"
+        "checked": "2026-12-15"
       }
     ],
-    "updated": "2026-10-30",
+    "updated": "2026-12-15",
     "attestations": [
       {
         "by": "IoMarkets",
         "key": "iomarkets-assetmap-2026-10",
-        "sig": "e66c015b2024183cce5d7ea66ff42192f315321bf2467800d926b943b80c993d6331258a8e823bb5b9675f6cfaddc0fd26160ffa20e1a9d8ed65efbc95426c02"
-      }
-    ]
-  },
-  {
-    "id": "ondo-stocks-bmnron",
-    "security": {
-      "name": "BitMine Immersion Technologies (Ondo Tokenized)",
-      "issuer": "Ondo Global Markets",
-      "kind": "tokenized-stock",
-      "ticker": "BMNRon",
-      "token": "BMNRon is fully backed by BMNR and tracks its total return: dividends are reinvested, so the shares behind each token (the issuer's multiplier) rise; not offered in the US.",
-      "underlying": {
-        "ticker": "BMNR",
-        "figi": "BBG000BWFL03",
-        "exchange": "XNYS"
-      }
-    },
-    "tokens": [
-      {
-        "chain": "bnb",
-        "address": "0x52ad57a7ea642e99a892afc79e937b383f1b59e9",
-        "symbol": "BMNRon",
-        "source": 0
-      },
-      {
-        "chain": "ethereum",
-        "address": "0x33483a58079b4225b10e57958ca28ad7b9cdbaf7",
-        "symbol": "BMNRon",
-        "source": 0
-      },
-      {
-        "chain": "robinhood",
-        "address": "0x900f8970d2fae8060d06bb29234f629c837c3383",
-        "symbol": "BMNRon",
-        "source": 0
-      },
-      {
-        "chain": "solana",
-        "address": "MYXqkDYbzr7vjXAz2BapR4AiYRXzoikGirrLoRzondo",
-        "symbol": "BMNRon",
-        "source": 0
-      }
-    ],
-    "sources": [
-      {
-        "url": "https://docs.ondo.finance/partner-docs/tokens",
-        "publisher": "Ondo Finance",
-        "kind": "issuer-page",
-        "checked": "2026-10-30"
-      }
-    ],
-    "updated": "2026-10-30",
-    "attestations": [
-      {
-        "by": "IoMarkets",
-        "key": "iomarkets-assetmap-2026-10",
-        "sig": "768ae1633f47776e0461818c5ea076d7d14998d6c6fd390f7db26d26351955be43e1e6ede219d2d7d7fa92966fd63256c7c570d3a58c27ecf08101968f28620f"
+        "sig": "8c28d6cdf5f070a06ff5d5dc24e9f8acee5db41bc01222149502c6119a0ff9b0c862d65598d4b81f4b9c317ca113322617684aff815188afc499758fa33e8f04"
       }
     ]
   },
@@ -4832,15 +4757,15 @@
         "url": "https://docs.ondo.finance/partner-docs/tokens",
         "publisher": "Ondo Finance",
         "kind": "issuer-page",
-        "checked": "2026-10-30"
+        "checked": "2026-12-15"
       }
     ],
-    "updated": "2026-10-30",
+    "updated": "2026-12-15",
     "attestations": [
       {
         "by": "IoMarkets",
         "key": "iomarkets-assetmap-2026-10",
-        "sig": "1701fcb8b896480b84f9f467aa526477f256b0cd0e336f0fc5bfc90fde1fc1299eb6cb319a5c97af34d60884bef54cabfc8716d1878ce08895503848ecdbc50c"
+        "sig": "60148000f47afd8e50644c8cb128b4948a1377404fc8054a8c52888eb7721e34b25c123ed2dc5302eecb5be950c2acea27ced119a8e715b5f414864f3a80c504"
       }
     ]
   },
@@ -4895,72 +4820,15 @@
         "url": "https://docs.ondo.finance/partner-docs/tokens",
         "publisher": "Ondo Finance",
         "kind": "issuer-page",
-        "checked": "2026-10-30"
+        "checked": "2026-12-15"
       }
     ],
-    "updated": "2026-10-30",
+    "updated": "2026-12-15",
     "attestations": [
       {
         "by": "IoMarkets",
         "key": "iomarkets-assetmap-2026-10",
-        "sig": "9d95390a7494da0598061d1d134074d2b74a7d3799ee5aef621f7c1a140b2b6f37d649c046641b8f2713afa29d7fccef12a4862d6e1f13fd363c1d5e67701f0a"
-      }
-    ]
-  },
-  {
-    "id": "ondo-stocks-ewyon",
-    "security": {
-      "name": "iShares MSCI South Korea ETF (Ondo Tokenized)",
-      "issuer": "Ondo Global Markets",
-      "kind": "tokenized-stock",
-      "ticker": "EWYon",
-      "token": "EWYon is fully backed by EWY and tracks its total return: dividends are reinvested, so the shares behind each token (the issuer's multiplier) rise; not offered in the US.",
-      "underlying": {
-        "ticker": "EWY",
-        "figi": "BBG000CDKWX8",
-        "exchange": "ARCX"
-      }
-    },
-    "tokens": [
-      {
-        "chain": "bnb",
-        "address": "0x12B7aDC48416A103F63E7e6210f62C81dfB91fD0",
-        "symbol": "EWYon",
-        "source": 0
-      },
-      {
-        "chain": "ethereum",
-        "address": "0xbd660e96D45e7C175512d1ed0cCc119Cb980b81a",
-        "symbol": "EWYon",
-        "source": 0
-      },
-      {
-        "chain": "hyperevm",
-        "address": "0xed871e0D99369AB869Fc38255a284361A137746B",
-        "symbol": "EWYon",
-        "source": 0
-      },
-      {
-        "chain": "solana",
-        "address": "C8pSaSgjkiTWixS3GM6Hxd6HKnKrgAbY9WDgfVeondo",
-        "symbol": "EWYon",
-        "source": 0
-      }
-    ],
-    "sources": [
-      {
-        "url": "https://docs.ondo.finance/partner-docs/tokens",
-        "publisher": "Ondo Finance",
-        "kind": "issuer-page",
-        "checked": "2026-10-30"
-      }
-    ],
-    "updated": "2026-10-30",
-    "attestations": [
-      {
-        "by": "IoMarkets",
-        "key": "iomarkets-assetmap-2026-10",
-        "sig": "9677058a58b1707b7457726fac3e248853e7b7538a0dd6d7f0fc8d50a9d2db1ba4a41139e531443b9f88465e1dc2f85b83d1954c5c676bd9d429b24d8610c108"
+        "sig": "2ead14f3ab978845403f9d4175df4a2fde1838def5308024424b1f5312bdd548f244bbc6ab056912c331746eaa06a0319effa82307e46f279621ecd3c8673909"
       }
     ]
   },
@@ -5009,15 +4877,15 @@
         "url": "https://docs.ondo.finance/partner-docs/tokens",
         "publisher": "Ondo Finance",
         "kind": "issuer-page",
-        "checked": "2026-10-30"
+        "checked": "2026-12-15"
       }
     ],
-    "updated": "2026-10-30",
+    "updated": "2026-12-15",
     "attestations": [
       {
         "by": "IoMarkets",
         "key": "iomarkets-assetmap-2026-10",
-        "sig": "b378d67059dffe0f1d68a2e46269db288c8b50a47c68b459533c41d6287f63c1dd65d6ea4fcd9ea4e699554bc5952f609c4751b9e5e0e30bb6d781a7a2427a0b"
+        "sig": "10d792e96eda5b377c6fb57bdda17cec0ff9f47198e44477572b505362561761f08320b9030ebfb92253195f9030ed9b01baaacd47605b9c2ad046379a2b960f"
       }
     ]
   },
@@ -5072,15 +4940,15 @@
         "url": "https://docs.ondo.finance/partner-docs/tokens",
         "publisher": "Ondo Finance",
         "kind": "issuer-page",
-        "checked": "2026-10-30"
+        "checked": "2026-12-15"
       }
     ],
-    "updated": "2026-10-30",
+    "updated": "2026-12-15",
     "attestations": [
       {
         "by": "IoMarkets",
         "key": "iomarkets-assetmap-2026-10",
-        "sig": "d3f40298d2a60ecf4579885e130f93793cf60e7889f8580b3b9c6d3693c555d57c52f5e800c9d399764ba900a0cae30d824991e5dfe882814e7655057abd4d05"
+        "sig": "c46b565aa8e3271b314bec7b743a2aaf9a636fa197b3d296f7f0749f8494ad21e35261dc6bf122e71ef6c72232a3fa1c3a484f331268911d76efac9eefd1c603"
       }
     ]
   },
@@ -5135,15 +5003,15 @@
         "url": "https://docs.ondo.finance/partner-docs/tokens",
         "publisher": "Ondo Finance",
         "kind": "issuer-page",
-        "checked": "2026-10-30"
+        "checked": "2026-12-15"
       }
     ],
-    "updated": "2026-10-30",
+    "updated": "2026-12-15",
     "attestations": [
       {
         "by": "IoMarkets",
         "key": "iomarkets-assetmap-2026-10",
-        "sig": "04e11da4ac3add7c24519638709e6f7ace1e9d19e0598d36548af38834c8b072cf9c9ec81b6119b0ed511e229a229f2ae7177b3d9c9e0c7dd83176cc21063707"
+        "sig": "b8e61e80c2bb7b2acf645864dce45e018cf6084a4667bf07489d0f40196e03c4006909b8ba788463af1931ade66f7389a1dfbd57e4db6b0f02f323e1fc23b607"
       }
     ]
   },
@@ -5192,15 +5060,15 @@
         "url": "https://docs.ondo.finance/partner-docs/tokens",
         "publisher": "Ondo Finance",
         "kind": "issuer-page",
-        "checked": "2026-10-30"
+        "checked": "2026-12-15"
       }
     ],
-    "updated": "2026-10-30",
+    "updated": "2026-12-15",
     "attestations": [
       {
         "by": "IoMarkets",
         "key": "iomarkets-assetmap-2026-10",
-        "sig": "2188a34a9b67df39fbe5112b17727ebdf61a347230aaf4914be32a564aad7eb18391828dbe394f44810684ceeb1ad3089c0a3ef890ff800c3ac1b2a5a88f4709"
+        "sig": "edcf059848762f1f5c6b9e9213a42006cbde216fc21f9f6bb5a32b637ce8a43528a062fe319ac45ddcb2a871575c466b0f3d40456c40c633ea56e610a3f9700a"
       }
     ]
   },
@@ -5243,15 +5111,15 @@
         "url": "https://docs.ondo.finance/partner-docs/tokens",
         "publisher": "Ondo Finance",
         "kind": "issuer-page",
-        "checked": "2026-10-30"
+        "checked": "2026-12-15"
       }
     ],
-    "updated": "2026-10-30",
+    "updated": "2026-12-15",
     "attestations": [
       {
         "by": "IoMarkets",
         "key": "iomarkets-assetmap-2026-10",
-        "sig": "5d422f01c8668644f5a481b75773bcbd1e6c13039bdb11862e0c2a9a34c08613a583f6f071df59c7a89364114bcaa56ed7712fa479703a6a4c20223bcafe880e"
+        "sig": "026772f90de1753beaea86d5bd340fd8f626f861886beae007a76dc5e8d6f1aa688738ac4a2fddac2a8bc1251aca126da5889350dce3d9d280fe9c47c41e2700"
       }
     ]
   },
@@ -5306,15 +5174,15 @@
         "url": "https://docs.ondo.finance/partner-docs/tokens",
         "publisher": "Ondo Finance",
         "kind": "issuer-page",
-        "checked": "2026-10-30"
+        "checked": "2026-12-15"
       }
     ],
-    "updated": "2026-10-30",
+    "updated": "2026-12-15",
     "attestations": [
       {
         "by": "IoMarkets",
         "key": "iomarkets-assetmap-2026-10",
-        "sig": "75a329afc15ea9ffd8391001ae76e6fd9e2fa9ded4ea2d63f53f078550bfbb04ff2f6f8dc1c640c67e45147302e8a335832ab714c608d6dd4e4664ba6e298209"
+        "sig": "5a989938423dcadbc7d21f23b6f2401056588b0cf3bde087ffc0654a8266d832fb1c8d0d2d42238027c21a30ce8146f19a6e355ce77d096acf8a080b4104930f"
       }
     ]
   },
@@ -5357,15 +5225,15 @@
         "url": "https://docs.ondo.finance/partner-docs/tokens",
         "publisher": "Ondo Finance",
         "kind": "issuer-page",
-        "checked": "2026-10-30"
+        "checked": "2026-12-15"
       }
     ],
-    "updated": "2026-10-30",
+    "updated": "2026-12-15",
     "attestations": [
       {
         "by": "IoMarkets",
         "key": "iomarkets-assetmap-2026-10",
-        "sig": "7d15e6b9e0e129b47738409ce5316a23b02097b6fffb92f299f863e691e277151b3da6f3c4c2b5e9f0c7c111ef7796765a5ea3caf7206956a979e318e6a03109"
+        "sig": "40c10050fc39072d9e5f62e8ee7ff940303b96035ff431a8805c271e4768432ef56132df298166e58cad98446da1eef3f4abe68fbdbbf4d99f996ab5e74e2f08"
       }
     ]
   },
@@ -5414,15 +5282,15 @@
         "url": "https://docs.ondo.finance/partner-docs/tokens",
         "publisher": "Ondo Finance",
         "kind": "issuer-page",
-        "checked": "2026-10-30"
+        "checked": "2026-12-15"
       }
     ],
-    "updated": "2026-10-30",
+    "updated": "2026-12-15",
     "attestations": [
       {
         "by": "IoMarkets",
         "key": "iomarkets-assetmap-2026-10",
-        "sig": "0348ee18ce99f881d8c78161027957978529b635f8b004e1d6bf72256a688da70e95f8e3bc45092d864bb6c223a60d226fae50b5f50bbc2963369d053f9b6d06"
+        "sig": "b7b92e4202b59781695503e1a6b64f4536603b7684b8b44978bf0b269c6440dcc2d0069dc154c343c9265d2ef195b8af1c7275a795d74486c635fd57368bac07"
       }
     ]
   },
@@ -5477,15 +5345,15 @@
         "url": "https://docs.ondo.finance/partner-docs/tokens",
         "publisher": "Ondo Finance",
         "kind": "issuer-page",
-        "checked": "2026-10-30"
+        "checked": "2026-12-15"
       }
     ],
-    "updated": "2026-10-30",
+    "updated": "2026-12-15",
     "attestations": [
       {
         "by": "IoMarkets",
         "key": "iomarkets-assetmap-2026-10",
-        "sig": "ed1b9d93c2659424fc54f7603429c114fda3639c27dabbab0a10b50d1d4231de480e26bd232bbf39077dcd47069bb3ab83a31a4ab8d9e2905068d8f1f5189f03"
+        "sig": "29ba4d5855dc081a5dcfdf0cd020a196933e5f1257f92ff9826113cb747f649350c6a34aebfee2e09ee95193b7dd9035866d8b67efedff63b485987523b8190f"
       }
     ]
   },
@@ -5534,15 +5402,15 @@
         "url": "https://docs.ondo.finance/partner-docs/tokens",
         "publisher": "Ondo Finance",
         "kind": "issuer-page",
-        "checked": "2026-10-30"
+        "checked": "2026-12-15"
       }
     ],
-    "updated": "2026-10-30",
+    "updated": "2026-12-15",
     "attestations": [
       {
         "by": "IoMarkets",
         "key": "iomarkets-assetmap-2026-10",
-        "sig": "944f4e31b748cfba5c61f054caaa6c5d50fa8ae31c9335017fb1d6502333657bc38fa43a183713bf9fd9e5fc22d955b243f19ace328b7c0e1bdaba722bcdbb0a"
+        "sig": "6dc4f4c53ebeaab9786eb17d34e86382d62cc83166703ea89a9a69e2a17cab4fbbddf11e2b686d914ae1795bdbc25b40fedab73ce0bca141bb0af773400b0d03"
       }
     ]
   },
@@ -5597,15 +5465,15 @@
         "url": "https://docs.ondo.finance/partner-docs/tokens",
         "publisher": "Ondo Finance",
         "kind": "issuer-page",
-        "checked": "2026-10-30"
+        "checked": "2026-12-15"
       }
     ],
-    "updated": "2026-10-30",
+    "updated": "2026-12-15",
     "attestations": [
       {
         "by": "IoMarkets",
         "key": "iomarkets-assetmap-2026-10",
-        "sig": "f01dd9346c93649b90155db4a38cf8afce7dc773725975e2ab5593e481c6b59ab7df516dcbd8bbdd8b9b805d900041ef18bbbc9014a45825e0b8bd53a83b9c0d"
+        "sig": "0632c7cf37daa87f9b165b60b024a0b74c6b17d10274a16d67dacdad12bbe9f035ed1e20b2e898dc85e454041ad8c3cf50943116e7f31c9d69595a0d8dcb2602"
       }
     ]
   },
@@ -5654,15 +5522,15 @@
         "url": "https://docs.ondo.finance/partner-docs/tokens",
         "publisher": "Ondo Finance",
         "kind": "issuer-page",
-        "checked": "2026-10-30"
+        "checked": "2026-12-15"
       }
     ],
-    "updated": "2026-10-30",
+    "updated": "2026-12-15",
     "attestations": [
       {
         "by": "IoMarkets",
         "key": "iomarkets-assetmap-2026-10",
-        "sig": "830c52b6f21794b07f80bde2cabd23dcd60844c0913e996fab955b92f4bea5c23571558bb3beaa3191a5a52a1212b653c4d81a6e4a42c0c897717ed7899f850c"
+        "sig": "d14374450cb2f96b0d75612a1ab9ef35d0bd62601b0b134547fc7a1e00f36ec4abbd7f98c2a365e6474fd08d9aa56ba755354220f4bfd249ed84ce11c98e9100"
       }
     ]
   },
@@ -5717,15 +5585,66 @@
         "url": "https://docs.ondo.finance/partner-docs/tokens",
         "publisher": "Ondo Finance",
         "kind": "issuer-page",
-        "checked": "2026-10-30"
+        "checked": "2026-12-15"
       }
     ],
-    "updated": "2026-10-30",
+    "updated": "2026-12-15",
     "attestations": [
       {
         "by": "IoMarkets",
         "key": "iomarkets-assetmap-2026-10",
-        "sig": "83c0c98478dfd8c85f032fd742019adadfa5bbeaa3b2a5d851fd33317937f89f6710e49ddf152aa6e48e70f9e77ab68bcef0c7d902c7eb23e432be8b042be602"
+        "sig": "c208706a81081097f0035bb60fc4d968707feebeca25daa49db6c8e83edf5170f8376ff8553b5a3fe146905af01857289cabf110fa7fd87778c43a939d41ef0c"
+      }
+    ]
+  },
+  {
+    "id": "ondo-stocks-sgovon",
+    "security": {
+      "name": "iShares 0-3 Month Treasury Bond ETF (Ondo Tokenized)",
+      "issuer": "Ondo Global Markets",
+      "kind": "tokenized-stock",
+      "ticker": "SGOVon",
+      "token": "SGOVon is fully backed by SGOV and tracks its total return: dividends are reinvested, so the shares behind each token (the issuer's multiplier) rise; not offered in the US.",
+      "underlying": {
+        "ticker": "SGOV",
+        "figi": "BBG00TZR7XN3",
+        "exchange": "XNYS"
+      }
+    },
+    "tokens": [
+      {
+        "chain": "bnb",
+        "address": "0xc008c5f579ec1450f20099c39f587547e27c7523",
+        "symbol": "SGOVon",
+        "source": 0
+      },
+      {
+        "chain": "ethereum",
+        "address": "0x8de5d49725550f7b318b2fa0f1b1f118e98e8d0f",
+        "symbol": "SGOVon",
+        "source": 0
+      },
+      {
+        "chain": "solana",
+        "address": "HjrN6ChZK2QRL6hMXayjGPLFvxhgjwKEy135VRjondo",
+        "symbol": "SGOVon",
+        "source": 0
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://docs.ondo.finance/partner-docs/tokens",
+        "publisher": "Ondo Finance",
+        "kind": "issuer-page",
+        "checked": "2026-12-15"
+      }
+    ],
+    "updated": "2026-12-15",
+    "attestations": [
+      {
+        "by": "IoMarkets",
+        "key": "iomarkets-assetmap-2026-10",
+        "sig": "f15a8faab203ce6bed9da12210190cf7f655e2083230a7f9692309ccdf6ad18371c56711dd08ab9c740f1b7d8ad112f443877763df7d6ea43c9d442e3cac8b08"
       }
     ]
   },
@@ -5768,15 +5687,15 @@
         "url": "https://docs.ondo.finance/partner-docs/tokens",
         "publisher": "Ondo Finance",
         "kind": "issuer-page",
-        "checked": "2026-10-30"
+        "checked": "2026-12-15"
       }
     ],
-    "updated": "2026-10-30",
+    "updated": "2026-12-15",
     "attestations": [
       {
         "by": "IoMarkets",
         "key": "iomarkets-assetmap-2026-10",
-        "sig": "2ff3d7de19395fdaeedae291f704adc923261d13f02a9775b0b1a3303d5fa8db2457d56f4be3607fc1df456aad5e69655948587ac42949b70667dda980677a00"
+        "sig": "d9e995ed3264b3056b5be3cba876830b026ad9aeaa9901459eeb600da5b744b1f0cb03a6f68d4b453ef6da7f7ef0bf169000d765001d0eaa97c050291ab03504"
       }
     ]
   },
@@ -5825,15 +5744,15 @@
         "url": "https://docs.ondo.finance/partner-docs/tokens",
         "publisher": "Ondo Finance",
         "kind": "issuer-page",
-        "checked": "2026-10-30"
+        "checked": "2026-12-15"
       }
     ],
-    "updated": "2026-10-30",
+    "updated": "2026-12-15",
     "attestations": [
       {
         "by": "IoMarkets",
         "key": "iomarkets-assetmap-2026-10",
-        "sig": "e77f263e88e9b772c9e820ecb3300d5671e69b534d5ce156c754615f2de4f5ff3cae6eae5b9697326c87f9d8552d4807a7f2795429649906a63f23e211cfd909"
+        "sig": "8428e568305a7ccd5a686e20685589e58b45c428d99705c0060f9e706be8569fad7a9800a1e3b4b7a87c6e7651164002c09c73fcacdb71161d78fe7db10b9f07"
       }
     ]
   },
@@ -5888,15 +5807,15 @@
         "url": "https://docs.ondo.finance/partner-docs/tokens",
         "publisher": "Ondo Finance",
         "kind": "issuer-page",
-        "checked": "2026-10-30"
+        "checked": "2026-12-15"
       }
     ],
-    "updated": "2026-10-30",
+    "updated": "2026-12-15",
     "attestations": [
       {
         "by": "IoMarkets",
         "key": "iomarkets-assetmap-2026-10",
-        "sig": "1ba90c5a21f78219667bacba34005f65798c0fd789565b14cd1b94c15852a7464aa90baba3db3840e17069a8210b8ca4ffcbd92afee059626c930463bcd40f0b"
+        "sig": "5421c1490c058f2a76be97c9a67fcdf6adbf1edeeb6ab6881fab2fc4c5f95226e39fcf633ce22bd7b5b0732c07d973d3ca0210c5ade572fb597fd217865a4603"
       }
     ]
   },
@@ -5938,15 +5857,15 @@
         "url": "https://docs.ondo.finance/partner-docs/tokens",
         "publisher": "Ondo Finance",
         "kind": "issuer-page",
-        "checked": "2026-10-30"
+        "checked": "2026-12-15"
       }
     ],
-    "updated": "2026-10-30",
+    "updated": "2026-12-15",
     "attestations": [
       {
         "by": "IoMarkets",
         "key": "iomarkets-assetmap-2026-10",
-        "sig": "3c8c177346f712af69349dbee709f9203b37c9f0851bf023775966b41c16ccc2f837a4d6cd6be8ed0437224f1ba7c33ea60d3ab524d339bc341310bdd40c530e"
+        "sig": "adcbf89ca9de3925fc77d46936ed871d5ab6918e860219b391f1b752ef1e53388529f7c74fa145b75f631eabda4ea21f61fa11ae5a755b56e7597e6211a04b0f"
       }
     ]
   },
@@ -5989,15 +5908,15 @@
         "url": "https://docs.ondo.finance/partner-docs/tokens",
         "publisher": "Ondo Finance",
         "kind": "issuer-page",
-        "checked": "2026-10-30"
+        "checked": "2026-12-15"
       }
     ],
-    "updated": "2026-10-30",
+    "updated": "2026-12-15",
     "attestations": [
       {
         "by": "IoMarkets",
         "key": "iomarkets-assetmap-2026-10",
-        "sig": "5b56d6ee8cc1f7e56f390f63f491bf32466ec2a76b8d482562ee824c83605b90daebc7fac518785a792936bf33fcb8cc5c26f632c66568dea3e12018a0a02301"
+        "sig": "3d3c0ab10ab06e22092e9554560a234a1bc32fdbfef8bc39fe787a9556ef7ce2e09ea78ebb400ceb7d6ffd11db6b7ae49a9435cff03fad78a5e933cac4898c00"
       }
     ]
   },
@@ -6052,15 +5971,15 @@
         "url": "https://docs.ondo.finance/partner-docs/tokens",
         "publisher": "Ondo Finance",
         "kind": "issuer-page",
-        "checked": "2026-10-30"
+        "checked": "2026-12-15"
       }
     ],
-    "updated": "2026-10-30",
+    "updated": "2026-12-15",
     "attestations": [
       {
         "by": "IoMarkets",
         "key": "iomarkets-assetmap-2026-10",
-        "sig": "58f37d89f98907b33fec986e8fe9b7a80555795957a1f531c48062567c6c0a8ba22e96a30e01a6704d9a857d7ab788b0a8b58f08b83811c0bee16bd0277ef608"
+        "sig": "cab648e345b5fc2c5fa07996589204f322d793d62ddfb1c972d30f085ade1921730df5964ee6c9bd70125ad6b46950a27ca776c31784166f46e3b38378386100"
       }
     ]
   },
@@ -6109,15 +6028,15 @@
         "url": "https://docs.ondo.finance/partner-docs/tokens",
         "publisher": "Ondo Finance",
         "kind": "issuer-page",
-        "checked": "2026-10-30"
+        "checked": "2026-12-15"
       }
     ],
-    "updated": "2026-10-30",
+    "updated": "2026-12-15",
     "attestations": [
       {
         "by": "IoMarkets",
         "key": "iomarkets-assetmap-2026-10",
-        "sig": "e0aa8d0117703338051ea051fe821d0ad2f61d362b264fbd3463d1563aee166a20649423f532deb57498c073d4e6e206a4bf573d3f471b5eb6716ad93c7bdb0c"
+        "sig": "ba1418b977b509b90d4e3fd8d226f330a4911d7bb2050c8b80ecad07f6da7fefda3db1bc7d8e6872a2fce8861a029bbb04eee44ace5daac844e5cd813bc38a0e"
       }
     ]
   },
@@ -6160,15 +6079,15 @@
         "url": "https://docs.ondo.finance/partner-docs/tokens",
         "publisher": "Ondo Finance",
         "kind": "issuer-page",
-        "checked": "2026-10-30"
+        "checked": "2026-12-15"
       }
     ],
-    "updated": "2026-10-30",
+    "updated": "2026-12-15",
     "attestations": [
       {
         "by": "IoMarkets",
         "key": "iomarkets-assetmap-2026-10",
-        "sig": "331a368763e64b0a8b82399243e1e81d147331d321b25b34526202e8ebf53c8ff83a9d235bb729ae2f435178581d3d700e4bd92d6125ed5d5fce3a577e5b7607"
+        "sig": "f51eec925b8e5519b35e2f8b25de7fe86737406c55e9748b365e9380acc990e5bd0a19b19a5365b446ce512a3f2c4264a9ea5a770d8db352e86dd4a435c1b801"
       }
     ]
   },
@@ -6217,15 +6136,15 @@
         "url": "https://docs.ondo.finance/partner-docs/tokens",
         "publisher": "Ondo Finance",
         "kind": "issuer-page",
-        "checked": "2026-10-30"
+        "checked": "2026-12-15"
       }
     ],
-    "updated": "2026-10-30",
+    "updated": "2026-12-15",
     "attestations": [
       {
         "by": "IoMarkets",
         "key": "iomarkets-assetmap-2026-10",
-        "sig": "5f61396243a0c7a2194c7d743dbdfecd05a3ccf9dc3ad01688154fb5fc813965a2e9ff13d2be2c5981e202560eb76bf8eb3e6aef231118c5c91383b871110e0e"
+        "sig": "87a3bd4759608ef07716f0d5245907f9ff7a6625ee11b394f009362a2d65ec14e4ee2d6e1291f515be9d6567bdd32b6a222a04c4e98f3962d9bc57fe571bf70d"
       }
     ]
   }

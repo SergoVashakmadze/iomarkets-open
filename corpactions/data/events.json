@@ -1,34 +1,5 @@
 [
   {
-    "id": "dividend-0001467373-2026-11-13",
-    "type": "dividend",
-    "company": {
-      "name": "Accenture plc",
-      "cik": "0001467373",
-      "ticker": "ACN",
-      "figi": "BBG000D9D830"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000037/q4fy26earnings8-kexhibit.htm",
-      "form": "8-K",
-      "accession": "0001467373-26-000037",
-      "filed": "2026-10-01",
-      "quote": "Accenture plc has declared another quarterly cash dividend of $1.71 per share for shareholders of record at the close of business on October 13, 2026.. This dividend, which is payable on November 13, 2026, represents a 5% increase over the quarterly dividend rate in fiscal 2026."
-    },
-    "dates": {
-      "announced": "2026-10-01",
-      "record": "2026-10-13",
-      "ex": "2026-10-13",
-      "pay": "2026-11-13"
-    },
-    "exDateRule": true,
-    "cash": {
-      "amount": "1.71",
-      "currency": "USD"
-    },
-    "frequency": "quarterly"
-  },
-  {
     "id": "dividend-0000001800-2026-11-16",
     "type": "dividend",
     "company": {
@@ -58,64 +29,6 @@
     "frequency": "quarterly"
   },
   {
-    "id": "dividend-0001067294-2026-11-12",
-    "type": "dividend",
-    "company": {
-      "name": "CRACKER BARREL OLD COUNTRY STORE, INC",
-      "cik": "0001067294",
-      "ticker": "CBRL",
-      "figi": "BBG000BF33K1"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1067294/000110465926109812/tm2625926d1_ex99-1.htm",
-      "form": "8-K",
-      "accession": "0001104659-26-109812",
-      "filed": "2026-09-23",
-      "quote": "The Company announced that its Board of Directors declared a quarterly dividend of $0.25 per share of the Company's common stock. The quarterly dividend is payable on November 12, 2026 to shareholders of record as of October 16, 2026."
-    },
-    "dates": {
-      "announced": "2026-09-23",
-      "record": "2026-10-16",
-      "ex": "2026-10-16",
-      "pay": "2026-11-12"
-    },
-    "exDateRule": true,
-    "cash": {
-      "amount": "0.25",
-      "currency": "USD"
-    },
-    "frequency": "quarterly"
-  },
-  {
-    "id": "dividend-0001644378-2026-11-12",
-    "type": "dividend",
-    "company": {
-      "name": "RMR GROUP INC.",
-      "cik": "0001644378",
-      "ticker": "RMR",
-      "figi": "BBG00B6V7CJ6"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1644378/000164437826000025/rmr_9302026x8-kxexhibit9.htm",
-      "form": "8-K",
-      "accession": "0001644378-26-000025",
-      "filed": "2026-11-12",
-      "quote": "Dividend RMR has declared a quarterly dividend on its Class A Common Stock and Class B-1 Common Stock of $0.45 per share to shareholders of record as of the close of business on October 19, 2026. This dividend will be paid on or about November 12, 2026."
-    },
-    "dates": {
-      "announced": "2026-11-12",
-      "record": "2026-10-19",
-      "ex": "2026-10-19",
-      "pay": "2026-11-12"
-    },
-    "exDateRule": true,
-    "cash": {
-      "amount": "0.45",
-      "currency": "USD"
-    },
-    "frequency": "quarterly"
-  },
-  {
     "id": "dividend-0000080424-2026-11-16",
     "type": "dividend",
     "company": {
@@ -140,35 +53,6 @@
     "exDateRule": true,
     "cash": {
       "amount": "1.0885",
-      "currency": "USD"
-    },
-    "frequency": "quarterly"
-  },
-  {
-    "id": "dividend-0000811596-2026-11-13",
-    "type": "dividend",
-    "company": {
-      "name": "KAISER ALUMINUM CORP",
-      "cik": "0000811596",
-      "ticker": "KALU",
-      "figi": "BBG000PKZDX4"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/811596/000119312526420533/kalu-ex99_1.htm",
-      "form": "8-K",
-      "accession": "0001193125-26-420533",
-      "filed": "2026-10-13",
-      "quote": "EX-99.1 Exhibit 99.1 FOR IMMEDIATE RELEASE Kaiser Aluminum Corporation Announces Quarterly Dividend Payment FRANKLIN, Tenn., October 13, 2026 - Kaiser Aluminum Corporation (NASDAQ:KALU) today announced that its Board of Directors has declared a quarterly cash dividend of $0.77 per share. The dividend will be payable on November 13, 2026 to stockholders of record as of the close of business on October 23, 2026."
-    },
-    "dates": {
-      "announced": "2026-10-13",
-      "record": "2026-10-23",
-      "ex": "2026-10-23",
-      "pay": "2026-11-13"
-    },
-    "exDateRule": true,
-    "cash": {
-      "amount": "0.77",
       "currency": "USD"
     },
     "frequency": "quarterly"
@@ -260,209 +144,6 @@
     "frequency": "quarterly"
   },
   {
-    "id": "dividend-0000022444-2026-11-11",
-    "type": "dividend",
-    "company": {
-      "name": "COMMERCIAL METALS Co",
-      "cik": "0000022444",
-      "ticker": "CMC",
-      "figi": "BBG000BFSND8"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/22444/000002244426000053/cmc-8312026xearningsreleas.htm",
-      "form": "8-K",
-      "accession": "0000022444-26-000053",
-      "filed": "2026-10-15",
-      "quote": "On October 13, 2026, the board of directors declared a quarterly dividend of $0.20 per share of CMC common stock payable to stockholders of record on October 28, 2026. The dividend, to be paid on November 11, 2026, will mark the 248 th consecutive quarterly payment by the Company."
-    },
-    "dates": {
-      "announced": "2026-10-15",
-      "record": "2026-10-28",
-      "ex": "2026-10-28",
-      "pay": "2026-11-11"
-    },
-    "exDateRule": true,
-    "cash": {
-      "amount": "0.20",
-      "currency": "USD"
-    },
-    "frequency": "quarterly"
-  },
-  {
-    "id": "dividend-0001979330-2026-11-12",
-    "type": "dividend",
-    "company": {
-      "name": "NB Bancorp, Inc.",
-      "cik": "0001979330",
-      "ticker": "NBBK",
-      "figi": "BBG01KS1NK29"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1979330/000110465926116250/nbbk-ex99d1.htm",
-      "form": "8-K",
-      "accession": "0001104659-26-116250",
-      "filed": "2026-10-15",
-      "quote": "Declaration of Dividend The Board of Directors declared a quarterly cash dividend of $0.07 per share, payable on November 12, 2026, to shareholders of record as of October 29, 2026."
-    },
-    "dates": {
-      "announced": "2026-10-15",
-      "record": "2026-10-29",
-      "ex": "2026-10-29",
-      "pay": "2026-11-12"
-    },
-    "exDateRule": true,
-    "cash": {
-      "amount": "0.07",
-      "currency": "USD"
-    },
-    "frequency": "quarterly"
-  },
-  {
-    "id": "dividend-0000016918-2026-11-13",
-    "type": "dividend",
-    "company": {
-      "name": "CONSTELLATION BRANDS, INC.",
-      "cik": "0000016918",
-      "ticker": "STZ",
-      "figi": "BBG000J1QLT0"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/16918/000001691826000039/stzex991_83120268kearnings.htm",
-      "form": "8-K",
-      "accession": "0000016918-26-000039",
-      "filed": "2026-10-06",
-      "quote": "Free cash flow: $1.6 - $1.7 billion QUARTERLY DIVIDEND On October 6, 2026, Constellation's board of directors declared a quarterly cash dividend of $1.03 per share of Class A Common Stock payable on November 13, 2026, to stockholders of record as of the close of business on October 30, 2026. † A copy of this release, including the attachments and other financial information that may be discussed during the call, will be available on our investor relations website, ir.cbrands.com , prior to the call."
-    },
-    "dates": {
-      "announced": "2026-10-06",
-      "record": "2026-10-30",
-      "ex": "2026-10-30",
-      "pay": "2026-11-13"
-    },
-    "exDateRule": true,
-    "cash": {
-      "amount": "1.03",
-      "currency": "USD"
-    },
-    "frequency": "quarterly"
-  },
-  {
-    "id": "dividend-0000751364-2026-11-13",
-    "type": "dividend",
-    "company": {
-      "name": "NNN REIT, INC.",
-      "cik": "0000751364",
-      "ticker": "NNN",
-      "figi": "BBG000CLP0Y4"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/751364/000075136426000002/nnn-ex99_1.htm",
-      "form": "8-K",
-      "accession": "0000751364-26-000002",
-      "filed": "2026-11-04",
-      "quote": "DIVIDEND As previously announced on October 15, 2026, the Company's Board of Directors declared a quarterly dividend of $0.62 per share payable on November 13, 2026, to shareholders of record as of October 30, 2026."
-    },
-    "dates": {
-      "announced": "2026-11-04",
-      "record": "2026-10-30",
-      "ex": "2026-10-30",
-      "pay": "2026-11-13"
-    },
-    "exDateRule": true,
-    "cash": {
-      "amount": "0.62",
-      "currency": "USD"
-    },
-    "frequency": "quarterly"
-  },
-  {
-    "id": "dividend-0000899715-2026-11-13",
-    "type": "dividend",
-    "company": {
-      "name": "TANGER INC.",
-      "cik": "0000899715",
-      "ticker": "SKT",
-      "figi": "BBG000D2JB50"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/899715/000162828026070124/skt8kex991september302026.htm",
-      "form": "8-K",
-      "accession": "0001628280-26-070124",
-      "filed": "2026-11-04",
-      "quote": "Dividend In October 2026, the Company's Board of Directors authorized a quarterly cash dividend of $0.3125 per share, payable on November 13, 2026 to holders of record on October 30, 2026, an increase of 7% compared to the October 2025 quarterly dividend of $0.2925."
-    },
-    "dates": {
-      "announced": "2026-11-04",
-      "record": "2026-10-30",
-      "ex": "2026-10-30",
-      "pay": "2026-11-13"
-    },
-    "exDateRule": true,
-    "cash": {
-      "amount": "0.3125",
-      "currency": "USD"
-    },
-    "frequency": "quarterly"
-  },
-  {
-    "id": "dividend-0000909832-2026-11-13",
-    "type": "dividend",
-    "company": {
-      "name": "COSTCO WHOLESALE CORP",
-      "cik": "0000909832",
-      "ticker": "COST",
-      "figi": "BBG000F6H8W8"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000096/costex9918-k101426.htm",
-      "form": "8-K",
-      "accession": "0000909832-26-000096",
-      "filed": "2026-10-14",
-      "quote": "Document Exhibit 99.1 Press Release COSTCO WHOLESALE CORPORATION ANNOUNCES QUARTERLY CASH DIVIDEND ISSAQUAH, Wash., October 14, 2026 - Costco Wholesale Corporation (\"Costco\" or the \"Company\") (Nasdaq: COST) today announced that its Board of Directors has declared a quarterly cash dividend on Costco common stock of $1.47 per share. The quarterly dividend is payable November 13, 2026, to shareholders of record at the close of business on October 30, 2026."
-    },
-    "dates": {
-      "announced": "2026-10-14",
-      "record": "2026-10-30",
-      "ex": "2026-10-30",
-      "pay": "2026-11-13"
-    },
-    "exDateRule": true,
-    "cash": {
-      "amount": "1.47",
-      "currency": "USD"
-    },
-    "frequency": "quarterly"
-  },
-  {
-    "id": "dividend-0000917251-2026-11-13",
-    "type": "dividend",
-    "company": {
-      "name": "AGREE REALTY CORP",
-      "cik": "0000917251",
-      "ticker": "ADC",
-      "figi": "BBG000BC9DK0"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/917251/000091725126000075/adc20260930-ex991.htm",
-      "form": "8-K",
-      "accession": "0000917251-26-000075",
-      "filed": "2026-10-20",
-      "quote": "Subsequent to quarter end, the Company declared an increased monthly cash dividend of $0.271 per common share for October 2026. The October monthly dividend reflects an annualized dividend amount of $3.252 per common share, representing a 3.4% increase over the annualized dividend amount of $3.144 per common share from October 2025. The October dividend is payable on November 13, 2026 to stockholders of record at the close of business on October 30, 2026."
-    },
-    "dates": {
-      "announced": "2026-10-20",
-      "record": "2026-10-30",
-      "ex": "2026-10-30",
-      "pay": "2026-11-13"
-    },
-    "exDateRule": true,
-    "cash": {
-      "amount": "0.271",
-      "currency": "USD"
-    },
-    "frequency": "monthly"
-  },
-  {
     "id": "dividend-0001045450-2026-11-16",
     "type": "dividend",
     "company": {
@@ -550,35 +231,6 @@
     "frequency": "monthly"
   },
   {
-    "id": "dividend-0001499422-2026-11-12",
-    "type": "dividend",
-    "company": {
-      "name": "RBB Bancorp",
-      "cik": "0001499422",
-      "ticker": "RBB",
-      "figi": "BBG002537TC9"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1499422/000162828026066329/rbb-20261019.htm",
-      "form": "8-K",
-      "accession": "0001628280-26-066329",
-      "filed": "2026-10-19",
-      "quote": "On October 19, 2026, RBB Bancorp announced that its Board of Directors declared a cash dividend of $0.16 per share of its common stock, payable on November 12, 2026, to common shareholders of record as of October 30, 2026."
-    },
-    "dates": {
-      "announced": "2026-10-19",
-      "record": "2026-10-30",
-      "ex": "2026-10-30",
-      "pay": "2026-11-12"
-    },
-    "exDateRule": true,
-    "cash": {
-      "amount": "0.16",
-      "currency": "USD"
-    },
-    "frequency": "other"
-  },
-  {
     "id": "dividend-0001614806-2026-11-30",
     "type": "dividend",
     "company": {
@@ -606,93 +258,6 @@
       "currency": "USD"
     },
     "frequency": "other"
-  },
-  {
-    "id": "dividend-0001733998-2026-11-13",
-    "type": "dividend",
-    "company": {
-      "name": "Northwest Natural Holding Co",
-      "cik": "0001733998",
-      "ticker": "NWN",
-      "figi": "BBG00KXKRKY3"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1733998/000173399826000151/a2026q3ex991pressreleasedo.htm",
-      "form": "8-K",
-      "accession": "0001733998-26-000151",
-      "filed": "2026-11-05",
-      "quote": "DIVIDEND DECLARED The board of direc tors of NW Natural Holdings declared a quarterly dividend of $0.50 per share on the Company's common stock. The dividend is payable on Nov. 13, 2026 to shareholders of record on Oct. 30, 2026."
-    },
-    "dates": {
-      "announced": "2026-11-05",
-      "record": "2026-10-30",
-      "ex": "2026-10-30",
-      "pay": "2026-11-13"
-    },
-    "exDateRule": true,
-    "cash": {
-      "amount": "0.50",
-      "currency": "USD"
-    },
-    "frequency": "quarterly"
-  },
-  {
-    "id": "dividend-0000726958-2026-11-13",
-    "type": "dividend",
-    "company": {
-      "name": "CASEYS GENERAL STORES INC",
-      "cik": "0000726958",
-      "ticker": "CASY",
-      "figi": "BBG000BF0672"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/726958/000072695826000084/q1fy2027earningspressrelea.htm",
-      "form": "8-K",
-      "accession": "0000726958-26-000084",
-      "filed": "2026-09-08",
-      "quote": "Dividend At its September meeting, the Board of Directors approved a quarterly dividend of $0.65 per share. The dividend is payable November 13, 2026, to shareholders of record on November 1, 2026."
-    },
-    "dates": {
-      "announced": "2026-09-08",
-      "record": "2026-11-01",
-      "ex": "2026-11-01",
-      "pay": "2026-11-13"
-    },
-    "exDateRule": true,
-    "cash": {
-      "amount": "0.65",
-      "currency": "USD"
-    },
-    "frequency": "quarterly"
-  },
-  {
-    "id": "dividend-0000311094-2026-11-13",
-    "type": "dividend",
-    "company": {
-      "name": "WESTAMERICA BANCORPORATION",
-      "cik": "0000311094",
-      "ticker": "WABC",
-      "figi": "BBG000DD3KP1"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/311094/000117184326006773/exh_991.htm",
-      "form": "8-K",
-      "accession": "0001171843-26-006773",
-      "filed": "2026-10-22",
-      "quote": "EdgarFiling EXHIBIT 99.1 Westamerica Bancorporation Declares Quarterly Cash Dividend SAN RAFAEL, Calif., Oct. 22, 2026 (GLOBE NEWSWIRE) -- The Board of Directors of Westamerica Bancorporation (NASDAQ: WABC) today declared a quarterly cash dividend of $0.48 per share on common stock outstanding to shareholders of record at the close of business November 2, 2026. The dividend is payable November 13, 2026."
-    },
-    "dates": {
-      "announced": "2026-10-22",
-      "record": "2026-11-02",
-      "ex": "2026-11-02",
-      "pay": "2026-11-13"
-    },
-    "exDateRule": true,
-    "cash": {
-      "amount": "0.48",
-      "currency": "USD"
-    },
-    "frequency": "quarterly"
   },
   {
     "id": "dividend-0000318300-2026-11-16",
@@ -811,93 +376,6 @@
     "frequency": "quarterly"
   },
   {
-    "id": "dividend-0000810958-2026-11-13",
-    "type": "dividend",
-    "company": {
-      "name": "CITIZENS & NORTHERN CORP",
-      "cik": "0000810958",
-      "ticker": "CZNC",
-      "figi": "BBG000BRW8B2"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/810958/000110465926118158/cznc-ex99.htm",
-      "form": "8-K",
-      "accession": "0001104659-26-118158",
-      "filed": "2026-10-22",
-      "quote": "This dividend increase reflects our ongoing commitment to creating value for our shareholders.\" Dividend Declared On October 22, 2026, C&N's Board of Directors declared a regular quarterly cash dividend of $0.30 per share payable November 13, 2026, to shareholders of record as of November 2, 2026."
-    },
-    "dates": {
-      "announced": "2026-10-22",
-      "record": "2026-11-02",
-      "ex": "2026-11-02",
-      "pay": "2026-11-13"
-    },
-    "exDateRule": true,
-    "cash": {
-      "amount": "0.30",
-      "currency": "USD"
-    },
-    "frequency": "quarterly"
-  },
-  {
-    "id": "dividend-0000879635-2026-11-13",
-    "type": "dividend",
-    "company": {
-      "name": "MID PENN BANCORP INC",
-      "cik": "0000879635",
-      "ticker": "MPB",
-      "figi": "BBG000BB7F65"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/879635/000087963526000058/mpb-20261021.htm",
-      "form": "8-K",
-      "accession": "0000879635-26-000058",
-      "filed": "2026-10-21",
-      "quote": "ITEM 8.01 OTHER EVENTS Dividend Declaration On October 21, 2026, the Corporation announced that its Board of Directors declared a quarterly cash dividend of $0.23 per common share payable on November 13, 2026 to shareholders of record as of November 2, 2026."
-    },
-    "dates": {
-      "announced": "2026-10-21",
-      "record": "2026-11-02",
-      "ex": "2026-11-02",
-      "pay": "2026-11-13"
-    },
-    "exDateRule": true,
-    "cash": {
-      "amount": "0.23",
-      "currency": "USD"
-    },
-    "frequency": "quarterly"
-  },
-  {
-    "id": "dividend-0000880641-2026-11-13",
-    "type": "dividend",
-    "company": {
-      "name": "EAGLE FINANCIAL SERVICES INC",
-      "cik": "0000880641",
-      "ticker": "EFSI",
-      "figi": "BBG000FC4FJ8"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/880641/000088064126000026/efsi-20261022.htm",
-      "form": "8-K",
-      "accession": "0000880641-26-000026",
-      "filed": "2026-10-22",
-      "quote": "On October 22, 2026, the Company issued a press release announcing that its Board of Directors declared a quarterly dividend of $0.31 per share of common stock. The dividend is payable on November 13, 2026 to common shareholders of record as of November 2, 2026."
-    },
-    "dates": {
-      "announced": "2026-10-22",
-      "record": "2026-11-02",
-      "ex": "2026-11-02",
-      "pay": "2026-11-13"
-    },
-    "exDateRule": true,
-    "cash": {
-      "amount": "0.31",
-      "currency": "USD"
-    },
-    "frequency": "quarterly"
-  },
-  {
     "id": "dividend-0001013871-2026-11-16",
     "type": "dividend",
     "company": {
@@ -956,64 +434,6 @@
     "frequency": "quarterly"
   },
   {
-    "id": "dividend-0001311370-2026-11-13",
-    "type": "dividend",
-    "company": {
-      "name": "Lazard, Inc.",
-      "cik": "0001311370",
-      "ticker": "LAZ",
-      "figi": "BBG000BT4C39"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1311370/000162828026066781/laz2026q3pr.htm",
-      "form": "8-K",
-      "accession": "0001628280-26-066781",
-      "filed": "2026-10-22",
-      "quote": "On October 21, 2026, Lazard declared a quarterly dividend of $0.50 per share on its outstanding common stock. The dividend is payable on November 13, 2026, to stockholders of record on November 2, 2026."
-    },
-    "dates": {
-      "announced": "2026-10-22",
-      "record": "2026-11-02",
-      "ex": "2026-11-02",
-      "pay": "2026-11-13"
-    },
-    "exDateRule": true,
-    "cash": {
-      "amount": "0.50",
-      "currency": "USD"
-    },
-    "frequency": "quarterly"
-  },
-  {
-    "id": "dividend-0001436425-2026-11-13",
-    "type": "dividend",
-    "company": {
-      "name": "HOME BANCORP, INC.",
-      "cik": "0001436425",
-      "ticker": "HBCP",
-      "figi": "BBG000J31X35"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1436425/000162828026066322/a2026q3earningsrelease.htm",
-      "form": "8-K",
-      "accession": "0001628280-26-066322",
-      "filed": "2026-10-19",
-      "quote": "Dividend and Share Repurchases The Company announces that its Board of Directors declared a quarterly cash dividend on shares of its common stock of $0.32 per share payable on November 13, 2026, to shareholders of record as of November 2, 2026."
-    },
-    "dates": {
-      "announced": "2026-10-19",
-      "record": "2026-11-02",
-      "ex": "2026-11-02",
-      "pay": "2026-11-13"
-    },
-    "exDateRule": true,
-    "cash": {
-      "amount": "0.32",
-      "currency": "USD"
-    },
-    "frequency": "quarterly"
-  },
-  {
     "id": "dividend-0001500375-2026-11-16",
     "type": "dividend",
     "company": {
@@ -1067,64 +487,6 @@
     "exDateRule": true,
     "cash": {
       "amount": "0.2975",
-      "currency": "USD"
-    },
-    "frequency": "other"
-  },
-  {
-    "id": "dividend-0000034782-2026-11-13",
-    "type": "dividend",
-    "company": {
-      "name": "1ST SOURCE CORP",
-      "cik": "0000034782",
-      "ticker": "SRCE",
-      "figi": "BBG000BTH4T5"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/34782/000003478226000054/ex09302026991pressrelease1.htm",
-      "form": "8-K",
-      "accession": "0000034782-26-000054",
-      "filed": "2026-10-22",
-      "quote": "At its October 2026 meeting, the Board of Directors approved a cash dividend of $0.45 per common share, up five cents or 12.50% from the cash dividend declared a year ago. The cash dividend is payable to shareholders of record on November 3, 2026, and will be paid on November 13, 2026."
-    },
-    "dates": {
-      "announced": "2026-10-22",
-      "record": "2026-11-03",
-      "ex": "2026-11-03",
-      "pay": "2026-11-13"
-    },
-    "exDateRule": true,
-    "cash": {
-      "amount": "0.45",
-      "currency": "USD"
-    },
-    "frequency": "other"
-  },
-  {
-    "id": "dividend-0000860413-2026-11-13",
-    "type": "dividend",
-    "company": {
-      "name": "FIRST INTERSTATE BANCSYSTEM INC",
-      "cik": "0000860413",
-      "ticker": "FIBK",
-      "figi": "BBG000BMSC38"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/860413/000086041326000097/fibk-20261022.htm",
-      "form": "8-K",
-      "accession": "0000860413-26-000097",
-      "filed": "2026-10-22",
-      "quote": "On October 22, 2026 , the Company also announced that the Board of Directors of the Company declared, on October 21, 2026, a dividend of $0.47 per share, that is payable November 13, 2026 to shareholders of record of the Company as of November 3, 2026."
-    },
-    "dates": {
-      "announced": "2026-10-22",
-      "record": "2026-11-03",
-      "ex": "2026-11-03",
-      "pay": "2026-11-13"
-    },
-    "exDateRule": true,
-    "cash": {
-      "amount": "0.47",
       "currency": "USD"
     },
     "frequency": "other"
@@ -1212,35 +574,6 @@
     "exDateRule": true,
     "cash": {
       "amount": "0.33",
-      "currency": "USD"
-    },
-    "frequency": "quarterly"
-  },
-  {
-    "id": "dividend-0001392326-2026-11-12",
-    "type": "dividend",
-    "company": {
-      "name": "Capital Clean Energy Carriers Corp.",
-      "cik": "0001392326",
-      "ticker": "CCEC",
-      "figi": "BBG000PR2ZP5"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1392326/000119312526453518/d182391dex99i.htm",
-      "form": "6-K",
-      "accession": "0001193125-26-453518",
-      "filed": "2026-11-09",
-      "quote": "Quarterly Dividend Distribution On October 22, 2026, the Board of Directors of the Company declared a cash dividend of $0.15 per share for the third quarter of 2026 payable on November 12, 2026, to shareholders of record on November 3, 2026."
-    },
-    "dates": {
-      "announced": "2026-11-09",
-      "record": "2026-11-03",
-      "ex": "2026-11-03",
-      "pay": "2026-11-12"
-    },
-    "exDateRule": true,
-    "cash": {
-      "amount": "0.15",
       "currency": "USD"
     },
     "frequency": "quarterly"
@@ -1362,35 +695,6 @@
     "frequency": "quarterly"
   },
   {
-    "id": "dividend-0001747068-2026-11-13",
-    "type": "dividend",
-    "company": {
-      "name": "MetroCity Bankshares, Inc.",
-      "cik": "0001747068",
-      "ticker": "MCBS",
-      "figi": "BBG0088BL014"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1747068/000110465926117824/mcbs-ex99d1.htm",
-      "form": "8-K",
-      "accession": "0001104659-26-117824",
-      "filed": "2026-10-21",
-      "quote": "Exhibit 99.1 FOR IMMEDIATE RELEASE MetroCity Bankshares, Inc. Declares Quarterly Cash Dividend ATLANTA, GA., October 21, 2026 (PR Newswire) - MetroCity Bankshares, Inc. (the \"Company\") (NASDAQ: MCBS) announced today that its board of directors declared a quarterly cash dividend of $0.31 per share on its common stock. The cash dividend is payable on November 13, 2026 to shareholders of record as of November 4, 2026."
-    },
-    "dates": {
-      "announced": "2026-10-21",
-      "record": "2026-11-04",
-      "ex": "2026-11-04",
-      "pay": "2026-11-13"
-    },
-    "exDateRule": true,
-    "cash": {
-      "amount": "0.31",
-      "currency": "USD"
-    },
-    "frequency": "quarterly"
-  },
-  {
     "id": "dividend-0000003453-2026-12-03",
     "type": "dividend",
     "company": {
@@ -1502,64 +806,6 @@
     "exDateRule": true,
     "cash": {
       "amount": "0.13",
-      "currency": "USD"
-    },
-    "frequency": "quarterly"
-  },
-  {
-    "id": "dividend-0000946673-2026-11-13",
-    "type": "dividend",
-    "company": {
-      "name": "BANNER CORP",
-      "cik": "0000946673",
-      "ticker": "BANR",
-      "figi": "BBG000MVZH28"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/946673/000094667326000196/banr-20261021.htm",
-      "form": "8-K",
-      "accession": "0000946673-26-000196",
-      "filed": "2026-10-21",
-      "quote": "On October 21, 2026, Banner Corporation announced its Board of Directors declared a regular quarterly cash dividend on Banner Corporation c ommon stock of $0.52 per share, payable on November 13, 2026 to stockholders of record as of the close of business on November 5, 2026."
-    },
-    "dates": {
-      "announced": "2026-10-21",
-      "record": "2026-11-05",
-      "ex": "2026-11-05",
-      "pay": "2026-11-13"
-    },
-    "exDateRule": true,
-    "cash": {
-      "amount": "0.52",
-      "currency": "USD"
-    },
-    "frequency": "quarterly"
-  },
-  {
-    "id": "dividend-0001403475-2026-11-12",
-    "type": "dividend",
-    "company": {
-      "name": "Bank of Marin Bancorp",
-      "cik": "0001403475",
-      "ticker": "BMRC",
-      "figi": "BBG000C3N539"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1403475/000140347526000043/earningsrelease-ex991q32026.htm",
-      "form": "8-K",
-      "accession": "0001403475-26-000043",
-      "filed": "2026-10-26",
-      "quote": "The Board of Directors declared a cash dividend of $0.25 per share on October 22, 2026, which was the 86th consecutive quarterly dividend declared by Bancorp. The dividend is payable on November 12, 2026 to shareholders of record at the close of business on November 5, 2026."
-    },
-    "dates": {
-      "announced": "2026-10-26",
-      "record": "2026-11-05",
-      "ex": "2026-11-05",
-      "pay": "2026-11-12"
-    },
-    "exDateRule": true,
-    "cash": {
-      "amount": "0.25",
       "currency": "USD"
     },
     "frequency": "quarterly"
@@ -1739,64 +985,6 @@
     "frequency": "quarterly"
   },
   {
-    "id": "dividend-0000764038-2026-11-13",
-    "type": "dividend",
-    "company": {
-      "name": "SouthState Bank Corp",
-      "cik": "0000764038",
-      "ticker": "SSB",
-      "figi": "BBG000BNPYN9"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/764038/000119312526427824/ssb-20261021.htm",
-      "form": "8-K",
-      "accession": "0001193125-26-427824",
-      "filed": "2026-10-21",
-      "quote": "Fourth Quarter 2026 Shareholder Dividend The Board of Directors of the Company declared a quarterly cash dividend on its common stock of $0.66 per share, payable on November 13, 2026 to shareholders of record as of November 6, 2026."
-    },
-    "dates": {
-      "announced": "2026-10-21",
-      "record": "2026-11-06",
-      "ex": "2026-11-06",
-      "pay": "2026-11-13"
-    },
-    "exDateRule": true,
-    "cash": {
-      "amount": "0.66",
-      "currency": "USD"
-    },
-    "frequency": "quarterly"
-  },
-  {
-    "id": "dividend-0000764038-2026-11-13-special",
-    "type": "dividend",
-    "company": {
-      "name": "SouthState Bank Corp",
-      "cik": "0000764038",
-      "ticker": "SSB",
-      "figi": "BBG000BNPYN9"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/764038/000119312526427824/ssb-ex99_1.htm",
-      "form": "8-K",
-      "accession": "0001193125-26-427824",
-      "filed": "2026-10-21",
-      "quote": "The Board of Directors of the Company declared a quarterly cash dividend on its common stock of $0.66 per share, payable on November 13, 2026 to shareholders of record as of November 6, 2026 ∗ Annualized percentages  Preliminary Financial Performance Three Months Ended Nine Months Ended (Dollars in thousands, except per share data) Sep. 30, Jun. 30, Mar. 31, Dec. 31, Sep. 30, Sep. 30, Sep. 30, INCOME STATEMENT 2026 2026 2026 2025 2025 2026 2025 Interest Income Loans, including fees (1) $ 772,100 $ 744,652 $ 721,571 $ 748,106 $ 782,382 $ 2,238,322 $ 2,253,471 Investment and trading..."
-    },
-    "dates": {
-      "announced": "2026-10-21",
-      "record": "2026-11-06",
-      "ex": "2026-11-06",
-      "pay": "2026-11-13"
-    },
-    "exDateRule": true,
-    "cash": {
-      "amount": "0.66",
-      "currency": "USD"
-    },
-    "frequency": "special"
-  },
-  {
     "id": "dividend-0001005229-2026-11-16",
     "type": "dividend",
     "company": {
@@ -1826,35 +1014,6 @@
     "frequency": "quarterly"
   },
   {
-    "id": "dividend-0001005817-2026-11-13",
-    "type": "dividend",
-    "company": {
-      "name": "TOMPKINS FINANCIAL CORP",
-      "cik": "0001005817",
-      "ticker": "TMP",
-      "figi": "BBG000F61H73"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1005817/000100581726000139/q4div2026pressrelease.htm",
-      "form": "8-K",
-      "accession": "0001005817-26-000139",
-      "filed": "2026-10-23",
-      "quote": "Romaine, President & CEO Matthew Tomazin, Executive VP & CFO Tompkins Financial Corporation (888) 503-5753 For Immediate Release Friday, October 23, 2026 Tompkins Financial Corporation Reports Increased Cash Dividend ITHACA, NY - Tompkins Financial Corporation (NYSE American: TMP) Tompkins Financial Corporation announced today that its Board of Directors approved payment of a regular quarterly cash dividend of $0.74 per share, payable on November 13, 2026, to common shareholders of record on November 6, 2026."
-    },
-    "dates": {
-      "announced": "2026-10-23",
-      "record": "2026-11-06",
-      "ex": "2026-11-06",
-      "pay": "2026-11-13"
-    },
-    "exDateRule": true,
-    "cash": {
-      "amount": "0.74",
-      "currency": "USD"
-    },
-    "frequency": "quarterly"
-  },
-  {
     "id": "dividend-0001023128-2026-11-20",
     "type": "dividend",
     "company": {
@@ -1879,35 +1038,6 @@
     "exDateRule": true,
     "cash": {
       "amount": "0.75",
-      "currency": "USD"
-    },
-    "frequency": "other"
-  },
-  {
-    "id": "dividend-0001056288-2026-11-13",
-    "type": "dividend",
-    "company": {
-      "name": "FEDERATED HERMES, INC.",
-      "cik": "0001056288",
-      "ticker": "FHI",
-      "figi": "BBG000BP0929"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1056288/000105628826000028/a991-2026q3earningspressre.htm",
-      "form": "8-K",
-      "accession": "0001056288-26-000028",
-      "filed": "2026-10-29",
-      "quote": "\"We also continued to see demand for our alternative strategies, including our MDT Market Neutral offerings, with alternative/private markets fund assets reaching record highs.\" Federated Hermes' board of directors declared a dividend of $0.38 per share. The dividend is payable on Nov. 13, 2026 to shareholders of record as of Nov. 6, 2026."
-    },
-    "dates": {
-      "announced": "2026-10-29",
-      "record": "2026-11-06",
-      "ex": "2026-11-06",
-      "pay": "2026-11-13"
-    },
-    "exDateRule": true,
-    "cash": {
-      "amount": "0.38",
       "currency": "USD"
     },
     "frequency": "other"
@@ -4293,31 +3423,6 @@
     }
   },
   {
-    "id": "reverse-split-0001157075-2026-11-12",
-    "type": "reverse-split",
-    "company": {
-      "name": "PharmaCyte Biotech, Inc.",
-      "cik": "0001157075",
-      "ticker": "PMCB",
-      "figi": "BBG000BBVY94"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1157075/000168316826008705/pharmacyte_ex9901.htm",
-      "form": "8-K",
-      "accession": "0001683168-26-008705",
-      "filed": "2026-11-13",
-      "quote": "Exhibit 99.1 PharmaCyte Biotech, Inc. Announces Reverse Stock Split PharmaCyte's common stock is expected to begin trading on a post-split adjusted basis on November 13, 2026 LAS VEGAS--(BUSINESS WIRE)-November 11, 2026-PharmaCyte Biotech, Inc. (Nasdaq:PMCB) (\"PharmaCyte\" or the \"Company\"), today announced that the board of directors of the Company approved a 1-for-19 reverse stock split (the \"Reverse Split\") of the Company's common stock. The Reverse Split was approved by the stockholders at the Company's annual meeting of the stockholders held on March 30, 2026. The Reverse Split will..."
-    },
-    "dates": {
-      "announced": "2026-11-13",
-      "effective": "2026-11-12"
-    },
-    "ratio": {
-      "new": 1,
-      "old": 19
-    }
-  },
-  {
     "id": "reverse-split-0001818274-2026-11-12",
     "type": "reverse-split",
     "company": {
@@ -5532,81 +4637,6 @@
       "currency": "USD"
     },
     "frequency": "quarterly"
-  },
-  {
-    "id": "reverse-split-0001474167-2026-11-13",
-    "type": "reverse-split",
-    "company": {
-      "name": "Cosmos Health Inc.",
-      "cik": "0001474167",
-      "ticker": "COSM",
-      "figi": "BBG000QXZGP7"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1474167/000147793226006823/cosm_8k.htm",
-      "form": "8-K/A",
-      "accession": "0001477932-26-006823",
-      "filed": "2026-11-10",
-      "quote": "On October 27, 2026, the Board of Directors approved a stock split ratio of 1-for-20 (the \"Reverse Stock Split\") and maintained the Company's authorized shares of common stock at 1,500,000,000 and its Preferred Stock at 300,000,000 shares, effective November 13, 2026. On November 9, 2026, the Company filed a Certificate of Amendment to the Company's Articles of Incorporation with the Secretary of Nevada to effect the Reverse Stock Split (the \"Amendment\"), which is to become effective at 4 pm, Local Time, on November 12, 2026. The forgoing description of the Amendment is qualified in its..."
-    },
-    "dates": {
-      "announced": "2026-11-10",
-      "effective": "2026-11-13"
-    },
-    "ratio": {
-      "new": 1,
-      "old": 20
-    }
-  },
-  {
-    "id": "reverse-split-0001479419-2026-11-13",
-    "type": "reverse-split",
-    "company": {
-      "name": "KALA BIO, Inc.",
-      "cik": "0001479419",
-      "ticker": "KALA",
-      "figi": "BBG001J2MVT8"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1479419/000182912626012313/kalabio_8k.htm",
-      "form": "8-K",
-      "accession": "0001829126-26-012313",
-      "filed": "2026-11-12",
-      "quote": "...Certificate of Incorporation (as amended, the \" Certificate of Incorporation \") with the Secretary of State of Delaware to effect a 1-for-30 reverse stock split of the shares of the Company's common stock, par value $0.001 per share (the \" Common Stock \"), either issued and outstanding or held by the Company as treasury stock, effective as of 4:05 p.m. (Delaware time) on November 13, 2026 (the \" Reverse Stock Split \"). The Board determined to effect the Reverse Stock Split at a ratio of 1-for-30 and approved the corresponding final form of the Certificate of Amendment."
-    },
-    "dates": {
-      "announced": "2026-11-12",
-      "effective": "2026-11-13"
-    },
-    "ratio": {
-      "new": 1,
-      "old": 30
-    }
-  },
-  {
-    "id": "reverse-split-0001905660-2026-11-13",
-    "type": "reverse-split",
-    "company": {
-      "name": "Hub Cyber Security Ltd.",
-      "cik": "0001905660",
-      "ticker": "HUBC",
-      "figi": "BBG01FP6YTB1"
-    },
-    "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1905660/000121390026118260/ea031200901ex99-1.htm",
-      "form": "6-K",
-      "accession": "0001213900-26-118260",
-      "filed": "2026-11-12",
-      "quote": "Exhibit 99.1 HUB Announces Reverse Share Split Tel-Aviv, Israel - November 10, 2026 - Hub Cyber Security Ltd. (Nasdaq: HUBC) (\"HUB Security\" or the \"Company\"), today announced a 1-for-20 reverse share split of its ordinary shares, no par value per share (the \"Ordinary Shares\"). The reverse share split and corresponding share capital adjustment will become effective at 11:59 p.m. Eastern Time on Thursday, November 12, 2026. The Ordinary Shares will begin trading on a split-adjusted basis on The Nasdaq Stock Market LLC (\"Nasdaq\") at the open of business on Friday, November 13, 2026, under the..."
-    },
-    "dates": {
-      "announced": "2026-11-12",
-      "effective": "2026-11-13"
-    },
-    "ratio": {
-      "new": 1,
-      "old": 20
-    }
   },
   {
     "id": "dividend-0001624322-2026-11-30",
@@ -16652,15 +15682,16 @@
       "figi": "BBG000F9XKN7"
     },
     "source": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1429764/000149315226055775/form8-k.htm",
+      "url": "https://www.sec.gov/Archives/edgar/data/1429764/000149315226056447/form8-k.htm",
       "form": "8-K",
-      "accession": "0001493152-26-055775",
-      "filed": "2026-12-08",
-      "quote": "...in the Company's Current Report on Form 8-K filed with the SEC on November 25, 2026, the Company's Board of Directors approved a 1-for-30 reverse stock split of the Common Stock (the \"Reverse Stock Split\"), which is expected to become effective at 12:01 a.m. Eastern Time on December 11, 2026, under the Company's new name. The Common Stock is expected to begin trading on a split-adjusted basis on The Nasdaq Stock Market LLC under the name \"Blink Energy Co.\" at the opening of trading on December 11, 2026, under the existing symbol \"BLNK\" and the new CUSIP number 09354A 209. Forward-Looking..."
+      "accession": "0001493152-26-056447",
+      "filed": "2026-12-11",
+      "quote": "...78.209 of the Nevada Revised Statutes (the \"Certificate of Change\") with the Secretary of State of the State of Nevada to effectuate a 1-for-30 reverse stock split (the \"Reverse Stock Split\") of the Company's issued and outstanding and authorized shares of common stock, par value $0.001 per share (\"Common Stock\"). The Reverse Stock Split became effective at 12:01 a.m., Eastern Time, on Friday, December 11, 2026, and the Company's Common Stock began trading on a split-adjusted basis when The Nasdaq Stock Market (\"Nasdaq\") opened on December 11, 2026. When the Reverse Stock Split became..."
     },
     "dates": {
-      "announced": "2026-12-08",
-      "effective": "2026-12-11"
+      "announced": "2026-12-11",
+      "effective": "2026-12-11",
+      "ex": "2026-12-11"
     },
     "ratio": {
       "new": 1,
@@ -18190,6 +17221,31 @@
       "currency": "USD"
     },
     "frequency": "other"
+  },
+  {
+    "id": "reverse-split-0000075252-2026-12-15",
+    "type": "reverse-split",
+    "company": {
+      "name": "ACCENDRA HEALTH INC",
+      "cik": "0000075252",
+      "ticker": "ACCH",
+      "figi": "BBG000CTV5F0"
+    },
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/75252/000110465926136975/tm2622667d1_8k.htm",
+      "form": "8-K",
+      "accession": "0001104659-26-136975",
+      "filed": "2026-12-14",
+      "quote": "...Health, Inc. (the \"Company\") held on December 1, 2026 (the \"Special Meeting\"), the Company's Board of Directors (the \"Board\") approved a reverse stock split (the \"Reverse Stock Split\") of the Company's common stock, $2.00 par value per share (the \"Common Stock\"), at a ratio of 1-for-30 (the \"Reverse Stock Split Ratio\") and a reduction in the total number of authorized shares of Common Stock from 200,000,000 shares to 6,666,666 shares (the \"Authorized Shares Reduction\"), each with an effective time of 12:01 a.m. Eastern Time on December 15, 2026 (the \"Effective Time\"). To effect the Reverse..."
+    },
+    "dates": {
+      "announced": "2026-12-14",
+      "effective": "2026-12-15"
+    },
+    "ratio": {
+      "new": 1,
+      "old": 30
+    }
   },
   {
     "id": "reverse-split-0001680581-2026-12-15",
@@ -21529,6 +20585,35 @@
     "frequency": "quarterly"
   },
   {
+    "id": "dividend-0001341439-2027-01-25",
+    "type": "dividend",
+    "company": {
+      "name": "ORACLE CORP",
+      "cik": "0001341439",
+      "ticker": "ORCL",
+      "figi": "BBG000BQLTW7"
+    },
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+      "form": "8-K",
+      "accession": "0001193125-26-495937",
+      "filed": "2026-12-14",
+      "quote": "Common Stock Quarterly Dividend The board of directors declared a quarterly cash dividend of $0.50 per share of outstanding common stock. This dividend will be paid to stockholders of record as of the close of business on January 8, 2027, with a payment date of January 25, 2027."
+    },
+    "dates": {
+      "announced": "2026-12-14",
+      "record": "2027-01-08",
+      "ex": "2027-01-08",
+      "pay": "2027-01-25"
+    },
+    "exDateRule": true,
+    "cash": {
+      "amount": "0.50",
+      "currency": "USD"
+    },
+    "frequency": "quarterly"
+  },
+  {
     "id": "dividend-0001286043-2027-01-15",
     "type": "dividend",
     "company": {
@@ -21819,6 +20904,35 @@
     "frequency": "quarterly"
   },
   {
+    "id": "dividend-0001058811-2027-01-29",
+    "type": "dividend",
+    "company": {
+      "name": "IMMERSION CORP",
+      "cik": "0001058811",
+      "ticker": "IMMR",
+      "figi": "BBG000C0ZCX4"
+    },
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1058811/000119312526495297/immr-ex99_1.htm",
+      "form": "8-K",
+      "accession": "0001193125-26-495297",
+      "filed": "2026-12-14",
+      "quote": "As we have consistently communicated, our financial performance may fluctuate from quarter to quarter, but our focus remains unwavering on executing the initiatives that we believe will deliver the greatest long-term value to our shareholders.\" In light of the Company's strong balance sheet and financial performance, the Company's board of directors declared a quarterly cash dividend of $0.10 per share of common stock payable to shareholders of record as of January 18, 2027. The dividend will be payable on January 29, 2027."
+    },
+    "dates": {
+      "announced": "2026-12-14",
+      "record": "2027-01-18",
+      "ex": "2027-01-18",
+      "pay": "2027-01-29"
+    },
+    "exDateRule": true,
+    "cash": {
+      "amount": "0.10",
+      "currency": "USD"
+    },
+    "frequency": "quarterly"
+  },
+  {
     "id": "dividend-0000100591-2027-01-29",
     "type": "dividend",
     "company": {
@@ -22077,6 +21191,35 @@
       "currency": "CAD"
     },
     "frequency": "quarterly"
+  },
+  {
+    "id": "dividend-0001337298-2027-03-18",
+    "type": "dividend",
+    "company": {
+      "name": "FutureFuel Corp.",
+      "cik": "0001337298",
+      "ticker": "FF",
+      "figi": "BBG000GDSKT7"
+    },
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774926039701/ex_1058002.htm",
+      "form": "8-K",
+      "accession": "0001437749-26-039701",
+      "filed": "2026-12-14",
+      "quote": "(December 14, 2026) - FutureFuel Corp. (NYSE: FF) (\"FutureFuel\"), a manufacturer of custom and performance chemicals and biofuels, today announced that it has declared its first quarter 2027 cash dividend of U.S. $0.01 per share, payable to shareholders of record on March 4, 2027. The dividend will be paid on March 18, 2027."
+    },
+    "dates": {
+      "announced": "2026-12-14",
+      "record": "2027-03-04",
+      "ex": "2027-03-04",
+      "pay": "2027-03-18"
+    },
+    "exDateRule": true,
+    "cash": {
+      "amount": "0.01",
+      "currency": "USD"
+    },
+    "frequency": "other"
   },
   {
     "id": "dividend-0002040290-2027-04-30",
