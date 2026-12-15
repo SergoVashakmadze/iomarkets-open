@@ -23,7 +23,7 @@ export type EngineAnswer = { engine: EngineId; name: string; model: string; via?
 
 export const ENGINES: Record<EngineId, { name: string; product: string; model: string; openrouter: string; key: keyof EngineEnv; modelVar: keyof EngineEnv }> = {
   perplexity: { name: 'Perplexity', product: 'Agent API with web search', model: 'perplexity/sonar', openrouter: 'perplexity/sonar', key: 'PERPLEXITY_API_KEY', modelVar: 'AI_CHECK_PERPLEXITY_MODEL' },
-  openai: { name: 'ChatGPT search', product: 'OpenAI Responses API with web search', model: 'gpt-5-mini', openrouter: 'openai/gpt-5-mini', key: 'OPENAI_API_KEY', modelVar: 'AI_CHECK_OPENAI_MODEL' },
+  openai: { name: 'ChatGPT search', product: 'OpenAI Responses API with web search', model: 'gpt-5-mini', openrouter: 'openai/gpt-5.4-mini', key: 'OPENAI_API_KEY', modelVar: 'AI_CHECK_OPENAI_MODEL' },
   gemini: { name: 'Gemini', product: 'Gemini API with Google Search grounding', model: 'gemini-2.5-flash', openrouter: 'google/gemini-3.5-flash', key: 'GEMINI_API_KEY', modelVar: 'AI_CHECK_GEMINI_MODEL' },
 };
 export const ENGINE_IDS = Object.keys(ENGINES) as EngineId[];
@@ -72,7 +72,8 @@ export async function askEngine(id: EngineId, prompt: string, env: EngineEnv, f:
         model,
         messages: [{ role: 'user', content: prompt }],
         // Perplexity models always search (search is their API), so they get no web plugin; OpenAI (GPT-5 and later) and
-        // Gemini 3.x get the provider's own search. gemini-2.5-flash has none on OpenRouter (404), hence 3.5 Flash.
+        // Gemini 3.x get the provider's own search. gemini-2.5-flash has none on OpenRouter (404), hence 3.5 Flash;
+        // gpt-5-mini lost it by 2026-12-15 (404 on every question of week 2026-W51), hence 5.4 Mini.
         ...(id === 'perplexity' ? {} : { plugins: [{ id: 'web', engine: 'native', max_results: 8 }] }),
         // Reasoning models spend output tokens thinking before they answer: keep that small and leave room for the answer.
         ...(id === 'perplexity' ? {} : { reasoning: { effort: 'low' } }),
