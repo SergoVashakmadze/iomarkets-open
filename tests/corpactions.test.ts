@@ -132,7 +132,8 @@ describe('the calendar (iCalendar, RFC 5545)', () => {
     expect(desc).toContain(icsText(`From the filing: "${dividend.source.quote}"`))
     expect(desc).toContain(`On iomarkets.tech: ${eventUrl(dividend)}`)
     expect(desc).toContain(dividend.source.url)
-    expect(desc.split('\\n\\n')).toHaveLength(4)
+    // This test's quote leaves out its dates, so the entry says what to check; nothing else is added.
+    expect(desc.split('\\n\\n').filter((p) => !p.startsWith('Check first: '))).toHaveLength(4)
     expect(eventUrl(dividend)).toBe('https://iomarkets.tech/corporate-actions#for=POOL&event=dividend-0000945841-2026-11-25')
     expect(ics).toContain(`URL:${eventUrl(dividend)}`)
     expect(headline(reverse)).toBe('POOL reverse split 1:20')

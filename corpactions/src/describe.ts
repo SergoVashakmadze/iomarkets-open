@@ -2,6 +2,7 @@
 // imported here, so the page can load the feed itself (lazily) and still use these.
 
 import { ENTRIES, type Entry } from '../../assetmap/src/index.ts';
+import { checks } from './checks.ts';
 import { money, unitOf, type CorporateAction } from './types.ts';
 
 /**
@@ -41,9 +42,10 @@ export function describe(e: CorporateAction): string {
   return `${who}: acquired${e.acquirer ? ` by ${e.acquirer}` : ''}, effective ${e.dates.effective}; each ${unit} became ${terms}.`;
 }
 
-/** An event as the API and webhooks send it: with its plain-words summary and its tokenized versions. */
+/** An event as the API and webhooks send it: with its plain-words summary, what to check first (checks.ts) and its tokenized versions. */
 export const eventForApi = (e: CorporateAction) => ({
   ...e,
   summary: describe(e),
+  warnings: checks(e).map(({ code, message }) => ({ code, message })),
   tokenized: tokenizedVersions(e).map((a) => ({ id: a.id, name: a.security.name, symbol: a.security.ticker ?? null, chains: [...new Set(a.tokens.map((t) => t.chain))], effect: tokenEffect(e, [a]) })),
 });

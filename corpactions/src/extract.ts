@@ -4,7 +4,9 @@
 // left out rather than guessed. Each event keeps the sentences it came from.
 // tests/corpactions-extract.test.ts runs this on sentences from real filings.
 
-import { addDays, clip, DATE, dateAfter, dollars, numberWord, parseDate, sentences } from './text.ts';
+import { addReading } from './checks.ts';
+import { amountSpans, dateSpans, quoteWith, ratioSpans, type Span } from './spans.ts';
+import { addDays, clip, DATE, DATE_ANY, dateAfter as dateAfterUs, dollars, numberWord, parseDate, sentences } from './text.ts';
 import type { Company, CorporateAction, EventType, Ratio } from './types.ts';
 
 export type Filing = {
@@ -21,6 +23,9 @@ export type Filing = {
   /** The document as filed (HTML), for its tables (extractTable.ts). `text` is htmlToText of it. */
   html?: string;
 };
+
+/** Dates day first too: some foreign-run companies write "16 November 2026" in an 8-K (TGL 2026-11-16). */
+const dateAfter = (s: string, phrase: RegExp, filed: string, gap?: number, avoid?: RegExp) => dateAfterUs(s, phrase, filed, gap, avoid, DATE_ANY);
 
 const mentions = (s: string, w: RegExp) => w.test(s);
 export const PREFERRED = /\bpreferred\b|\bseries [a-z]\b|\bdepositary shares\b/i;
@@ -42,13 +47,20 @@ export function tickerOf(f: Filing): string | undefined {
   return f.tickers[0];
 }
 
-function base(f: Filing, type: EventType, key: string, quote: string, anchor?: RegExp): Pick<CorporateAction, 'id' | 'type' | 'company' | 'source'> {
+/** What a quote must keep when it is cut: the dates, the amount and the ratio read from it. */
+export const factsIn = (x: { dates: (string | undefined)[]; amount?: string; ratio?: Ratio }): ((t: string) => Span[])[] => [
+  ...(x.amount ? [(t: string) => amountSpans(t, x.amount!)] : []),
+  ...(x.ratio ? [(t: string) => ratioSpans(t, x.ratio!)] : []),
+  ...x.dates.filter((d): d is string => !!d).map((d) => (t: string) => dateSpans(t, d)),
+];
+
+function base(f: Filing, type: EventType, key: string, quote: string, anchor?: RegExp, facts: ((t: string) => Span[])[] = []): Pick<CorporateAction, 'id' | 'type' | 'company' | 'source'> {
   const ticker = tickerOf(f);
   return {
     id: eventId(type, f.company.cik, key),
     type,
     company: { ...f.company, ...(ticker ? { ticker } : {}) },
-    source: { url: f.url, form: f.form, accession: f.accession, filed: f.filed, quote: anchor ? clip(quote, anchor) : quote },
+    source: { url: f.url, form: f.form, accession: f.accession, filed: f.filed, quote: anchor ? quoteWith(quote, anchor, facts) : quote },
   };
 }
 
@@ -56,6 +68,15 @@ function base(f: Filing, type: EventType, key: string, quote: string, anchor?: R
 export const COMPARED = /(?:compared (?:to|with)|\bfrom\b|\bprior\b|\bprevious(?:ly)?\b|\blast\b|\bversus\b|\bvs\.?|\bup\b|\bhigher than\b|\bover\b)[^$]{0,45}$/i;
 
 // ---- dividends -------------------------------------------------------------------------
+
+/**
+ * What stands right before a per-share figure that is not the dividend: the year's earnings ("net income of $8.6 million,
+ * or $0.47 per share", AVBC 2026-10-23), a stock's par value ("par value $0.01 per share", on a rights plan, FWONA
+ * 2026-11-05), a total over several payments ("total 2026 dividend payments to $0.55 per share", SGHC 2026-12-03).
+ */
+export const NOT_THE_DIVIDEND = /\bpar value(?: of)?\s*(?:US\s?)?$|\b(?:income|earnings|loss|profits?|EPS|FFO|AFFO|NII|book value|NAV|net asset value|(?:offering|purchase|exercise|closing|share|stock) price)\b(?:(?!\bdividends?\b|\bdistributions?\b)[^;]){0,70}$|\btotal(?:ing|s)?\b[^$.;]{0,50}$/i;
+/** A rights plan's "dividend of one preferred share purchase right": no cash is paid. */
+const RIGHTS = /\bpurchase rights?\b/i;
 
 export const FREQ: [RegExp, CorporateAction['frequency']][] = [
   [/\bspecial\b|\bextra\b|\bone-time\b/i, 'special'],
@@ -72,7 +93,8 @@ export function commonAmount(s: string): string | undefined {
       !/^[^.]{0,40}(annualized|annual basis|annual rate|on an annual)/i.test(s.slice(m.index! + m[0].length)) &&
       // "a targeted annualized dividend of $1.60 per share": a yearly rate, not the dividend declared.
       !/\bannuali[sz]ed\b[^.$]{0,30}$/i.test(s.slice(Math.max(0, m.index! - 40), m.index!)) &&
-      !COMPARED.test(s.slice(Math.max(0, m.index! - 60), m.index!)),
+      !COMPARED.test(s.slice(Math.max(0, m.index! - 60), m.index!)) &&
+      !NOT_THE_DIVIDEND.test(s.slice(Math.max(0, m.index! - 110), m.index!)),
   );
   if (!amounts.length) return undefined;
   if (!mentions(s, PREFERRED)) return dollars(amounts[0][1]);
@@ -84,7 +106,7 @@ export function commonAmount(s: string): string | undefined {
   return best ? dollars(best.m[1]) : undefined;
 }
 
-export const DECLARED = /\b(?:declare[ds]?|approved|authorized)\b/i;
+export const DECLARED = /\b(?:declare[ds]?|declaration|approved|authorized)\b/i;
 
 /**
  * The sentence from the declaration on: "paid its third quarter dividend of $0.25 to holders of record as of September
@@ -107,6 +129,7 @@ function dividends(f: Filing, ss: string[]): CorporateAction[] {
     if (!DECLARED.test(whole) || !/\bdividends?\b/i.test(whole)) continue;
     const s = declaredClause(whole);
     if (/\bstock dividend\b|\bdividend (?:payable )?in (?:the form of )?(?:shares|stock)\b|\bin-kind\b/i.test(whole)) continue;
+    if (RIGHTS.test(whole)) continue;
     if (mentions(whole, PREFERRED) && !mentions(whole, COMMON)) continue;
     const amount = commonAmount(s);
     if (!amount || Number(amount) <= 0) continue;
@@ -120,22 +143,22 @@ function dividends(f: Filing, ss: string[]): CorporateAction[] {
     const w = win.join(' ');
     const pay = dateAfter(w, /\b(?:payable|to be paid|will be paid|paid|payment date)\b(?:\s+(?:on|or about|on or about|beginning))?/, f.filed, 50, /record/);
     const record = dateAfter(w, /\b(?:of record|record date|record holders)\b/, f.filed, 70, /payable|paid\b/);
-    if (!pay || !record || record > pay) continue;
-    if (pay < addDays(f.filed, -5) || pay > addDays(f.filed, 400)) continue;
+    // Paid before its record date, or years away: kept, and held back with the reason by the check gate (checks.ts), so it is not silently missing.
+    if (!pay || !record || pay < addDays(f.filed, -5)) continue;
     const stated = dateAfter(w, /\bex-dividend date\b/, f.filed, 30);
     const frequency = FREQ.find(([re]) => re.test(s))?.[1] ?? 'other';
     // Quote up to the sentence that completes the dates, not the paragraph after.
     const upto = win.findIndex((_, k) => dateAfter(win.slice(0, k + 1).join(' '), /\b(?:of record|record date|record holders)\b/, f.filed, 70, /payable|paid\b/) && dateAfter(win.slice(0, k + 1).join(' '), /\b(?:payable|to be paid|will be paid|paid|payment date)\b/, f.filed, 50, /record/));
     const e: CorporateAction = {
       // The whole sentence as quoted, so a reader sees what came before the declaration too.
-      ...base(f, 'dividend', pay, [whole, ...win.slice(1, upto + 1)].join(' '), DECLARED),
+      ...base(f, 'dividend', pay, [whole, ...win.slice(1, upto + 1)].join(' '), DECLARED, factsIn({ amount, dates: [record, pay, stated] })),
       dates: { announced: f.filed, record, ex: stated ?? record, pay },
       ...(stated ? {} : { exDateRule: true }),
       cash: { amount, currency: 'USD' },
       frequency,
     };
     if (frequency === 'special') e.id = `${e.id}-special`;
-    if (!out.some((x) => x.id === e.id)) out.push(e);
+    addReading(out, e);
   }
   return out;
 }
@@ -144,12 +167,19 @@ function dividends(f: Filing, ss: string[]): CorporateAction[] {
 
 const RATIO_WORD = String.raw`(\d{1,4}|(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:-(?:one|two|three|four|five|six|seven|eight|nine))?|one hundred)`;
 
-/** Shares after : shares before, from "1-for-10", "one-for-ten", "1:35", "three (3) for one (1)". */
+/**
+ * Shares after : shares before, from "1-for-10", "one-for-ten", "1:35", "three (3) for one (1)", "1-for-6.5". None when the
+ * sentence names more than one ("ranging from 1-for-3 to 1-for-9", "1-for-5, 1-for-10, or 1-for-20"): those are what the
+ * holders allowed, and the ratio chosen is in another sentence (PCSA 2026-12-10, SGLY 2026-11-24).
+ */
 export function splitRatio(s: string): Ratio | undefined {
-  const digits = /\b(\d{1,4})\s*-?\s*for\s*-?\s*(\d{1,4})\b/i.exec(s) ?? /\(\s*(\d{1,4})\s*:\s*(\d{1,4})\s*\)/.exec(s);
-  const words = new RegExp(`\\b${RATIO_WORD}\\s*(?:\\(\\d+\\)\\s*)?-?\\s*for\\s*-?\\s*${RATIO_WORD}\\b`, 'i').exec(s);
-  const m = digits ?? words;
-  if (!m) return undefined;
+  const N = String.raw`(\d{1,4}(?:\.\d{1,6})?)`;
+  // Not a ratio cut short: "1-for-6.5" is never 1-for-6, and "one-for-six and one-half" is left to its figures.
+  const digits = [new RegExp(String.raw`(?<![\d.,])${N}\s*-?\s*for\s*-?\s*${N}(?!\.?\d)\b`, 'gi'), new RegExp(String.raw`\(\s*${N}\s*:\s*${N}\s*\)`, 'g')].flatMap((re) => [...s.matchAll(re)]);
+  const words = [...s.matchAll(new RegExp(`\\b${RATIO_WORD}\\s*(?:\\(\\d+\\)\\s*)?-?\\s*for\\s*-?\\s*${RATIO_WORD}\\b(?!\\.\\d|\\s+and\\s+[a-z]+[- ](?:half|halves|thirds?|fourths?|quarters?|fifths?|tenths?)\\b)`, 'gi'))];
+  const found = digits.length ? digits : words;
+  if (new Set(found.map((m) => `${numberWord(m[1])}:${numberWord(m[2])}`)).size !== 1) return undefined;
+  const m = found[0];
   const a = numberWord(m[1]), b = numberWord(m[2]);
   if (!a || !b || a === b) return undefined;
   // "1-for-10" means 1 new share for 10 old ones.
@@ -178,7 +208,7 @@ function splits(f: Filing, ss: string[]): CorporateAction[] {
     const type: EventType = reverse ? 'reverse-split' : 'split';
     return [
       {
-        ...base(f, type, when, w, /split/i),
+        ...base(f, type, when, w, /split/i, factsIn({ ratio, dates: [when, adjusted, record, pay] })),
         dates: { announced: f.filed, effective: when, ...(adjusted ? { ex: adjusted } : {}), ...(record ? { record } : {}), ...(pay ? { pay } : {}) },
         ratio,
       },
@@ -231,6 +261,9 @@ function mergers(f: Filing, ss: string[]): CorporateAction[] {
   if (termsIdx < 0) return [];
   const terms = ss[termsIdx];
   if (/\belect(?:ion|ed|s)?\b|\bat the option of\b/i.test(terms)) return []; // cash-or-stock elections have options this feed doesn't fill in
+  // Paid in the filer's own shares ("0.3136 shares of the Company's common stock"): the filer is the one buying, and its
+  // holders keep their shares (a reverse merger, LAB 2026-12-10).
+  if (/\bright to receive\b[^;$]{0,80}?\bshares?\s+of\s+(?:the Company's|our)\b/i.test(terms)) return [];
   const c = CASH_TERMS.exec(terms);
   const cash = c ? (c[1] ?? c[2]).replace(/,/g, '') : undefined;
   const st = STOCK_TERMS.exec(terms);

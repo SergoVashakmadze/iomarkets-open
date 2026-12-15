@@ -3,6 +3,7 @@
 // holdings' corporate actions show up in any calendar app. The same file is the page's download and,
 // filtered by URL, the calendar subscription at /api/corporate-actions/calendar (calendarUrl).
 
+import { checks } from './checks.ts';
 import { describe } from './describe.ts';
 import { EVENT_NAMES, money, type CorporateAction, type EventType } from './types.ts';
 
@@ -108,7 +109,7 @@ export function toIcs(events: CorporateAction[], opts: IcsOptions = {}): string 
         `DTSTART;VALUE=DATE:${day(date)}`,
         `DTEND;VALUE=DATE:${nextDay(date)}`,
         `SUMMARY:${icsText(`${headline(e)} (${labels.join(', ')})`)}`,
-        `DESCRIPTION:${icsText([describe(e), `From the filing: "${e.source.quote}"`, `On iomarkets.tech: ${eventUrl(e)}`, `SEC ${e.source.form}, filed ${e.source.filed}: ${e.source.url}`].join('\n\n'))}`,
+        `DESCRIPTION:${icsText([describe(e), ...checks(e).map((c) => `Check first: ${c.message}`), `From the filing: "${e.source.quote}"`, `On iomarkets.tech: ${eventUrl(e)}`, `SEC ${e.source.form}, filed ${e.source.filed}: ${e.source.url}`].join('\n\n'))}`,
         `URL:${eventUrl(e)}`,
         `CATEGORIES:${icsText(EVENT_NAMES[e.type])}`,
         'TRANSP:TRANSPARENT',

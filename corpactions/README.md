@@ -39,6 +39,7 @@ curl -X POST https://iomarkets.tech/api/corporate-actions \
 | Extract events, leaving out anything not stated in full | `src/extract.ts` (8-K), `src/extract6k.ts` (6-K) |
 | Dividends stated only in a table: the filing's `<table>` markup as a grid (colspan, a `$` in its own cell), one dividend per row or column | `src/tables.ts`, `src/extractTable.ts` (`extractAll`: sentences first, then tables) |
 | FIGIs for the tickers from OpenFIGI (no key; cached in `data/figi.json`); for 6-K tickers also the security type (`data/figi-kinds.json`), so an amount per share is never filed under an ADS | `src/figi.ts`, `fitsListing` in `src/extract6k.ts` |
+| The check gate: what to check first on each event, and which to hold back | `src/checks.ts` |
 | Merge, de-duplicate, drop events 30 days after their last date | `src/query.ts`, `scripts/ingest.ts` |
 | Each event as `seev.031.001.14` | `src/seev031.ts` |
 | Calendar file (`.ics`) for holdings | `src/ics.ts` |
@@ -48,6 +49,20 @@ keeps every EDGAR answer on disk so changes to `extract.ts` can be re-run withou
 rules: a User-Agent naming who is asking (`USER_AGENT` in `src/edgar.ts`) and at most 10 requests a second (this
 waits 150 ms between requests). `.github/workflows/corporate-actions.yml` runs it every weekday and commits the data.
 
+## The check gate
+
+Two rules decide what a reader sees (`src/checks.ts`), so a misread filing is marked and a real dividend is never silently
+missing:
+
+- **Published with a warning.** A record date before the filing, an ex-date after the record date, a date more than a
+  year away, or a value that is not in the quoted words. The API and webhooks give them as `warnings: [{ code, message }]`
+  on the event (empty for most); the seev.031 answer names the codes in an `X-Feed-Warnings` header, because the message
+  itself has no place for them.
+- **Held back.** Dates that cannot all be true: a day that does not exist, a payment before the record date, a date more
+  than three years after the filing. These are not events. They are listed with the reason and the filing in
+  `data/held.json`, in the API's `held`, on the page and by the MCP tools, for 60 days after the filing or until a later
+  reading passes. Webhook subscriptions with `amendments: true` get a `corporate_action.held` notice.
+
 ## Precision over recall
 
 An event goes in only when the filing states every fact the event needs. Each rule was checked against real filings
@@ -56,7 +71,7 @@ from September and October 2026; `tests/corpactions-extract.test.ts` holds their
 - dividends on preferred stock, stock dividends, and amounts that are only comparisons ("compared to $0.37 in the prior
   quarter");
 - dividends announced without "per share" (an earnings highlight saying "Dividend of $0.77");
-- proposed splits, ratio ranges, splits awaiting a vote, and the "adjusted for any split" boilerplate;
+- proposed splits, ratio ranges (the ratio chosen is read from the sentence that gives it), splits awaiting a vote, and the "adjusted for any split" boilerplate;
 - mergers with cash-or-stock elections, and mergers reported only by the acquirer;
 - companies with no ticker on EDGAR (non-traded funds, co-registrant subsidiaries).
 

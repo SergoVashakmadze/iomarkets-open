@@ -1,7 +1,8 @@
 // Refresh the corporate actions feed from SEC EDGAR: search the last few days of 8-Ks and
 // 6-Ks, extract the events, add FIGIs from OpenFIGI (and, for 6-K issuers, check that what was
 // read is for the security trading under the ticker), merge them into corpactions/data/events.json
-// and drop events that are long over. Run daily by .github/workflows/corporate-actions.yml.
+// and drop events that are long over. An event whose dates cannot all be true is held back (src/checks.ts) and listed
+// with the reason in data/held.json instead. Run daily by .github/workflows/corporate-actions.yml.
 //
 //   node corpactions/scripts/ingest.ts [--from YYYY-MM-DD] [--to YYYY-MM-DD] [--out file] [--cache dir]
 //
@@ -12,6 +13,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { gate, type Held } from '../src/checks.ts';
 import { ingest, politeGet, stale, type Get } from '../src/edgar.ts';
 import { fitsListing } from '../src/extract6k.ts';
 import { lookupFigis, type FigiCache, type KindCache } from '../src/figi.ts';
@@ -68,6 +70,8 @@ for (const e of events) {
   if (f) e.company.figi = f;
 }
 
+const heldFile = arg('out') ? `${out}.held.json` : join(dataDir, 'held.json');
+let heldBefore = read<Held[]>(heldFile, []);
 const previous = read<CorporateAction[]>(out, []);
 const merged = new Map(previous.map((e) => [e.id, e]));
 // An earlier event whose filing was read again and no longer yields it was misread then (VESI 2026-12-11: 980 shares
@@ -76,8 +80,11 @@ for (const e of stale(previous, events, stats.read)) {
   merged.delete(e.id);
   console.log(`Dropped ${e.id}: its filing was read again and no longer states it.`);
 }
-for (const e of events) merged.set(e.id, e);
-const kept = dedupe(prune([...merged.values()], today)).sort((a, b) => keyDate(a).localeCompare(keyDate(b)) || a.id.localeCompare(b.id));
+heldBefore = heldBefore.filter((h) => !stale([h.event], events, stats.read).length);
+const gated = gate([...merged.values()], heldBefore, events, today);
+for (const h of gated.held) console.log(`::warning::Held back ${h.event.id}: ${h.reasons.join(' ')} ${h.event.source.url}`);
+writeFileSync(heldFile, JSON.stringify(gated.held, null, 2) + '\n');
+const kept = dedupe(prune(gated.events, today)).sort((a, b) => keyDate(a).localeCompare(keyDate(b)) || a.id.localeCompare(b.id));
 writeFileSync(out, JSON.stringify(kept, null, 2) + '\n');
 // As-of records (src/history.ts): what changed in this refresh, kept beside the feed. `code` is the commit
 // this run's code is at (GITHUB_SHA in the workflow).
@@ -89,4 +96,4 @@ if (!arg('out')) {
   console.log(`History: ${r.added} new, ${r.changed} changed, ${r.removed} dropped.`);
 }
 if (!arg('out')) writeFileSync(join(dataDir, 'meta.json'), JSON.stringify({ updated: new Date().toISOString(), from, to }, null, 2) + '\n');
-console.log(`${kept.length} events in ${out} (window ${from} to ${to}).`);
+console.log(`${kept.length} events in ${out} (window ${from} to ${to}); ${gated.held.length} held back.`);

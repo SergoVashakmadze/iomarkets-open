@@ -39,8 +39,8 @@ export function sentences(text: string): string[] {
 }
 
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
-/** A date as filings write it: "January 4, 2027", "Jan. 4, 2027", "December 18th, 2026", "December 1" (year inferred). */
-export const DATE = String.raw`(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan\.?|Feb\.?|Mar\.?|Apr\.?|Jun\.?|Jul\.?|Aug\.?|Sept?\.?|Oct\.?|Nov\.?|Dec\.?)\s+\d{1,2}(?:st|nd|rd|th)?(?:\s*,\s*\d{4}|\s+\d{4})?`;
+/** A date as filings write it: "January 4, 2027", "Jan. 4, 2027", "December 18th, 2026", "December 1" (year inferred). Not "February 2026", a month and its year. */
+export const DATE = String.raw`(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan\.?|Feb\.?|Mar\.?|Apr\.?|Jun\.?|Jul\.?|Aug\.?|Sept?\.?|Oct\.?|Nov\.?|Dec\.?)\s+\d{1,2}(?!\d)(?:st|nd|rd|th)?(?:\s*,\s*\d{4}|\s+\d{4})?`;
 
 /**
  * Dates as foreign issuers also write them, day first: "15 October 2026", "4th December 2026". Not
@@ -99,7 +99,7 @@ const WORDS: Record<string, number> = {
 /** "35", "thirty-five", "one hundred" as a number. */
 export function numberWord(w: string): number | undefined {
   const s = w.toLowerCase().trim();
-  if (/^\d+$/.test(s)) return Number(s);
+  if (/^\d+(?:\.\d+)?$/.test(s)) return Number(s);
   if (s === 'one hundred' || s === 'a hundred') return 100;
   const parts = s.split(/[-\s]+/);
   if (parts.length === 1) return WORDS[parts[0]];

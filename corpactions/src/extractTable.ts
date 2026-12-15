@@ -19,6 +19,7 @@
 // cells joined by " | ", as the filing renders them, and sets source.table. tests/corpactions-tables.test.ts
 // runs this on real filings (corpactions/fixtures/tables/) and on the 6-K fixtures.
 
+import { bestReadings } from './checks.ts';
 import { COMMON, commonAmount, DECLARED as DECLARED_8K, extract, FREQ, PREFERRED, tickerOf as tickerOf8k, type Filing } from './extract.ts';
 import { ADS, AFTER, amounts, mentionsAds, BEFORE, CAPITAL, currencyOf, DECLARED as DECLARED_6K, extract6k, FREQ6, hundredth, NON_US_EXCHANGE, NOT_CASH, NUM, tickerOf as tickerOf6k, US_EXCHANGE } from './extract6k.ts';
 import { addDays, DATE_ANY, parseDate, sentences } from './text.ts';
@@ -363,7 +364,7 @@ function fromTable(t: Table, all: Table[], c: Ctx): CorporateAction[] {
     read.push({ s, record: record.date!, pay: pay.date!, ex: exUse, money, used });
   }
   // A table with a row paid before the filing lists past dividends, whatever else it lists.
-  if (read.some((x) => x.pay < addDays(c.f.filed, -5) || x.pay > addDays(c.f.filed, 400) || x.record > x.pay || (x.ex && x.ex > x.pay))) return [];
+  if (read.some((x) => x.pay < addDays(c.f.filed, -5))) return [];
   if (new Set(read.map((x) => x.pay)).size !== read.length) return [];
 
   // One dividend with no amount in its table: the sentence that introduces it, or the document's one table of amounts.
@@ -436,5 +437,5 @@ export function tableDividends(f: Filing): CorporateAction[] {
 export function extractAll(f: Filing): CorporateAction[] {
   const fromText = /^6-K/.test(f.form) ? extract6k(f) : extract(f);
   const ids = new Set(fromText.map((e) => e.id));
-  return [...fromText, ...tableDividends(f).filter((e) => !ids.has(e.id))];
+  return bestReadings([...fromText, ...tableDividends(f).filter((e) => !ids.has(e.id))]);
 }

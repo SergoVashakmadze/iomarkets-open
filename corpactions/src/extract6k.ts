@@ -19,7 +19,9 @@
 //
 // tests/corpactions-6k.test.ts runs this on real 6-K filings (corpactions/fixtures/6-k/).
 
-import { COMMON, COMPARED, NOT_YET, PREFERRED, splitRatio, type Filing } from './extract.ts';
+import { addReading } from './checks.ts';
+import { COMMON, COMPARED, factsIn, NOT_THE_DIVIDEND, NOT_YET, PREFERRED, splitRatio, type Filing } from './extract.ts';
+import { quoteWith } from './spans.ts';
 import { addDays, clip, DATE_ANY, dateAfter, numberWord, sentences } from './text.ts';
 import type { CorporateAction, EventType } from './types.ts';
 
@@ -91,7 +93,7 @@ export function amounts(s: string, doc: string): Amount[] {
   const out: Amount[] = [];
   for (const m of s.matchAll(PER_UNIT)) {
     const before = s.slice(Math.max(0, m.index! - 70), m.index!);
-    if (COMPARED.test(before.slice(-60)) || /(?:~|\bapproximately|\babout|\bca\.|\baround|\bup to|\bat least|\bequivalent of)\s*$/i.test(before)) continue;
+    if (COMPARED.test(before.slice(-60)) || NOT_THE_DIVIDEND.test(s.slice(Math.max(0, m.index! - 110), m.index!)) || /(?:~|\bapproximately|\babout|\bca\.|\baround|\bup to|\bat least|\bequivalent of)\s*$/i.test(before)) continue;
     if (/^[^.]{0,40}(annualized|annual basis|annual rate|on an annual)/i.test(s.slice(m.index! + m[0].length))) continue;
     const token = m[1] ?? m[4];
     const raw = (m[2] ?? m[3]).replace(/,/g, '');
@@ -122,14 +124,14 @@ export function tickerOf(f: Filing): string | undefined {
   return f.tickers[0];
 }
 
-function base(d: Doc, type: EventType, key: string, quote: string, anchor: RegExp | undefined, ads: boolean): Pick<CorporateAction, 'id' | 'type' | 'company' | 'source' | 'instrument'> {
+function base(d: Doc, type: EventType, key: string, quote: string, anchor: RegExp | undefined, ads: boolean, facts: Parameters<typeof quoteWith>[2] = []): Pick<CorporateAction, 'id' | 'type' | 'company' | 'source' | 'instrument'> {
   const ticker = tickerOf(d.f);
   return {
     id: `${type}-${d.f.company.cik}-${key}`,
     type,
     company: { ...d.f.company, ...(ticker ? { ticker } : {}) },
     ...(ads ? { instrument: 'ADS' as const } : {}),
-    source: { url: d.f.url, form: d.f.form, accession: d.f.accession, filed: d.f.filed, quote: anchor ? clip(quote, anchor) : quote },
+    source: { url: d.f.url, form: d.f.form, accession: d.f.accession, filed: d.f.filed, quote: anchor ? quoteWith(quote, anchor, facts) : quote },
   };
 }
 
@@ -192,28 +194,32 @@ function dividends(d: Doc): CorporateAction[] {
     // A timetable for two markets ("Euronext NYSE Ex-dividend date ... Payment date ..."): which date is whose is not said in words.
     const after = dated.join(' ').slice(dated.join(' ').indexOf(amount.text) + amount.text.length);
     if (US_EXCHANGE.test(after) && NON_US_EXCHANGE.test(after)) continue;
-    const dw = dated.join(' ');
-    const pay = dateAfter(dw, PAY, f.filed, 50, /record/, DATE_ANY);
-    const record = dateAfter(dw, RECORD, f.filed, 70, /payable|paid\b/, DATE_ANY);
-    if (!pay || !record || record > pay) continue;
-    if (pay < addDays(f.filed, -5) || pay > addDays(f.filed, 400)) continue;
+    // From the declaration on, as the 8-K reader does: a headline before it can speak of another dividend ("the $0.25 special
+    // dividend paid in February 2026 New York, NY - December 3, 2026 - ... declared", SGHC 2026-12-03).
+    const from = [...s.matchAll(new RegExp(DECLARED.source, 'gi'))].filter((m) => m.index! < s.indexOf(amount.text)).pop()?.index ?? 0;
+    const clauses = dated.map((x) => (x === s ? s.slice(from) : x));
+    const dw = clauses.join(' ');
+    const pay = dateAfter(dw, PAY, f.filed, 50, /record/, DATE_ANY) ?? dateAfter(dated.join(' '), PAY, f.filed, 50, /record/, DATE_ANY);
+    const record = dateAfter(dw, RECORD, f.filed, 70, /payable|paid\b/, DATE_ANY) ?? dateAfter(dated.join(' '), RECORD, f.filed, 70, /payable|paid\b/, DATE_ANY);
+    // Paid before its record date, or years away: kept, and held back with the reason by the check gate (checks.ts), so it is not silently missing.
+    if (!pay || !record || pay < addDays(f.filed, -5)) continue;
     // An ex-date only when stated for the US market, or when the filing names no market outside the US; else the T+1 rule.
     const stated = dateAfter(dw, US_EX, f.filed, 40, undefined, DATE_ANY) ?? (d.nonUs ? undefined : dateAfter(dw, /\bex-dividend date\b/, f.filed, 30, undefined, DATE_ANY));
-    const frequency = FREQ6.find(([re]) => re.test(s))?.[1] ?? 'other';
+    const frequency = FREQ6.find(([re]) => re.test(s.slice(from)))?.[1] ?? FREQ6.find(([re]) => re.test(s))?.[1] ?? 'other';
     const upto = dated.findIndex((_, k) => {
-      const part = dated.slice(0, k + 1).join(' ');
+      const part = clauses.slice(0, k + 1).join(' ');
       return dateAfter(part, PAY, f.filed, 50, /record/, DATE_ANY) && dateAfter(part, RECORD, f.filed, 70, /payable|paid\b/, DATE_ANY);
     });
     const quoted = d.ads && !dated.includes(s) ? [s, ...dated.slice(0, upto + 1)] : dated.slice(0, upto + 1);
     const e: CorporateAction = {
-      ...base(d, 'dividend', pay, joinQuote(quoted, ss), DECLARED, !!amount.ads),
+      ...base(d, 'dividend', pay, joinQuote(quoted, ss), DECLARED, !!amount.ads, factsIn({ amount: amount.amount, dates: [record, pay, stated] })),
       dates: { announced: f.filed, record, ex: stated ?? record, pay },
       ...(stated ? {} : { exDateRule: true }),
       cash: { amount: amount.amount, currency: amount.currency },
       frequency,
     };
     if (frequency === 'special') e.id = `${e.id}-special`;
-    if (!out.some((x) => x.id === e.id)) out.push(e);
+    addReading(out, e);
   }
   return out;
 }
@@ -259,7 +265,7 @@ function splits(d: Doc): CorporateAction[] {
     const when = begins ?? effective;
     if (!when || when < addDays(f.filed, -10) || when > addDays(f.filed, 180)) continue;
     const type: EventType = reverse ? 'reverse-split' : 'split';
-    return [{ ...base(d, type, when, w, SPLIT, false), dates: { announced: f.filed, effective: when }, ratio }];
+    return [{ ...base(d, type, when, w, SPLIT, false, factsIn({ ratio, dates: [when] })), dates: { announced: f.filed, effective: when }, ratio }];
   }
   return [];
 }
