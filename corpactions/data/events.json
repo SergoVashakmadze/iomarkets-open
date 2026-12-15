@@ -8231,6 +8231,35 @@
     "frequency": "quarterly"
   },
   {
+    "id": "dividend-0000916365-2026-12-08",
+    "type": "dividend",
+    "company": {
+      "name": "TRACTOR SUPPLY CO",
+      "cik": "0000916365",
+      "ticker": "TSCO",
+      "figi": "BBG000BLXZN1"
+    },
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/916365/000091636526000076/tsco-20261104.htm",
+      "form": "8-K",
+      "accession": "0000916365-26-000076",
+      "filed": "2026-11-05",
+      "quote": "On November 5, 2026, the Company issued the press release furnished herewith as Exhibit 99.1 announcing the Company's declaration of a cash dividend of $0.24 per share of outstanding common stock payable December 8, 2026, to stockholders of record as of the close of business on November 23, 2026."
+    },
+    "dates": {
+      "announced": "2026-11-05",
+      "record": "2026-11-23",
+      "ex": "2026-11-23",
+      "pay": "2026-12-08"
+    },
+    "exDateRule": true,
+    "cash": {
+      "amount": "0.24",
+      "currency": "USD"
+    },
+    "frequency": "other"
+  },
+  {
     "id": "dividend-0001206264-2026-12-07",
     "type": "dividend",
     "company": {
@@ -10548,6 +10577,35 @@
     "frequency": "other"
   },
   {
+    "id": "dividend-0001547459-2026-12-09",
+    "type": "dividend",
+    "company": {
+      "name": "Natural Grocers by Vitamin Cottage, Inc.",
+      "cik": "0001547459",
+      "ticker": "NGVC",
+      "figi": "BBG0034VYLG9"
+    },
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1547459/000143774926037715/ex_1047600.htm",
+      "form": "8-K",
+      "accession": "0001437749-26-037715",
+      "filed": "2026-11-19",
+      "quote": "Dividend Announcement Today, the Company announced the declaration of a quarterly cash dividend of $0.15 per common share. The dividend will be paid on December 9, 2026, to stockholders of record at the close of business on November 30, 2026."
+    },
+    "dates": {
+      "announced": "2026-11-19",
+      "record": "2026-11-30",
+      "ex": "2026-11-30",
+      "pay": "2026-12-09"
+    },
+    "exDateRule": true,
+    "cash": {
+      "amount": "0.15",
+      "currency": "USD"
+    },
+    "frequency": "quarterly"
+  },
+  {
     "id": "dividend-0001585389-2026-12-15",
     "type": "dividend",
     "company": {
@@ -11278,6 +11336,35 @@
     "frequency": "quarterly"
   },
   {
+    "id": "dividend-0000907242-2026-12-15",
+    "type": "dividend",
+    "company": {
+      "name": "MONARCH CASINO & RESORT INC",
+      "cik": "0000907242",
+      "ticker": "MCRI",
+      "figi": "BBG000BJ0932"
+    },
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/907242/000117184326006863/exh_991.htm",
+      "form": "8-K",
+      "accession": "0001171843-26-006863",
+      "filed": "2026-10-28",
+      "quote": "Quarterly Dividend Declaration The Company today announced a cash dividend of $0.30 per share of its outstanding common stock. The dividend is payable on December 15, 2026 to stockholders of record as of December 1, 2026."
+    },
+    "dates": {
+      "announced": "2026-10-28",
+      "record": "2026-12-01",
+      "ex": "2026-12-01",
+      "pay": "2026-12-15"
+    },
+    "exDateRule": true,
+    "cash": {
+      "amount": "0.30",
+      "currency": "USD"
+    },
+    "frequency": "other"
+  },
+  {
     "id": "dividend-0000908255-2026-12-15",
     "type": "dividend",
     "company": {
@@ -11713,6 +11800,35 @@
     "frequency": "other"
   },
   {
+    "id": "dividend-0001308547-2026-12-09",
+    "type": "dividend",
+    "company": {
+      "name": "Dolby Laboratories, Inc.",
+      "cik": "0001308547",
+      "ticker": "DLB",
+      "figi": "BBG000DGLTG5"
+    },
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1308547/000119312526465542/d144812d8k.htm",
+      "form": "8-K",
+      "accession": "0001193125-26-465542",
+      "filed": "2026-11-17",
+      "quote": "Item 8.01 Other Events Declaration of Dividend On November 17, 2026, the Company announced a cash dividend of $0.39 per share of Class A and Class B Common Stock, payable on December 9, 2026 to stockholders of record as of the close of business on December 1, 2026."
+    },
+    "dates": {
+      "announced": "2026-11-17",
+      "record": "2026-12-01",
+      "ex": "2026-12-01",
+      "pay": "2026-12-09"
+    },
+    "exDateRule": true,
+    "cash": {
+      "amount": "0.39",
+      "currency": "USD"
+    },
+    "frequency": "other"
+  },
+  {
     "id": "dividend-0001322422-2026-12-18",
     "type": "dividend",
     "company": {
@@ -11914,6 +12030,35 @@
       "currency": "USD"
     },
     "frequency": "quarterly"
+  },
+  {
+    "id": "dividend-0001604028-2026-12-15",
+    "type": "dividend",
+    "company": {
+      "name": "ADVANCED DRAINAGE SYSTEMS, INC.",
+      "cik": "0001604028",
+      "ticker": "WMS",
+      "figi": "BBG000G7CDN9"
+    },
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1604028/000160402826000043/wms-20261105.htm",
+      "form": "8-K",
+      "accession": "0001604028-26-000043",
+      "filed": "2026-11-05",
+      "quote": "Item 8.01 Other Events On November 5, 2026, the Company issued a press release announcing the approval by the Board of Directors (the \"Board\") of the Company of the declaration of a cash dividend of $0.20 per share, payable on December 15, 2026, to stockholders of record at the close of business on December 1, 2026."
+    },
+    "dates": {
+      "announced": "2026-11-05",
+      "record": "2026-12-01",
+      "ex": "2026-12-01",
+      "pay": "2026-12-15"
+    },
+    "exDateRule": true,
+    "cash": {
+      "amount": "0.20",
+      "currency": "USD"
+    },
+    "frequency": "other"
   },
   {
     "id": "dividend-0001606909-2026-12-15",
@@ -15862,6 +16007,32 @@
     }
   },
   {
+    "id": "reverse-split-0001707919-2026-12-14",
+    "type": "reverse-split",
+    "company": {
+      "name": "Cenntro Inc.",
+      "cik": "0001707919",
+      "ticker": "CENN",
+      "figi": "BBG01JJ2CQL8"
+    },
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1707919/000114036126048181/ef20087687_8k.htm",
+      "form": "8-K",
+      "accession": "0001140361-26-048181",
+      "filed": "2026-12-15",
+      "quote": "...78.209 of the Nevada Revised Statutes (the \"Certificate of Change\") with the Secretary of State of the State of Nevada to effectuate a 1-for-25 reverse stock split (the \"Reverse Stock Split\") of the Company's issued and outstanding and authorized shares of common stock, par value $0.0001 per share (\"Common Stock\"), with a proportionate reduction in the authorized shares of Common Stock and the Company's preferred stock, par value $0.0001 per share (\"Preferred Stock\"). The Reverse Stock Split became effective at 9:30 a.m., Eastern Time, on Monday, December 14, 2026, and the Company's Common..."
+    },
+    "dates": {
+      "announced": "2026-12-15",
+      "effective": "2026-12-14",
+      "ex": "2026-12-14"
+    },
+    "ratio": {
+      "new": 1,
+      "old": 25
+    }
+  },
+  {
     "id": "dividend-0000043196-2026-12-31",
     "type": "dividend",
     "company": {
@@ -16995,6 +17166,35 @@
     "frequency": "quarterly"
   },
   {
+    "id": "dividend-0001655050-2026-12-29",
+    "type": "dividend",
+    "company": {
+      "name": "Bain Capital Specialty Finance, Inc.",
+      "cik": "0001655050",
+      "ticker": "BCSF",
+      "figi": "BBG00JDV0M15"
+    },
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1655050/000119312526453801/bcsf-20261104.htm",
+      "form": "8-K",
+      "accession": "0001193125-26-453801",
+      "filed": "2026-11-09",
+      "quote": "On November 9, 2026, the Company issued a press release announcing the declaration of a fourth fiscal quarter 2026 dividend of $0.42 per share. The fourth fiscal quarter 2026 dividend of $0.42 per share is for stockholders of record as of December 15, 2026 and payable no later than the close of business on December 29, 2026."
+    },
+    "dates": {
+      "announced": "2026-11-09",
+      "record": "2026-12-15",
+      "ex": "2026-12-15",
+      "pay": "2026-12-29"
+    },
+    "exDateRule": true,
+    "cash": {
+      "amount": "0.42",
+      "currency": "USD"
+    },
+    "frequency": "other"
+  },
+  {
     "id": "dividend-0001792580-2026-12-31",
     "type": "dividend",
     "company": {
@@ -17162,6 +17362,31 @@
     "ratio": {
       "new": 1,
       "old": 30
+    }
+  },
+  {
+    "id": "reverse-split-0001326205-2026-12-15",
+    "type": "reverse-split",
+    "company": {
+      "name": "IGC Pharma, Inc.",
+      "cik": "0001326205",
+      "ticker": "IGC",
+      "figi": "BBG000NSSLY8"
+    },
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1326205/000118518526006052/igc8k121526.htm",
+      "form": "8-K",
+      "accession": "0001185185-26-006052",
+      "filed": "2026-12-15",
+      "quote": "On December 10, 2026, IGC Pharma, Inc. (the \"Company\") filed Articles of Amendment to its charter (the \"Articles of Amendment\") with the State Department of Assessments and Taxation of Maryland to effect a one-for-ten (1-for-10) reverse stock split (the \"Reverse Stock Split\") of the Company's common stock, par value $0.0001 per share (the \"Common Stock\"). The Articles of Amendment were accepted for record on December 10, 2026. The Articles of Amendment and the Reverse Stock Split became effective at 12:01 a.m. Eastern Time on December 15, 2026 (the \"Effective Time\")."
+    },
+    "dates": {
+      "announced": "2026-12-15",
+      "effective": "2026-12-15"
+    },
+    "ratio": {
+      "new": 1,
+      "old": 10
     }
   },
   {
@@ -17963,6 +18188,31 @@
     }
   },
   {
+    "id": "reverse-split-0001959726-2026-12-18",
+    "type": "reverse-split",
+    "company": {
+      "name": "Autozi Internet Technology Ltd.",
+      "cik": "0001959726",
+      "ticker": "AZI",
+      "figi": "BBG01HCYWJY9"
+    },
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1959726/000149315226056849/form6-k.htm",
+      "form": "6-K",
+      "accession": "0001493152-26-056849",
+      "filed": "2026-12-15",
+      "quote": "Pursuant to written resolutions of the Board dated November 26, 2026, the Board approved a share consolidation of the Company's issued and unissued Class A ordinary shares, par value US$0.0005 each (the \" Class A Ordinary Shares \"), and Class B ordinary shares, par value US$0.0005 each (the \" Class B Ordinary Shares \"), on the... Consolidation \"). The Share Consolidation is expected to take effect at 12:01 a.m. (Eastern Time) on December 18, 2026..."
+    },
+    "dates": {
+      "announced": "2026-12-15",
+      "effective": "2026-12-18"
+    },
+    "ratio": {
+      "new": 1,
+      "old": 50
+    }
+  },
+  {
     "id": "dividend-0000763563-2027-01-04",
     "type": "dividend",
     "company": {
@@ -18364,6 +18614,35 @@
     "frequency": "other"
   },
   {
+    "id": "dividend-0001533615-2027-01-15",
+    "type": "dividend",
+    "company": {
+      "name": "Chiron Real Estate Inc.",
+      "cik": "0001533615",
+      "ticker": "XRN",
+      "figi": "BBG0027F2B89"
+    },
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1533615/000162828026078520/exhibit991.htm",
+      "form": "8-K",
+      "accession": "0001628280-26-078520",
+      "filed": "2026-12-11",
+      "quote": "On December 11, 2026, the Board declared a monthly common stock cash dividend of $0.16 per share for January 2027 (the \"January 2027 Dividend\"). The record date for the January 2027 Dividend will be December 22, 2026 and the Payment Date will be January 15, 2027."
+    },
+    "dates": {
+      "announced": "2026-12-11",
+      "record": "2026-12-22",
+      "ex": "2026-12-22",
+      "pay": "2027-01-15"
+    },
+    "exDateRule": true,
+    "cash": {
+      "amount": "0.16",
+      "currency": "USD"
+    },
+    "frequency": "monthly"
+  },
+  {
     "id": "dividend-0001618755-2027-01-05",
     "type": "dividend",
     "company": {
@@ -18706,6 +18985,35 @@
     "frequency": "quarterly"
   },
   {
+    "id": "dividend-0001587987-2027-01-02",
+    "type": "dividend",
+    "company": {
+      "name": "NewtekOne, Inc.",
+      "cik": "0001587987",
+      "ticker": "NEWT",
+      "figi": "BBG000BH37H2"
+    },
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1587987/000162828026079107/a4q26dividendannouncemen.htm",
+      "form": "8-K",
+      "accession": "0001628280-26-079107",
+      "filed": "2026-12-15",
+      "quote": "a4q26dividendannouncemen 1 Exhibit 99.1 NewtekOne, Inc. Declares Dividends on Common Stock and Series B Preferred Shares Boca Raton, FL December 15, 2026 - NewtekOne, Inc. (\"the Company\") (NASDAQ: NEWT) announced that its Board of Directors declared a quarterly cash dividend of $0.19 per share on the Company's outstanding common stock. The dividend is payable on January 2, 2027, to shareholders of record as of December 24, 2026."
+    },
+    "dates": {
+      "announced": "2026-12-15",
+      "record": "2026-12-24",
+      "ex": "2026-12-24",
+      "pay": "2027-01-02"
+    },
+    "exDateRule": true,
+    "cash": {
+      "amount": "0.19",
+      "currency": "USD"
+    },
+    "frequency": "quarterly"
+  },
+  {
     "id": "dividend-0001795815-2027-01-15",
     "type": "dividend",
     "company": {
@@ -18762,6 +19070,35 @@
       "currency": "USD"
     },
     "frequency": "quarterly"
+  },
+  {
+    "id": "dividend-0001325618-2027-01-11-special",
+    "type": "dividend",
+    "company": {
+      "name": "IRADIMED CORP",
+      "cik": "0001325618",
+      "ticker": "IRMD",
+      "figi": "BBG006NM92X2"
+    },
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1325618/000162828026079151/irmd-20261215.htm",
+      "form": "8-K",
+      "accession": "0001628280-26-079151",
+      "filed": "2026-12-15",
+      "quote": "On December 15, 2026 , IRADIMED CORPORATION (the \"Company\") issued a press release announcing that, on December 14, 2026, its Board of Directors declared a special cash dividend of $1.00 per share of the Company's outstanding common stock. The special dividend is payable on January 11, 2027, to stockholders of record at the close of business on December 28, 2026."
+    },
+    "dates": {
+      "announced": "2026-12-15",
+      "record": "2026-12-28",
+      "ex": "2026-12-28",
+      "pay": "2027-01-11"
+    },
+    "exDateRule": true,
+    "cash": {
+      "amount": "1.00",
+      "currency": "USD"
+    },
+    "frequency": "special"
   },
   {
     "id": "dividend-0001408534-2026-12-31",
@@ -18907,6 +19244,35 @@
       "currency": "USD"
     },
     "frequency": "quarterly"
+  },
+  {
+    "id": "dividend-0000730263-2027-01-13",
+    "type": "dividend",
+    "company": {
+      "name": "THOR INDUSTRIES INC",
+      "cik": "0000730263",
+      "ticker": "THO",
+      "figi": "BBG000BV6R84"
+    },
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/730263/000073026326000040/tho-20261215.htm",
+      "form": "8-K",
+      "accession": "0000730263-26-000040",
+      "filed": "2026-12-15",
+      "quote": "...pursuant to Section 13(a) of the Exchange Act. ☐ Item 8.01 Other Events On December 15, 2026, the Board of Directors of THOR Industries, Inc. (the \"Company\") declared a regular cash dividend of $0.54 per share of common stock, payable on January 13, 2027, to shareholders of record at the close of business on December 30, 2026."
+    },
+    "dates": {
+      "announced": "2026-12-15",
+      "record": "2026-12-30",
+      "ex": "2026-12-30",
+      "pay": "2027-01-13"
+    },
+    "exDateRule": true,
+    "cash": {
+      "amount": "0.54",
+      "currency": "USD"
+    },
+    "frequency": "other"
   },
   {
     "id": "dividend-0000812011-2027-01-12",
@@ -19110,6 +19476,35 @@
       "currency": "USD"
     },
     "frequency": "quarterly"
+  },
+  {
+    "id": "dividend-0000811589-2027-01-25",
+    "type": "dividend",
+    "company": {
+      "name": "FIRST BANCORP",
+      "cik": "0000811589",
+      "ticker": "FBNC",
+      "figi": "BBG000BJ9RS6"
+    },
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/811589/000081158926000167/exhibit991newsreleasedated.htm",
+      "form": "8-K",
+      "accession": "0000811589-26-000167",
+      "filed": "2026-12-15",
+      "quote": "Document News Release For Immediate Release: For More Information, December 15, 2026 Contact: Katie Doyle 336-286-8741 First Bancorp Announces Cash Dividend Southern Pines, NC, December 15, 2026 - The Board of Directors of First Bancorp (NASDAQ: FBNC) (the \"Company\"), the parent company of First Bank, has declared a cash dividend on its common stock of $0.24 per share payable on January 25, 2027 to shareholders of record as of December 31, 2026."
+    },
+    "dates": {
+      "announced": "2026-12-15",
+      "record": "2026-12-31",
+      "ex": "2026-12-31",
+      "pay": "2027-01-25"
+    },
+    "exDateRule": true,
+    "cash": {
+      "amount": "0.24",
+      "currency": "USD"
+    },
+    "frequency": "other"
   },
   {
     "id": "dividend-0000863436-2027-01-12",
@@ -19489,6 +19884,35 @@
     "frequency": "other"
   },
   {
+    "id": "dividend-0001572694-2027-01-27",
+    "type": "dividend",
+    "company": {
+      "name": "Goldman Sachs BDC, Inc.",
+      "cik": "0001572694",
+      "ticker": "GSBD",
+      "figi": "BBG004DDDKH1"
+    },
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1572694/000119312526450313/d829105d8k.htm",
+      "form": "8-K",
+      "accession": "0001193125-26-450313",
+      "filed": "2026-11-06",
+      "quote": "On November 5, 2026, the Company issued a press release, included herewith as Exhibit 99.1, announcing the declaration of a fourth quarter 2026 base dividend of $0.32 per share, which will be payable on or about January 27, 2027 to shareholders of record as of December 31, 2026."
+    },
+    "dates": {
+      "announced": "2026-11-06",
+      "record": "2026-12-31",
+      "ex": "2026-12-31",
+      "pay": "2027-01-27"
+    },
+    "exDateRule": true,
+    "cash": {
+      "amount": "0.32",
+      "currency": "USD"
+    },
+    "frequency": "other"
+  },
+  {
     "id": "dividend-0001585389-2027-01-15",
     "type": "dividend",
     "company": {
@@ -19633,6 +20057,35 @@
       "currency": "USD"
     },
     "frequency": "other"
+  },
+  {
+    "id": "dividend-0001655050-2027-01-26-special",
+    "type": "dividend",
+    "company": {
+      "name": "Bain Capital Specialty Finance, Inc.",
+      "cik": "0001655050",
+      "ticker": "BCSF",
+      "figi": "BBG00JDV0M15"
+    },
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1655050/000119312526495950/bcsf-20261214.htm",
+      "form": "8-K",
+      "accession": "0001193125-26-495950",
+      "filed": "2026-12-14",
+      "quote": "On December 14, 2026, Bain Capital Specialty Finance, Inc. issued a press release announcing the declaration of a special dividend of $0.40 per share, payable on January 26, 2027 to stockholders of record as of December 31, 2026."
+    },
+    "dates": {
+      "announced": "2026-12-14",
+      "record": "2026-12-31",
+      "ex": "2026-12-31",
+      "pay": "2027-01-26"
+    },
+    "exDateRule": true,
+    "cash": {
+      "amount": "0.40",
+      "currency": "USD"
+    },
+    "frequency": "special"
   },
   {
     "id": "dividend-0001655888-2027-01-15",
@@ -20069,6 +20522,35 @@
       "currency": "USD"
     },
     "frequency": "special"
+  },
+  {
+    "id": "dividend-0000706129-2027-01-15",
+    "type": "dividend",
+    "company": {
+      "name": "HORIZON BANCORP INC",
+      "cik": "0000706129",
+      "ticker": "HBNC",
+      "figi": "BBG000BJ3LL2"
+    },
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/706129/000070612926000092/hbnc-20261215.htm",
+      "form": "8-K",
+      "accession": "0000706129-26-000092",
+      "filed": "2026-12-15",
+      "quote": "Emerging growth company ☐ If an emerging growth company, indicate by check mark if the registrant has elected not to use the extended transition period for complying with any new or revised financial accounting standards provided pursuant to Section 13(a) of the Exchange Act. ☐ 1 Item 8.01 Other Events On December 15, 2026, the Board of Directors of Horizon Bancorp, Inc. approved a dividend of $0.16 per share, payable on January 15, 2027 to stockholders of record on January 4, 2027."
+    },
+    "dates": {
+      "announced": "2026-12-15",
+      "record": "2027-01-04",
+      "ex": "2027-01-04",
+      "pay": "2027-01-15"
+    },
+    "exDateRule": true,
+    "cash": {
+      "amount": "0.16",
+      "currency": "USD"
+    },
+    "frequency": "other"
   },
   {
     "id": "dividend-0000720005-2027-01-15",
@@ -20618,6 +21100,35 @@
     "frequency": "quarterly"
   },
   {
+    "id": "dividend-0001003078-2027-01-27",
+    "type": "dividend",
+    "company": {
+      "name": "MSC INDUSTRIAL DIRECT CO INC",
+      "cik": "0001003078",
+      "ticker": "MSM",
+      "figi": "BBG000BCLYL9"
+    },
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1003078/000100307826000145/exhibit991regulardividend1.htm",
+      "form": "8-K",
+      "accession": "0001003078-26-000145",
+      "filed": "2026-12-15",
+      "quote": "DECLARES REGULAR QUARTERLY DIVIDEND MELVILLE, N.Y. and DAVIDSON, N.C. ( DECEMBER 15, 2026) - MSC Industrial Supply Co. (NYSE: MSM) (\"MSC,\" \"MSC Industrial,\" the \"Company,\" \"we,\" \"us,\" or \"our\"), a leading North American distributor of a broad range of metalworking, maintenance, repair and operations (MRO), and production fastener and hardware products and services, today announced that its Board of Directors has declared a cash dividend of $0.89 per share. The $0.89 dividend is payable on January 27, 2027 to shareholders of record at the close of business on January 13, 2027. # # # Contact..."
+    },
+    "dates": {
+      "announced": "2026-12-15",
+      "record": "2027-01-13",
+      "ex": "2027-01-13",
+      "pay": "2027-01-27"
+    },
+    "exDateRule": true,
+    "cash": {
+      "amount": "0.89",
+      "currency": "USD"
+    },
+    "frequency": "quarterly"
+  },
+  {
     "id": "dividend-0001571123-2027-01-27",
     "type": "dividend",
     "company": {
@@ -20705,6 +21216,35 @@
     "frequency": "quarterly"
   },
   {
+    "id": "dividend-0000105132-2027-01-29",
+    "type": "dividend",
+    "company": {
+      "name": "WD 40 CO",
+      "cik": "0000105132",
+      "ticker": "WDFC",
+      "figi": "BBG000BWNV93"
+    },
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/105132/000010513226000134/ex991_fy2027dividends.htm",
+      "form": "8-K",
+      "accession": "0000105132-26-000134",
+      "filed": "2026-12-15",
+      "quote": "...Schedules First Quarter 2027 Earnings Conference Call SAN DIEGO - December 9, 2026 - WD-40 Company (NASDAQ:WDFC) today announced that its board of directors declared on Wednesday, December 9, 2026, a quarterly dividend of $1.07 per share reflecting an increase of 5 percent compared to the previous quarter's dividend. The quarterly dividend is payable January 29, 2027, to stockholders of record at the close of business on January 15, 2027."
+    },
+    "dates": {
+      "announced": "2026-12-15",
+      "record": "2027-01-15",
+      "ex": "2027-01-15",
+      "pay": "2027-01-29"
+    },
+    "exDateRule": true,
+    "cash": {
+      "amount": "1.07",
+      "currency": "USD"
+    },
+    "frequency": "quarterly"
+  },
+  {
     "id": "dividend-0000726854-2027-01-29",
     "type": "dividend",
     "company": {
@@ -20732,6 +21272,35 @@
       "currency": "USD"
     },
     "frequency": "other"
+  },
+  {
+    "id": "dividend-0000750686-2027-01-29",
+    "type": "dividend",
+    "company": {
+      "name": "CAMDEN NATIONAL CORP",
+      "cik": "0000750686",
+      "ticker": "CAC",
+      "figi": "BBG000BB1LK2"
+    },
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/750686/000075068626000085/exhibit991pressrelease1215.htm",
+      "form": "8-K",
+      "accession": "0000750686-26-000085",
+      "filed": "2026-12-15",
+      "quote": "...-- Camden National Corporation (NASDAQ: CAC; the \"Company\") today announced that its Board of Directors declared a quarterly cash dividend o f $0.46 per share on its common stock. This represents an increase of $0.04 per share, or 10%, from the previous $0.42 per share dividend paid in the third quarter of 2026. This quarterly... common stock of $52.99 per share, as reported by NASDAQ. The dividend will be payable on January 29, 2027, to shareholders of record at the close of business on January 15, 2027."
+    },
+    "dates": {
+      "announced": "2026-12-15",
+      "record": "2027-01-15",
+      "ex": "2027-01-15",
+      "pay": "2027-01-29"
+    },
+    "exDateRule": true,
+    "cash": {
+      "amount": "0.46",
+      "currency": "USD"
+    },
+    "frequency": "quarterly"
   },
   {
     "id": "dividend-0000885245-2027-01-29",
@@ -20845,6 +21414,35 @@
     "exDateRule": true,
     "cash": {
       "amount": "0.10",
+      "currency": "USD"
+    },
+    "frequency": "quarterly"
+  },
+  {
+    "id": "dividend-0000846617-2027-01-25",
+    "type": "dividend",
+    "company": {
+      "name": "Dime Commercial Bancshares, Inc.",
+      "cik": "0000846617",
+      "ticker": "DCOM",
+      "figi": "BBG000BGD220"
+    },
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/846617/000084661726000058/dcom-ex99d1.htm",
+      "form": "8-K",
+      "accession": "0000846617-26-000058",
+      "filed": "2026-12-15",
+      "quote": "Preferred Dividends Press Release (2/1/21) (00377157.DOCX;2) EXHIBIT 99.1 Dime Commercial Bancshares Declares Quarterly Cash Dividend for Common Stock Hauppauge, NY - December 15, 2026 - Dime Commercial Bancshares, Inc. (NYSE: DCOM) (the \"Company\") announced that its Board of Directors declared a quarterly cash dividend of $0.25 per share of Common Stock, payable on January 25, 2027 to common stockholders of record as of January 19, 2027."
+    },
+    "dates": {
+      "announced": "2026-12-15",
+      "record": "2027-01-19",
+      "ex": "2027-01-19",
+      "pay": "2027-01-25"
+    },
+    "exDateRule": true,
+    "cash": {
+      "amount": "0.25",
       "currency": "USD"
     },
     "frequency": "quarterly"
@@ -21137,6 +21735,64 @@
       "currency": "USD"
     },
     "frequency": "other"
+  },
+  {
+    "id": "dividend-0000108516-2027-03-29",
+    "type": "dividend",
+    "company": {
+      "name": "WORTHINGTON ENTERPRISES, INC.",
+      "cik": "0000108516",
+      "ticker": "WOR",
+      "figi": "BBG000HL7499"
+    },
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/108516/000119312526497549/wor-ex99_2.htm",
+      "form": "8-K",
+      "accession": "0001193125-26-497549",
+      "filed": "2026-12-15",
+      "quote": "EX-99.2 Worthington Enterprises Declares Quarterly Dividend COLUMBUS, OHIO (December 15, 2026) - The Worthington Enterprises Inc. (NYSE: WOR) board of directors today declared a quarterly dividend of $0.20 per share. The dividend is payable on March 29, 2027, to shareholders of record on March 15, 2027."
+    },
+    "dates": {
+      "announced": "2026-12-15",
+      "record": "2027-03-15",
+      "ex": "2027-03-15",
+      "pay": "2027-03-29"
+    },
+    "exDateRule": true,
+    "cash": {
+      "amount": "0.20",
+      "currency": "USD"
+    },
+    "frequency": "quarterly"
+  },
+  {
+    "id": "dividend-0001434728-2027-03-31",
+    "type": "dividend",
+    "company": {
+      "name": "Global Water Resources, Inc.",
+      "cik": "0001434728",
+      "ticker": "GWRS",
+      "figi": "BBG000FV0NL0"
+    },
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1434728/000162828026079292/gwrsdecemberdividendpressr.htm",
+      "form": "8-K",
+      "accession": "0001628280-26-079292",
+      "filed": "2026-12-15",
+      "quote": "Document Exhibit 99.1 Global Water Resources Transitions to Quarterly Dividend and Declares First Quarter 2027 Dividend PHOENIX, AZ - December 15, 2026 - The board of directors of Global Water Resources, Inc. (NASDAQ: GWRS), a pure-play water resource management company, today declared a dividend for the first quarter of 2027 in the amount of $0.07599... change to the annual dividend rate of $0.30396 per share. The dividend will be payable on March 31, 2027 to holders of record at the close of business on March 17, 2027."
+    },
+    "dates": {
+      "announced": "2026-12-15",
+      "record": "2027-03-17",
+      "ex": "2027-03-17",
+      "pay": "2027-03-31"
+    },
+    "exDateRule": true,
+    "cash": {
+      "amount": "0.07599",
+      "currency": "USD"
+    },
+    "frequency": "monthly"
   },
   {
     "id": "dividend-0002040290-2027-04-30",

@@ -72,11 +72,14 @@ export const COMPARED = /(?:compared (?:to|with)|\bfrom\b|\bprior\b|\bprevious(?
 /**
  * What stands right before a per-share figure that is not the dividend: the year's earnings ("net income of $8.6 million,
  * or $0.47 per share", AVBC 2026-10-23), a stock's par value ("par value $0.01 per share", on a rights plan, FWONA
- * 2026-11-05), a total over several payments ("total 2026 dividend payments to $0.55 per share", SGHC 2026-12-03).
+ * 2026-11-05), a total over several payments ("total 2026 dividend payments to $0.55 per share", SGHC 2026-12-03), how much it went up
+ * ("an increase in the quarterly dividend of 1.4%, or $0.02 per share, to $1.46", PAG 2026-10-28).
  */
-export const NOT_THE_DIVIDEND = /\bpar value(?: of)?\s*(?:US\s?)?$|\b(?:income|earnings|loss|profits?|EPS|FFO|AFFO|NII|book value|NAV|net asset value|(?:offering|purchase|exercise|closing|share|stock) price)\b(?:(?!\bdividends?\b|\bdistributions?\b)[^;]){0,70}$|\btotal(?:ing|s)?\b[^$.;]{0,50}$/i;
+export const NOT_THE_DIVIDEND = /\bpar value(?: of)?\s*(?:US\s?)?$|\b(?:income|earnings|loss|profits?|EPS|FFO|AFFO|NII|book value|NAV|net asset value|(?:offering|purchase|exercise|closing|share|stock) price)\b(?:(?!\bdividends?\b|\bdistributions?\b)[^;]){0,70}$|\btotal(?:ing|s)?\b[^$.;]{0,50}$|\b(?:increase|raise|decrease)\b(?:(?!\bto\b|\bdeclar|\bapprov)[^$;]){0,60}$/i;
 /** A rights plan's "dividend of one preferred share purchase right": no cash is paid. */
 const RIGHTS = /\bpurchase rights?\b/i;
+/** A dividend for every business day, its sum given per share (Strive's SATS preferred, 2026-12-15): not one payment. */
+const DAILY = /\bdaily (?:cash )?dividends?\b/i;
 
 export const FREQ: [RegExp, CorporateAction['frequency']][] = [
   [/\bspecial\b|\bextra\b|\bone-time\b/i, 'special'],
@@ -90,7 +93,7 @@ export const FREQ: [RegExp, CorporateAction['frequency']][] = [
 export function commonAmount(s: string): string | undefined {
   const amounts = [...s.matchAll(/(\$\s?\d{1,6}(?:\.\d+)?|\d+(?:\.\d+)?\s+cents?)\s+(?:per|a|for each)\s+(?:common\s+|ordinary\s+|outstanding\s+)?share/gi)].filter(
     (m) =>
-      !/^[^.]{0,40}(annualized|annual basis|annual rate|on an annual)/i.test(s.slice(m.index! + m[0].length)) &&
+      !/^(?:(?!\bbringing\b)[^.]){0,40}(annualized|annual basis|annual rate|on an annual)/i.test(s.slice(m.index! + m[0].length)) &&
       // "a targeted annualized dividend of $1.60 per share": a yearly rate, not the dividend declared.
       !/\bannuali[sz]ed\b[^.$]{0,30}$/i.test(s.slice(Math.max(0, m.index! - 40), m.index!)) &&
       !COMPARED.test(s.slice(Math.max(0, m.index! - 60), m.index!)) &&
@@ -129,7 +132,7 @@ function dividends(f: Filing, ss: string[]): CorporateAction[] {
     if (!DECLARED.test(whole) || !/\bdividends?\b/i.test(whole)) continue;
     const s = declaredClause(whole);
     if (/\bstock dividend\b|\bdividend (?:payable )?in (?:the form of )?(?:shares|stock)\b|\bin-kind\b/i.test(whole)) continue;
-    if (RIGHTS.test(whole)) continue;
+    if (RIGHTS.test(whole) || DAILY.test(whole)) continue;
     if (mentions(whole, PREFERRED) && !mentions(whole, COMMON)) continue;
     const amount = commonAmount(s);
     if (!amount || Number(amount) <= 0) continue;

@@ -133,6 +133,17 @@ describe('misreadings the checks found', () => {
     expect(e).toMatchObject({ cash: { amount: '0.15', currency: 'USD' }, frequency: 'quarterly', dates: { record: '2026-12-14', pay: '2026-12-30' } })
   })
 
+  it('reads a "declaration of a cash dividend", which the reader used to miss (TSCO, DLB, MCRI)', () => {
+    const [e] = extract(filing("On November 5, 2026, the Company issued the press release announcing the Company's declaration of a cash dividend of $0.24 per share of outstanding common stock payable December 8, 2026, to stockholders of record as of the close of business on November 23, 2026.", { filed: '2026-11-05' }))
+    expect(e).toMatchObject({ cash: { amount: '0.24' }, dates: { record: '2026-11-23', pay: '2026-12-08' } })
+  })
+
+  it('how much a dividend went up is not the dividend (PAG), nor is the sum of daily ones (ASST)', () => {
+    const text = 'During October 2026, the Board of Directors approved an increase in the quarterly dividend of 1.4%, or $0.02 per share, to $1.46 per share, bringing the annualized dividend to $5.84 per share. The dividend is payable December 1, 2026, to shareholders of record as of November 13, 2026.'
+    expect(extract(filing(text, { filed: '2026-10-28' })).map((e) => e.cash?.amount)).toEqual(['1.46'])
+    expect(extract(filing('Strive announced that its board of directors declared daily cash dividends per share of SATS for each business day (60 business days, or $3.7522 per share), paid on December 31, 2026 to holders of record on December 31, 2026.', { filed: '2026-12-15' }))).toEqual([])
+  })
+
   it('a month with its year is not its 20th day, and an 8-K can write the day first (TGL)', () => {
     const [e] = extract(filing(
       'Treasure Global Inc. (NASDAQ: TGL) today announced that it will effect a 1-for-24 reverse stock split of its common stock. ' +
