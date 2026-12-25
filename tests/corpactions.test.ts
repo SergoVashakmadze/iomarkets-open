@@ -78,6 +78,12 @@ describe('asking the feed', () => {
     expect(parseQuery({ holdings: 'POOL, HBAN', types: ['merger'] })).toEqual({ holdings: ['POOL', 'HBAN'], types: ['merger'] })
     expect(parseQuery({ types: ['bonus'] })).toHaveProperty('error')
     expect(parseQuery({ from: '29/10/2026' })).toHaveProperty('error')
+    expect(parseQuery({ filedSince: 'monday' })).toHaveProperty('error')
+    // By filing day: a dividend filed this week and paid next month counts as this week's (the home page's count).
+    const day = EVENTS.map((e) => e.source.filed).sort().at(-1)!
+    const filed = query(EVENTS, parseQuery({ filedSince: day }) as { filedSince: string })
+    expect(filed.map((e) => e.id).sort()).toEqual(EVENTS.filter((e) => e.source.filed >= day).map((e) => e.id).sort())
+    expect(filed.length).toBeGreaterThan(0)
     expect(parseQuery({ holdings: [1] })).toHaveProperty('error')
   })
 

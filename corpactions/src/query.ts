@@ -40,6 +40,8 @@ export type Query = {
   from?: string;
   to?: string;
   types?: EventType[];
+  /** YYYY-MM-DD, inclusive: only events whose filing reached SEC on or after this day, whatever their own dates. */
+  filedSince?: string;
 };
 
 const ident = (s: string) => s.trim().toUpperCase().replace(/^0+(?=\d)/, '');
@@ -49,6 +51,7 @@ export function query(events: CorporateAction[], q: Query): CorporateAction[] {
   return events
     .filter((e) => !q.types?.length || q.types.includes(e.type))
     .filter((e) => !want.size || [e.company.ticker, e.company.cik, e.company.figi].some((x) => x && want.has(ident(x))))
+    .filter((e) => !q.filedSince || e.source.filed >= q.filedSince)
     .filter((e) => {
       if (!q.from && !q.to) return true;
       const ds = datesOf(e).length ? datesOf(e) : [e.dates.announced];
@@ -75,11 +78,12 @@ export function parseQuery(b: Record<string, unknown>): Query | { error: string 
   if (holdings.length > 500) return { error: 'At most 500 holdings at a time.' };
   const types = list(b.types);
   if (!types || types.some((t) => !TYPES.includes(t as EventType))) return { error: `types are any of ${TYPES.join(', ')}.` };
-  for (const k of ['from', 'to'] as const) if (b[k] != null && (typeof b[k] !== 'string' || !DAY.test(b[k] as string))) return { error: `${k} is a day, YYYY-MM-DD.` };
+  for (const k of ['from', 'to', 'filedSince'] as const) if (b[k] != null && (typeof b[k] !== 'string' || !DAY.test(b[k] as string))) return { error: `${k} is a day, YYYY-MM-DD.` };
   return {
     holdings: (holdings as string[]).map((h) => h.trim()).filter(Boolean),
     types: types as EventType[],
     ...(b.from ? { from: b.from as string } : {}),
     ...(b.to ? { to: b.to as string } : {}),
+    ...(b.filedSince ? { filedSince: b.filedSince as string } : {}),
   };
 }
