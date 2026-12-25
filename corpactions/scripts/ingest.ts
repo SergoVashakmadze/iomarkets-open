@@ -6,7 +6,7 @@
 //
 //   node corpactions/scripts/ingest.ts [--from YYYY-MM-DD] [--to YYYY-MM-DD] [--out file] [--cache dir]
 //
-// Default window: the last 4 days, so a missed run is caught up by the next one. --cache keeps
+// Default window: the last 4 days, or back to the last good refresh if that is older, so missed runs are caught up. --cache keeps
 // every EDGAR answer in a folder, so working on extract.ts can re-run without asking EDGAR again.
 
 import { createHash } from 'node:crypto';
@@ -28,8 +28,11 @@ const arg = (k: string) => {
 };
 const today = new Date().toISOString().slice(0, 10);
 const to = arg('to') ?? today;
-const from = arg('from') ?? addDays(to, -4);
 const dataDir = join(dirname(fileURLToPath(import.meta.url)), '..', 'data');
+const window = addDays(to, -4);
+// After an outage longer than the window, start where the last good refresh ended, so no filing is skipped.
+const lastTo = (JSON.parse(readFileSync(join(dataDir, 'meta.json'), 'utf8')) as { to?: string }).to ?? window;
+const from = arg('from') ?? (lastTo < window ? lastTo : window);
 const out = arg('out') ?? join(dataDir, 'events.json');
 const figiFile = join(dataDir, 'figi.json');
 const kindsFile = join(dataDir, 'figi-kinds.json');

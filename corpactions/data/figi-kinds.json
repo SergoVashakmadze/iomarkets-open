@@ -8,6 +8,7 @@
   "AUGO": "Common Stock",
   "AZI": "Common Stock",
   "BGL": "Common Stock",
+  "BMGL": "Common Stock",
   "BRSL": "Common Stock",
   "BTE": "Common Stock",
   "BTG": "Common Stock",
@@ -85,5 +86,7 @@
   "WFG": "Common Stock",
   "XP": "Common Stock",
   "YAAS": "Common Stock",
-  "YFOR": "Common Stock"
+  "YFOR": "Common Stock",
+  "ZBAO": "Common Stock",
+  "ZCMD": "Common Stock"
 }

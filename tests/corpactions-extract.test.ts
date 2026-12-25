@@ -138,6 +138,10 @@ describe('mergers', () => {
     expect(extract(filing(terms, { ...closing, items: ['2.01', '9.01'] }))).toEqual([])
   })
 
+  it('leaves out a split its filing says is not yet effective: the date there is the board\'s (TGNT, 2026-12-22)', () => {
+    expect(extract(filing('Approval of Reverse Stock Split (Not Yet Effective) On December 16, 2026, the Board approved a form of Certificate of Amendment to effect a one-for-one hundred (1-for-100) reverse stock split of the Common Stock (the "Reverse Split").', { filed: '2026-12-22' }))).toEqual([])
+  })
+
   it('leaves out a reverse merger, where the filer bought the other company and took its name (PASG, 2026-11-30)', () => {
     const text = 'On November 24, 2026 (the “ Closing Date ”), the Delaware corporation formerly known as “Passage Bio, Inc.” (“ Passage Bio ”) completed its previously announced mergers with Remix Therapeutics, Inc., a Delaware corporation (“ Remix ”), in accordance with the terms of the Amended and Restated Agreement and Plan of Merger, by and among Passage Bio, Merger Sub and Remix. Remix survived the first merger as a wholly owned subsidiary of Passage Bio. At the effective time, each share of Remix common stock then outstanding was converted into the right to receive approximately 0.0290 shares of common stock of Passage Bio, par value $0.0001 per share.'
     const pasg = { ...closing, company: { name: 'Remix Therapeutics, Inc.', cik: '0001787297' }, tickers: ['PASG'], filed: '2026-11-30' }

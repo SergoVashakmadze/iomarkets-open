@@ -189,7 +189,7 @@ export function splitRatio(s: string): Ratio | undefined {
   return { new: a, old: b };
 }
 
-export const NOT_YET = /\bpropos|\bseek(?:s|ing)?\b|\bintends? to\b|\bmay effect\b|\bat the discretion\b|\brange of\b|\bwithin a range\b|\bproxy\b|\bsubject to (?:stockholder|shareholder) approval\b|\bin the event\b|\badjust(?:ed|ment)? for\b|\bif approved\b|\bto approve\b|\bwould\b/i;
+export const NOT_YET = /\bpropos|\bseek(?:s|ing)?\b|\bintends? to\b|\bmay effect\b|\bat the discretion\b|\brange of\b|\bwithin a range\b|\bproxy\b|\bsubject to (?:stockholder|shareholder) approval\b|\bin the event\b|\badjust(?:ed|ment)? for\b|\bif approved\b|\bto approve\b|\bwould\b|\bnot yet (?:been )?effect(?:ive|ed)\b/i;
 
 function splits(f: Filing, ss: string[]): CorporateAction[] {
   for (let i = 0; i < ss.length; i++) {

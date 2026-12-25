@@ -62,7 +62,7 @@ export function politeGet(minGapMs = 150): Get {
       last = Date.now();
       const r = await fetch(url, { headers: { 'User-Agent': USER_AGENT, Accept: 'application/json, text/html, */*' } }).catch(() => null);
       if (r && r.status !== 429 && r.status < 500) return { status: r.status, text: await r.text() };
-      if (attempt >= 3) return { status: r?.status ?? 0, text: '' };
+      if (attempt >= 5) return { status: r?.status ?? 0, text: '' };
       await new Promise((res) => setTimeout(res, 2000 * 2 ** attempt));
     }
   };
