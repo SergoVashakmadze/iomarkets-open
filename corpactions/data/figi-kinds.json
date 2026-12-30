@@ -50,6 +50,7 @@
   "INLF": "Common Stock",
   "INVZ": "Common Stock",
   "KGC": "Common Stock",
+  "LANV": "Common Stock",
   "LGPS": "Common Stock",
   "MDXH": "Common Stock",
   "MKDW": "Common Stock",
@@ -71,6 +72,7 @@
   "SHEL": "Depositary Receipt",
   "SHIP": "Common Stock",
   "SII": "Common Stock",
+  "SLBT": "Common Stock",
   "SOBO": "Common Stock",
   "STN": "Common Stock",
   "SU": "Common Stock",
@@ -88,5 +90,6 @@
   "YAAS": "Common Stock",
   "YFOR": "Common Stock",
   "ZBAO": "Common Stock",
-  "ZCMD": "Common Stock"
+  "ZCMD": "Common Stock",
+  "ZTG": "Common Stock"
 }

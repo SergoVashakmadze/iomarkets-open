@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { extract, splitRatio, type Filing } from '../corpactions/src/extract'
 import { clip, dateAfter, dollars, htmlToText, parseDate, sentences } from '../corpactions/src/text'
 import { parseDisplayName, stale } from '../corpactions/src/edgar'
+import { extractAll } from '../corpactions/src/extractTable'
+import { aboutAnother } from '../corpactions/src/subject'
 
 // Sentences from real 8-K filings (October 2026), cut to the part that matters.
 const filing = (text: string, over: Partial<Filing> = {}): Filing => ({
@@ -196,5 +198,27 @@ describe('a re-read filing that no longer yields an event drops it (VESI 2026-12
     const found = [ev('dividend-b', 'https://x/b.htm')]
     // a.htm read again, no event: dropped. b.htm found again: kept. c.htm not read this run (outside the window): kept.
     expect(stale(prev, found, ['https://x/a.htm', 'https://x/b.htm']).map((e) => e.id)).toEqual(['merger-a'])
+  })
+})
+
+describe("another company's paper attached to a filing", () => {
+  // Essential Utilities' 8-K of 2026-11-05 (0001193125-26-449889, EX-99.1): American Water's quarterly statements, the two merging.
+  const statements = 'EX-99.1 Exhibit 99.1 PART I. FINANCIAL INFORMATION ITEM 1. CONSOLIDATED FINANCIAL STATEMENTS American Water Works Company, Inc. and Subsidiary Companies Consolidated Balance Sheets (Unaudited) (In millions, except share and per share data) September 30, 2026 December 31, 2025 ASSETS Property, plant and equipment $ 40,459 $ 37,955.'
+  const dividend = " On October 27, 2026, the Company's Board of Directors declared a quarterly cash dividend payment of $ 0.8950 per share, payable on December 1, 2026, to shareholders of record as of November 12, 2026."
+  const essential = { company: { name: 'Essential Utilities, Inc.', cik: '0000078128' }, tickers: ['WTRG'], filed: '2026-11-05' }
+  const water = { company: { name: 'American Water Works Company, Inc.', cik: '0001410636' }, tickers: ['AWK'], filed: '2026-11-05' }
+
+  it("does not credit the filer with the other company's dividend", () => {
+    expect(extractAll(filing(statements + dividend, essential))).toEqual([])
+  })
+  it('still reads the same words when the company files them itself', () => {
+    expect(extractAll(filing(statements + dividend, water))).toMatchObject([{ company: { ticker: 'AWK' }, cash: { amount: '0.8950' } }])
+  })
+  it('goes by the ticker a release opens with, too', () => {
+    expect(aboutAnother(filing('American Water (NYSE: AWK) today announced results.' + dividend, essential))).toBe(true)
+  })
+  it('keeps a document that names the filer, or names nobody', () => {
+    expect(aboutAnother(filing('American Water (NYSE: AWK) and Essential Utilities (NYSE: WTRG) today announced.' + dividend, essential))).toBe(false)
+    expect(aboutAnother(filing('The Company today announced.' + dividend, essential))).toBe(false)
   })
 })
