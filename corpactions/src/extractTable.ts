@@ -19,6 +19,7 @@
 // cells joined by " | ", as the filing renders them, and sets source.table. tests/corpactions-tables.test.ts
 // runs this on real filings (corpactions/fixtures/tables/) and on the 6-K fixtures.
 
+import { aboutAnother } from './subject.ts';
 import { bestReadings } from './checks.ts';
 import { COMMON, commonAmount, DECLARED as DECLARED_8K, extract, FREQ, PREFERRED, tickerOf as tickerOf8k, type Filing } from './extract.ts';
 import { ADS, AFTER, amounts, mentionsAds, BEFORE, CAPITAL, currencyOf, DECLARED as DECLARED_6K, extract6k, FREQ6, hundredth, NON_US_EXCHANGE, NOT_CASH, NUM, tickerOf as tickerOf6k, US_EXCHANGE } from './extract6k.ts';
@@ -435,6 +436,8 @@ export function tableDividends(f: Filing): CorporateAction[] {
 
 /** Everything the feed reads from one document: its sentences (extract, extract6k), then its tables, a dividend already read from the sentences kept as it is. */
 export function extractAll(f: Filing): CorporateAction[] {
+  // Another company's statements or release, attached as an exhibit: its dividend is not the filer's (subject.ts).
+  if (aboutAnother(f)) return [];
   const fromText = /^6-K/.test(f.form) ? extract6k(f) : extract(f);
   const ids = new Set(fromText.map((e) => e.id));
   return bestReadings([...fromText, ...tableDividends(f).filter((e) => !ids.has(e.id))]);

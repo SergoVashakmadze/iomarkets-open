@@ -79,6 +79,9 @@ So the feed is not complete. A 2026-09-01 to 2026-10-29 backfill read 1,986 docu
 29 dividends matched their filings exactly. **Check the filing before acting on an event.** Nothing here is investment
 advice.
 
+A document that opens as another company's (its statements' heading or its exchange ticker) and never names the filer
+there is left out whole: companies that are merging attach each other's results (`src/subject.ts`).
+
 ## 6-K filings
 
 Foreign private issuers file 6-Ks: free-form, in many markets' conventions. The 6-K reader (`src/extract6k.ts`) keeps
